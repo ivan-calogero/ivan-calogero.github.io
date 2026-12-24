@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Neon Overdrive • UglyGames</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header>
+      <b><i>///</i> UGLYGAMES</b>
+      <div>
+        <button id="sound">AUDIO ON</button><button id="options">GRAFICA</button
+        ><button id="pause" hidden>Ⅱ</button>
+      </div>
+    </header>
+    <main>
+      <small>URBAN RACING &nbsp; / &nbsp; SERIES 01</small>
+      <h1>NEON<br /><em>OVERDRIVE</em></h1>
+      <footer>
+        <button id="play">INIZIA CORSA &nbsp; ↗</button>
+        <p>INVIO &nbsp; PER PARTIRE</p>
+        <p>WASD &nbsp; / &nbsp; FRECCE &nbsp; · &nbsp; GUIDA</p>
+      </footer>
+    </main>
+    <section hidden>
+      <div id="score"></div>
+      <div id="speed"></div>
+      <div id="bonus" hidden>+250 &nbsp; SFIORATO</div>
+    </section>
+    <aside hidden>
+      <h2></h2>
+      <p></p>
+      <button id="again"></button>
+    </aside>
+    <dialog>
+      <h3>GRAFICA</h3>
+      <select>
+        <option>Performance</option>
+        <option>Balanced</option>
+        <option selected>Cinematic</option>
+        <option disabled>Personalizzato</option>
+      </select>
+      <form method="dialog"><button>APPLICA &nbsp; ↗</button></form>
+    </dialog>
+    <pre hidden></pre>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

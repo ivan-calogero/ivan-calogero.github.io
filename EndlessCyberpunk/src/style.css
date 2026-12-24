@@ -1,0 +1,255 @@
+* {
+  box-sizing: border-box;
+}
+.agent::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 1px;
+  height: var(--leader);
+  background: #83e1fd80;
+}
+.agent {
+  position: fixed;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+  white-space: pre;
+  padding: 5px 7px;
+  background: #031521dc;
+  border-left: 3px solid;
+  letter-spacing: 0;
+  font:
+    11px/1.35 Consolas,
+    monospace;
+}
+#tune {
+  position: fixed;
+  right: 2%;
+  top: 12%;
+  width: min(344px, 96%);
+  max-height: 85vh;
+  overflow: auto;
+  z-index: 5;
+  padding: 16px;
+  background: #05121ef2;
+  border: 1px solid #547988;
+  border-top: 3px solid #ff592f;
+  letter-spacing: 0;
+  font:
+    13px Consolas,
+    monospace;
+}
+#tune h3 {
+  margin: 0 0 8px;
+  font: italic 900 20px Arial;
+}
+#tune label {
+  margin: 7px 0;
+  align-items: center;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 40px;
+}
+#tune input {
+  width: 100%;
+  cursor: pointer;
+}
+#tune output {
+  text-align: right;
+  color: #9befff;
+}
+#tune button {
+  padding: 8px 6px;
+  margin: 6px 6px 0 0;
+}
+#telemetry {
+  white-space: pre;
+  line-height: 1.6;
+  color: #ff835a;
+}
+body {
+  margin: 0;
+  background: #05111a;
+  color: #fff;
+  font:
+    bold 13px Consolas,
+    monospace;
+  letter-spacing: 1px;
+  overflow: hidden;
+  text-shadow: 0 2px 6px #041019;
+}
+canvas,
+main,
+aside {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+main {
+  background:
+    linear-gradient(90deg, #010811b8, transparent 58%),
+    linear-gradient(0deg, #020815ba, transparent 32%);
+}
+header {
+  position: fixed;
+  top: 4%;
+  left: 4%;
+  right: 4%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 2;
+}
+b {
+  font: italic 1000 18px Arial;
+  letter-spacing: -0.7px;
+}
+i,
+em,
+small,
+#bonus {
+  color: #ff592f;
+}
+i {
+  font-size: 23px;
+  margin-right: 6px;
+  letter-spacing: -1px;
+}
+button,
+select {
+  cursor: pointer;
+  background: #06121bc9;
+  border: 1px solid #ffffff54;
+  color: white;
+  padding: 11px 16px;
+  font: inherit;
+  letter-spacing: 1px;
+}
+button:hover,
+button:focus-visible {
+  background: white !important;
+  color: #091421 !important;
+}
+small,
+h1,
+footer {
+  position: absolute;
+  left: 5%;
+}
+small {
+  top: 18%;
+  font-size: 13px;
+  letter-spacing: 4px;
+}
+h1,
+h2 {
+  font: italic 1000 min(10vw, 16vh)/0.82 Arial;
+  letter-spacing: -0.074em;
+  margin: 0;
+  text-shadow: 0 6px 40px #00111f70;
+}
+h1 {
+  top: 22%;
+  transform: scaleX(0.82);
+  transform-origin: left;
+}
+em {
+  font-size: 0.865em;
+}
+footer {
+  bottom: 6%;
+}
+footer button,
+aside button,
+form button {
+  background: #ff5429;
+  color: #090f12;
+  border: 0;
+  padding: 17px 29px;
+  font: bold 17px Arial;
+  transform: skew(-8deg);
+}
+footer p {
+  font-size: 12px;
+  opacity: 0.87;
+}
+aside {
+  background: #010810ae;
+  text-align: center;
+  padding-top: 33vh;
+  backdrop-filter: blur(5px);
+}
+aside p {
+  margin: 32px 0;
+}
+dialog {
+  background: #08151ef5;
+  color: white;
+  border: 1px solid #79929c;
+  width: min(420px, 96%);
+  padding: 26px;
+}
+dialog::backdrop {
+  background: #03101a99;
+}
+label {
+  display: flex;
+  justify-content: space-between;
+  margin: 18px 0;
+}
+input {
+  accent-color: #ff562d;
+}
+#score,
+#speed,
+#bonus {
+  position: fixed;
+  bottom: 6%;
+  font-size: 15px;
+}
+#score {
+  left: 4%;
+  line-height: 1.55;
+}
+#speed {
+  right: 4%;
+  text-align: right;
+}
+#bonus {
+  bottom: 29%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #05121adc;
+  padding: 10px;
+}
+strong {
+  font: italic 1000 clamp(28px, 4.6vw, 82px) Arial;
+  letter-spacing: -0.06em;
+}
+pre {
+  position: fixed;
+  left: 4%;
+  top: 9%;
+  background: #0009;
+  padding: 7px;
+}
+@media (max-width: 680px) {
+  header button {
+    padding: 7px;
+    font-size: 10px;
+  }
+  b {
+    font-size: 14px;
+  }
+  small {
+    font-size: 10px;
+  }
+  h1 {
+    font-size: 15vw;
+  }
+  #score,
+  #speed {
+    font-size: 11px;
+  }
+}

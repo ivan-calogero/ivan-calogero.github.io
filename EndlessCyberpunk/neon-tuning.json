@@ -1,0 +1,21 @@
+{
+  "steeringAssist": 0.54,
+  "sensitivity": 1,
+  "smoothing": 1.12,
+  "steerIn": 11,
+  "steerReturn": 11,
+  "speedInfluence": 0.11,
+  "crashIntensity": 0.3,
+  "slowMotion": 0.48,
+  "trafficDensity": 1.6,
+  "truckProbability": 0.32,
+  "minSpeed": 63,
+  "maxSpeed": 185,
+  "minSpacing": 19,
+  "spacingVariation": 0.46,
+  "safetyDistance": 7,
+  "changeRate": 1.4,
+  "indicatorTime": 0.85,
+  "aggression": 0.77,
+  "densityVariation": 1
+}
