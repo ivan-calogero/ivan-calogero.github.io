@@ -36,7 +36,19 @@ const rotate = document.createElement("div");
 rotate.className = "rotate";
 rotate.textContent = "Ruota il telefono in orizzontale";
 
-document.body.append(layer, toggle, rotate);
+// Opens the F2 menu where there is no keyboard.
+const tuning = document.createElement("button");
+tuning.className = "tuning";
+tuning.title = "Parametri (F2)";
+tuning.setAttribute("aria-label", tuning.title);
+tuning.innerHTML =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6h4V4zM6 14v6h4v-6z"/></svg>';
+tuning.onclick = () => {
+  send("keydown", "F2");
+  tuning.blur();
+};
+
+document.body.append(layer, toggle, tuning, rotate);
 
 const stick = layer.querySelector<HTMLElement>(".stick")!;
 const knob = stick.querySelector("i")!;

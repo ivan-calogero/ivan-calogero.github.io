@@ -1,7 +1,8 @@
 import * as T from "three";
 export const defaults = {
   ascii: true,
-  size: 7,
+  // One point smaller on phones, so details stay readable.
+  size: matchMedia("(pointer: coarse)").matches ? 6 : 7,
   set: " .:;-~=+!*trox%#MW@",
   contrast: 1.26,
   brightness: 1.09,

@@ -20,7 +20,7 @@ La lettera è nell'auto. Segui il marciapiede verso la veranda a sinistra del di
 
 ## Comandi touch
 
-Sugli schermi touch compaiono un joystick (8 direzioni) e i pulsanti a icona Interagisci (lente), Taccuino, Mappa e Pausa. Il pulsante **Comandi: Touch / Tastiera**, in alto a destra nel titolo, in gioco e in pausa, cambia modalità e ricorda la scelta. Il codice è isolato in `src/touch.ts` e `src/touch.css`.
+Sugli schermi touch compaiono un joystick (8 direzioni) e i pulsanti a icona Interagisci (lente), Taccuino, Mappa e Pausa. Il pulsante **Comandi: Touch / Tastiera**, in alto a destra nel titolo, in gioco e in pausa, cambia modalità e ricorda la scelta. L'icona a cursori in alto a destra apre il menu dei parametri (come F2). Sugli schermi touch la dimensione ASCII predefinita è 6 invece di 7. Il codice è isolato in `src/touch.ts` e `src/touch.css`.
 
 ## Director’s Cut
 
