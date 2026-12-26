@@ -5,10 +5,28 @@
   display: none;
 }
 
-.input-toggle {
+.tuning {
   position: fixed;
   top: 8px;
   right: 8px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 50%;
+  background: #090b0d99;
+  opacity: 0.6;
+}
+aside {
+  z-index: 1;
+}
+
+.input-toggle {
+  position: fixed;
+  top: 8px;
+  right: 48px;
   padding: 6px 10px;
   font-size: 12px;
   border: 1px solid #fff5;
@@ -83,7 +101,8 @@ body.touch main.cinema ~ .pad .scene {
   width: 52px;
   height: 52px;
 }
-.pad svg {
+.pad svg,
+.tuning svg {
   width: 55%;
   height: 55%;
   fill: none;
@@ -116,7 +135,7 @@ body.touch .pause .sound {
   position: static;
   margin-left: 16px;
 }
-body.touch button:not(.pad button, .input-toggle) {
+body.touch button:not(.pad button, .input-toggle, .tuning) {
   min-height: 44px;
 }
 
