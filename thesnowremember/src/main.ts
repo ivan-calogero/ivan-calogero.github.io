@@ -1,6 +1,7 @@
 import { score, nextSong, showTrack } from "./music";
 import cues from "./score.json";
 import "./closeup.css";
+import "./touch";
 import { cuts, eligible, shotPage } from "./interludes";
 import { observation, thoughts } from "./story";
 let noteUntil = 0,

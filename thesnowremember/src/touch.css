@@ -1,0 +1,158 @@
+.pad,
+.pad > *,
+.input-toggle,
+.rotate {
+  display: none;
+}
+
+.input-toggle {
+  position: fixed;
+  top: 8px;
+  right: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  border: 1px solid #fff5;
+  background: #090b0dcc;
+}
+main.title ~ .input-toggle,
+main.pause ~ .input-toggle,
+main.play ~ .input-toggle {
+  display: block;
+}
+
+body.touch {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+body.touch .pad {
+  display: contents;
+}
+body.touch main.play ~ .pad .stick,
+body.touch main.play ~ .pad .actions,
+body.touch main.cinema ~ .pad .scene {
+  display: flex;
+}
+.stick,
+.actions,
+.scene {
+  position: fixed;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  touch-action: none;
+}
+.stick {
+  left: max(20px, env(safe-area-inset-left));
+  width: 90px;
+  height: 90px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #fff5;
+  border-radius: 50%;
+  background: #090b0d88;
+}
+.stick i {
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  background: #e4ba78aa;
+  pointer-events: none;
+}
+.actions,
+.scene {
+  right: max(16px, env(safe-area-inset-right));
+  gap: 6px;
+  align-items: flex-end;
+}
+.actions {
+  display: none;
+}
+.actions button,
+.scene button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid #fff5;
+  border-radius: 50%;
+  background: #090b0dcc;
+  touch-action: none;
+}
+.actions .interact {
+  width: 52px;
+  height: 52px;
+}
+.pad svg {
+  width: 55%;
+  height: 55%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+main.play:has(.hint) ~ .pad .interact {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+body.touch .guide,
+body.touch .hint kbd,
+body.touch .pause h2 + p {
+  display: none;
+}
+body.touch .hint {
+  bottom: auto;
+  top: 12px;
+}
+body.touch .sub {
+  bottom: auto;
+  top: 18%;
+  max-width: 60vw;
+  font-size: 15px;
+}
+body.touch .pause .sound {
+  position: static;
+  margin-left: 16px;
+}
+body.touch button:not(.pad button, .input-toggle) {
+  min-height: 44px;
+}
+
+@media (max-height: 500px) {
+  body.touch .panel {
+    padding: 14px 20px;
+    max-height: 92vh;
+  }
+  body.touch .pause,
+  body.touch .book,
+  body.touch .exam {
+    padding: 0;
+  }
+  body.touch .panel h2 {
+    font-size: 24px;
+    margin: 4px 0 10px;
+  }
+  body.touch .notebook .list {
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+@media (orientation: portrait) {
+  body.touch .rotate {
+    display: block;
+    position: fixed;
+    top: 48px;
+    left: 50%;
+    translate: -50%;
+    width: max-content;
+    max-width: 90vw;
+    padding: 6px 12px;
+    background: #090b0dee;
+    border: 1px solid var(--gold);
+    font-size: 13px;
+    pointer-events: none;
+  }
+}
