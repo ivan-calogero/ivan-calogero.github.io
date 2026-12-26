@@ -18,6 +18,10 @@ Apri **The Snow Remembers.html** in Chrome desktop con WebGL 2 attivo. Il file c
 
 La lettera è nell'auto. Segui il marciapiede verso la veranda a sinistra del diner. Avvicinati ai mobili per esaminarli. Il taccuino riporta la pista attuale. La partita si salva sul dispositivo a ogni scoperta, durante gli spostamenti e quando lasci la pagina. Al titolo premi Invio per riprendere, N e poi S per ricominciare o Esc per annullare. Usa lo stesso browser, profilo e percorso. Spostare l'HTML può separare la partita dal suo salvataggio. Il salvataggio conserva luogo, coordinate, direzione, letture, scoperte, eventi e monologhi. La ripresa conserva anche il punto delle sequenze durante un normale ricaricamento.
 
+## Comandi touch
+
+Sugli schermi touch compaiono un joystick (8 direzioni) e i pulsanti a icona Interagisci (lente), Taccuino, Mappa e Pausa. Il pulsante **Comandi: Touch / Tastiera**, in alto a destra nel titolo, in gioco e in pausa, cambia modalità e ricorda la scelta. Il codice è isolato in `src/touch.ts` e `src/touch.css`.
+
 ## Director’s Cut
 
 Il checkpoint Git `fase-4` (335ba01) conserva la versione approvata. La nuova edizione ha 52 reperti e cinque confronti. Per vedere tutto l'arco di Blackwell inizia una partita nuova in un profilo separato. Gli slot precedenti mantengono le rivelazioni già raggiunte. Una nuova partita confermata sostituisce lo slot del profilo attivo.
