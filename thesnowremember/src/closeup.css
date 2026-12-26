@@ -1,0 +1,116 @@
+.reflection {
+  background: linear-gradient(
+    180deg,
+    #040405 6%,
+    #090909b8 24%,
+    #070708ae 50%,
+    #060607 83%
+  );
+  text-align: center;
+}
+.closeup {
+  display: grid;
+  grid-template-rows: 59vh 21vh 7vh;
+  width: 100%;
+  justify-items: center;
+  align-items: center;
+}
+.closeup > div {
+  animation: drift 18s linear forwards;
+  transform-origin: center;
+}
+@keyframes drift {
+  from {
+    transform: scale(0.97) rotate(-1.6deg);
+  }
+  to {
+    transform: scale(1.055) rotate(-0.6deg);
+  }
+}
+.closeup pre {
+  display: block;
+  color: #22211f;
+  text-align: left;
+  background:
+    repeating-linear-gradient(2deg, #00000006 0 1px, transparent 1px 3px),
+    linear-gradient(108deg, #998f7d, #d9d3c4 22%, #e0dbce 67%, #aaa08d);
+  font:
+    bold min(2.65vw, 2.7vh)/1.13 "Courier New",
+    monospace;
+  letter-spacing: 0;
+  padding: 2vh 2vw;
+  margin: 2vh auto 0;
+  border: 4px double #6f6556;
+  box-shadow: 0 10px 40px #000b;
+  white-space: pre;
+  overflow: visible;
+}
+.closeup b {
+  color: #7d3920;
+}
+.closeup blockquote {
+  margin: 0 auto;
+  border: 0;
+  padding: 0;
+  max-width: min(90vw, 56ch);
+  font:
+    min(3.2vw, 3.2vh)/1.45 "Courier New",
+    monospace;
+  color: #f6f2e8;
+  text-wrap: balance;
+  animation: dissolve 0.5s ease;
+}
+@keyframes dissolve {
+  from {
+    opacity: 0;
+  }
+}
+.closeup footer {
+  display: flex;
+  gap: 3vw;
+  color: #b1aba0;
+  margin: 0;
+}
+.closeup small {
+  letter-spacing: 0.23em;
+  color: #d9bd90;
+}
+.play .annotation {
+  position: absolute;
+  top: 10%;
+  left: 3%;
+  font-size: clamp(11px, 1vw, 17px);
+  color: #e2c89b;
+  background: #0c0b09cc;
+  padding: 0.4em 0.8em;
+}
+.compare .matrix {
+  max-height: 43vh;
+  overflow: auto;
+}
+.compare .matrix p {
+  white-space: pre-line;
+}
+
+.matrix:has(strong:nth-of-type(4)) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.matrix strong {
+  font-size: clamp(12px, 1.08vw, 17px);
+}
+.matrix p {
+  overflow-wrap: anywhere;
+}
+.compare .panel {
+  width: min(1120px, 94vw);
+}
+.compare .matrix {
+  scrollbar-color: #776849 #dad5c6;
+}
+@media (max-width: 760px) {
+  .compare .matrix,
+  .compare .matrix:has(strong:nth-of-type(4)) {
+    display: block;
+  }
+}

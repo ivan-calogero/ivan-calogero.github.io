@@ -1,0 +1,165 @@
+[
+  {
+    "id": "carbon",
+    "title": "Il retro della matrice",
+    "type": "Diner",
+    "area": "diner",
+    "x": -3,
+    "z": 2,
+    "requires": [
+      "table"
+    ],
+    "content": "SABATO 11 DIC  ·  06:40  /  318\n«Il solito per Sullivan. L’altro al Roosevelt, come il venerdì scorso. Stavolta lo porti su il fattorino.»",
+    "comment": "Il secondo caffè andava al Roosevelt. Non sapevo ancora per chi, ma Jim poteva averlo ordinato per telefono.",
+    "detail": "L’angolo strappato combacia con la traccia sull’orario. Un segno rotondo sul foglio, della misura di una tazza.",
+    "discovered": false,
+    "updates": []
+  },
+  {
+    "id": "calls",
+    "title": "Chiamate di servizio",
+    "type": "Centralino",
+    "area": "police",
+    "x": -3,
+    "z": 1.9,
+    "requires": [],
+    "content": "POSTO 047   ·   CHIAMATE\n26 NOV   Roosevelt   207\n03 DIC   Roosevelt   207\n10 DIC   Roosevelt   207\n11 DIC   Roosevelt   207   06:32\n«Salgo io»   /   voce non annotata",
+    "comment": "Dal posto di Jim chiamavano sempre la 207 del Roosevelt. Anche la mattina che sparì.",
+    "detail": "Qualcuno ha tirato una riga sulla quarta chiamata. La carta carbone non ne ha tenuto conto.",
+    "discovered": false,
+    "updates": []
+  },
+  {
+    "id": "reports",
+    "title": "Due copie dello stesso verbale",
+    "type": "Ufficio del capo",
+    "area": "police",
+    "x": 3,
+    "z": -2.46,
+    "requires": [],
+    "content": "SEQUESTRO  ·  PONTE SUD\n3 dicembre   /   turno B\n\nCopia dell’agente   6 casse\nRegistro del capo   2 casse\n\nMedesima firma. Ore diverse.\n\nDISTINTA ALLEGATA\nBLACKWELL MOTOR WORKS — TRASPORTI\nVicolo del Torchio · turno B",
+    "comment": "Nel registro del capo mancavano quattro casse sequestrate. Sulla distinta dei trasporti c’era un nome. Blackwell.",
+    "detail": "Sulla copia a matita il magazziniere aveva lasciato un segno, un piccolo triangolo. Sul registro, accanto al suo nome, una macchia di colla.",
+    "discovered": false,
+    "updates": []
+  },
+  {
+    "id": "recruits",
+    "title": "La prima divisa",
+    "type": "Fotografia",
+    "area": "police",
+    "x": 3,
+    "z": 2,
+    "requires": [],
+    "content": "BUTTE   ·   MAGGIO 1919\nJ. Mercer e J. Sullivan\n\nDue reclute, un cappello solo. Il fotografo l’aveva tagliato a metà per farci stare nella cornice.",
+    "comment": "Quel giorno Jim mi prestò due dollari. A ripensarci, non glieli avevo mai restituiti.",
+    "detail": "Sul retro, di mio pugno, «Quando saremo noi a dare gli ordini». Non ricordavo di averlo scritto.",
+    "discovered": false,
+    "updates": []
+  },
+  {
+    "id": "register",
+    "title": "Registro degli ospiti",
+    "type": "Roosevelt",
+    "area": "hotel",
+    "x": -3,
+    "z": -1.7,
+    "requires": [],
+    "content": "CAMERA 207   /   PIANO II\nRobert Hale  ·  Herald\n\n26 XI   visita   J.S.\n03 XII  visita   J.S.\n10 XII  visita   J.S.\n11 XII  ore 06:50   J.S.\nVisite registrate all’ingresso, anche in assenza dell’ospite. Autorizzazioni presso la reception.",
+    "comment": "Hale occupava la 207. J.S. poteva essere Jim, ma due iniziali non erano una testimonianza.",
+    "detail": "Il portiere annotava anche le visite brevi. Per l’ultima manca l’ora d’uscita. Il registro delle chiavi è accanto alle scale.",
+    "discovered": false,
+    "updates": []
+  },
+  {
+    "id": "key",
+    "title": "La chiave di riserva",
+    "type": "Portineria",
+    "area": "hotel",
+    "x": 3,
+    "z": -2.25,
+    "requires": [
+      "meeting"
+    ],
+    "content": "207  /  ROBERT HALE\n\n«Al signor Sullivan, anche se non sono in camera. Conosce la strada.»\n\nUna chiave di ottone nella busta.\nIl portiere autorizza il latore della chiave ad accedere alla 207 per ritirare le carte lasciate a Sullivan.",
+    "comment": "Per vedersi servivano due uomini. Per lasciarsi qualcosa bastava una chiave.",
+    "detail": "Sul risvolto della busta qualcuno aveva scritto «scale a destra». La chiave è quella del secondo piano.",
+    "discovered": false,
+    "updates": []
+  },
+  {
+    "id": "notes",
+    "title": "Taccuino di Robert Hale",
+    "type": "Stanza 207",
+    "area": "suite",
+    "x": -3,
+    "z": -2,
+    "requires": [],
+    "content": "R. HALE  /  PROMEMORIA\n△   Ponte Sud. Sei, non due.\n○   Chi ha firmato l’uscita?\n×   Rivedere il turno di notte.\n\nJim chiede di tenere i nomi fuori dal giornale. Originali al mio tavolo, in redazione all’Herald.",
+    "comment": "Hale aveva contato più casse del capo. Jim gli chiedeva di tacere i nomi. All’Herald erano rimasti gli originali.",
+    "detail": "Una pagina manca. Sulla successiva è rimasto il solco di tre figure, nello stesso ordine.",
+    "discovered": false,
+    "updates": []
+  },
+  {
+    "id": "threat",
+    "title": "Una busta senza francobollo",
+    "type": "Lettera",
+    "area": "suite",
+    "x": 3,
+    "z": 1.9,
+    "requires": [],
+    "content": "SULLIVAN,\n\nLa prossima volta che esci dal bar guarda bene chi ti accompagna. Smetti di salire quelle scale.",
+    "comment": "Chi l’aveva scritto sapeva dove Jim beveva e quali scale prendeva. Non mi piaceva il tono.",
+    "detail": "Il bordo è stato tagliato con un righello. Nessuna firma. Il timbro a secco del Roosevelt sotto la piega.",
+    "discovered": false,
+    "updates": []
+  },
+  {
+    "id": "accounts",
+    "title": "Spese non rimborsate",
+    "type": "Contabilità",
+    "area": "press",
+    "x": -3,
+    "z": 1.65,
+    "requires": [],
+    "content": "HERALD  /  ANTICIPI J.S.\nCOPIE UNION TRUST\n26 XI    n. 212   △   $25\n03 XII   n. 246   ○   $25\n10 XII   n. 281   ×   $25\n\nRimborso richiesto da R. Hale per conto di J.S. · RESPINTO",
+    "comment": "Ogni settimana un anticipo uguale, ogni volta un segno diverso. Il giornale si era rifiutato di pagare il conto.",
+    "detail": "Gli importi erano rimasti a carico di chi aveva anticipato il denaro. Il contabile non li aveva iscritti fra le spese del giornale.",
+    "discovered": false,
+    "updates": []
+  },
+  {
+    "id": "draft",
+    "title": "La bozza in piombo",
+    "type": "Bozze",
+    "area": "press",
+    "x": 3,
+    "z": -2.5,
+    "requires": [
+      "notes",
+      "reports"
+    ],
+    "content": "BITTER CREEK HERALD\nEDIZIONE SOSPESA  /  R. HALE\n\n«Al Ponte Sud furono sequestrate sei casse. Ne restano due. Due agenti hanno sostituito i verbali dopo il turno. Un sergente incassava una quota per ogni prova scomparsa.»",
+    "comment": "Hale aveva scritto delle casse sparite. L’articolo era rimasto in tipografia. Volevo capire che cosa significavano quei segni.",
+    "detail": "LEGENDA DI HALE\nCompensi per tre fonti distinte\n△ Magazziniere · verbale originale\n○ Centralinista · registro uscite\n× Agente di notte · deposizione\nUna ricevuta per persona. Nomi riservati.",
+    "discovered": false,
+    "updates": []
+  },
+  {
+    "id": "transfer",
+    "title": "Scheda di trasferimento",
+    "type": "Archivio",
+    "area": "police",
+    "x": -3.52,
+    "z": -2.7,
+    "requires": [
+      "truth"
+    ],
+    "content": "RICHIESTA RISERVATA  /  047\n10 dicembre 1937\n\nFASCICOLO   1932\nTrasferito il 4 marzo 1935\nARCHIVI MUNICIPALI\n\nRichiedente   J. Sullivan",
+    "comment": "Jim aveva chiesto una pratica del 1932 il giorno prima di sparire. Il fascicolo era stato trasferito agli archivi municipali.",
+    "detail": "Dove un tempo c’era un’etichetta restava solo un rettangolo più chiaro. Mi segnai l’anno e la data del trasferimento.",
+    "discovered": false,
+    "updates": []
+  }
+]

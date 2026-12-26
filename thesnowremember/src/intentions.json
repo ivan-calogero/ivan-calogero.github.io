@@ -1,0 +1,211 @@
+{
+  "transitions": {
+    "start": {
+      "thought": "Jim aveva messo l’indirizzo. Il favore aveva preferito lasciarlo in bianco.",
+      "lead": "Comincio da casa sua. Voglio capire che cosa ha lasciato a metà."
+    },
+    "debt": {
+      "thought": "Ogni settimana la stessa somma. Un debito, forse. Non sapevo con chi.",
+      "lead": "Devo capire a chi andavano quei soldi."
+    },
+    "ledger": {
+      "thought": "Di solito al diner restava una copia delle ricevute. Jim aveva conservato la sua.",
+      "lead": "Cercherò al diner la copia del conto di Jim."
+    },
+    "table": {
+      "thought": "Uno dei due caffè era da portar via. Magari la seconda sedia era rimasta vuota.",
+      "lead": "Dovrei dare un’occhiata al tavolo quattro."
+    },
+    "carbon": {
+      "thought": "Quindici minuti tra il conto e l’autobus. Sul bordo dell’orario era rimasto il segno di una carta carbone.",
+      "lead": "Forse al diner è rimasta anche l’annotazione della cameriera."
+    },
+    "access": {
+      "thought": "Il secondo caffè andava al Roosevelt. Se Jim lo aveva ordinato dal distretto, poteva esserci una traccia.",
+      "lead": "Dovrei controllare le chiamate al distretto."
+    },
+    "coffee": {
+      "thought": "Il caffè andava al Roosevelt. Dal posto di Jim chiamavano proprio quell’albergo.",
+      "lead": "Devo scoprire chi occupava la 207 del Roosevelt."
+    },
+    "meeting": {
+      "thought": "J.S. compariva più volte sul registro. Le iniziali coincidevano, ma non dimostravano un incontro.",
+      "lead": "Voglio sapere a chi Hale lasciava entrare nella 207."
+    },
+    "blackmail": {
+      "thought": "Le visite e i pagamenti coincidevano. Non sapevo se Jim stesse comprando il silenzio di qualcuno o qualcosa di diverso.",
+      "lead": "Devo seguire il denaro, senza dare ancora la colpa a Jim."
+    },
+    "key": {
+      "thought": "Per vedersi servivano due uomini. Per lasciarsi qualcosa bastava una chiave.",
+      "lead": "Entrerò nella 207. Voglio vedere cosa si lasciavano."
+    },
+    "mismatch": {
+      "thought": "Il capo aveva registrato meno casse di quelle sequestrate. La distinta portava il nome di Blackwell.",
+      "lead": "Voglio seguire le casse sparite fino a Blackwell Motor Works."
+    },
+    "draft": {
+      "thought": "Hale aveva lasciato gli originali in redazione. Forse l’articolo spiegava perché.",
+      "lead": "Hale ha lasciato gli originali all’Herald. Voglio leggere quello che preparava."
+    },
+    "cut": {
+      "thought": "Lo 047 è sul conto e sullo scarico. Bastava a mettere Jim sul camion?",
+      "lead": "Devo capire chi poteva usare lo 047."
+    },
+    "seal": {
+      "thought": "Sul foglio di Blackwell c’erano quattro sigilli. Volevo sapere quali erano rimasti in custodia al distretto.",
+      "lead": "Voglio verificare quali casse restarono al distretto."
+    },
+    "blotter": {
+      "thought": "Tre venerdì. Venticinque dollari ogni volta. Avevo già visto quelle cifre tra le carte di Jim.",
+      "lead": "Dovrei tornare a casa di Jim e rileggere i suoi conti alla luce di quelli di Blackwell."
+    },
+    "shipment": {
+      "thought": "La fattura raccontava il lavoro finito. Volevo sentire la versione del magazziniere.",
+      "lead": "Voglio capire se Blackwell ha davvero montato i ricambi pagati dal Comune."
+    },
+    "fraud": {
+      "thought": "Il Comune aveva pagato per montare ricambi ancora chiusi nelle casse. Restava da capire che parte avesse Jim.",
+      "lead": "Adesso devo seguire i vaglia di Jim. Chi incassava?"
+    },
+    "compare": {
+      "thought": "Una spesa ogni venerdì. A cambiare era il segno che Hale ci metteva accanto.",
+      "lead": "Voglio scoprire a chi andavano i soldi di Jim. I segni di Hale potrebbero dirmelo."
+    },
+    "truth": {
+      "thought": "",
+      "lead": "Voglio sapere quali carte Jim aveva chiesto a nome suo."
+    },
+    "correction": {
+      "thought": "Avevo scambiato il numero di un uomo per la sua firma. Le prove mi avevano costretto a leggere meglio.",
+      "lead": ""
+    },
+    "trail": {
+      "thought": "Una pratica vecchia di cinque anni. Jim l’aveva richiesta il giorno prima di sparire.",
+      "lead": "Dovrei andare agli archivi municipali e cercare il fascicolo del 1932."
+    },
+    "rumour": {
+      "thought": "Il 1932. Era l’anno in cui dicevano che Margaret fosse partita. Forse c’entrava qualcosa.",
+      "lead": "Voglio vedere se in quelle carte c’è il nome di Margaret."
+    },
+    "books": {
+      "thought": "Margaret segnalò un doppio pagamento. Le pagine del registro mancano. Resta il rimando al telegrafo.",
+      "lead": "Devo chiarire cosa aveva scoperto Margaret in ragioneria."
+    },
+    "signature": {
+      "thought": "Una firma in fondo a un foglio può voler dire più di una cosa.",
+      "lead": "Voglio capire che cosa firmò Margaret e chi autorizzò la spesa."
+    },
+    "risk": {
+      "thought": "Margaret aveva contestato la spesa. L’agente autorizzò il pagamento. A lei minacciarono di togliere la paga.",
+      "lead": "Dovrei seguire il riferimento lasciato da Margaret al telegrafo della stazione."
+    },
+    "federal": {
+      "thought": "Margaret promise al procuratore di portare le copie a Helena di persona.",
+      "lead": "Devo verificare se riuscì a prendere quel treno."
+    },
+    "crossing": {
+      "thought": "Un biglietto intatto, un uomo al varco e uno sul treno. Le loro storie combaciavano?",
+      "lead": "Devo capire se Margaret salì sul treno per Helena."
+    },
+    "noTrain": {
+      "thought": "Margaret non salì sul treno per Helena. La valigia rimase alla stazione. Per gli effetti personali il registro rimanda al custode del cimitero.",
+      "lead": "Dovrei andare dal custode e capire che cosa aveva registrato."
+    },
+    "burial": {
+      "thought": "La ricevuta era sua. Ma poteva essere finita in un’altra tasca.",
+      "lead": "Voglio sapere chi riconobbe la donna che aveva la ricevuta."
+    },
+    "identity": {
+      "thought": "Ruth riconobbe Margaret. I calchi lo confermano. Il referto sotto la targhetta C–14 può spiegare come è morta.",
+      "lead": "Devo leggere il referto originale associato alla tomba C–14."
+    },
+    "loss": {
+      "thought": "",
+      "lead": "Voglio capire quali documenti Jim aveva consultato dopo aver letto quel referto."
+    },
+    "east": {
+      "thought": "«Se viene Jack.» Aveva lasciato posto al dubbio perfino mentre mi aspettava.",
+      "lead": "Devo raggiungere Jim al deposito municipale, dall’ingresso est."
+    },
+    "threshold": {
+      "thought": "",
+      "lead": "Entro. Voglio vedere quali originali aveva chiesto Jim."
+    },
+    "inside": {
+      "thought": "Di un verbale si facevano più copie. Contavo sull’abitudine di qualcuno di tenere la sua.",
+      "lead": "Devo ricostruire l’intervento confrontando i documenti del deposito."
+    },
+    "difference": {
+      "thought": "Il comando conosceva la conducente prima di inviare l’ordine. Mi mancava il rapporto dell’agente mandato alla curva.",
+      "lead": "Devo trovare il rapporto originale di quell’intervento."
+    },
+    "memory": {
+      "thought": "",
+      "lead": "Devo verificare la targa che scrissi quella notte."
+    },
+    "match": {
+      "thought": "",
+      "lead": "Voglio sapere chi guidava la macchina che colpii."
+    },
+    "reckoning": {
+      "thought": "",
+      "lead": "Voglio sapere da quanto tempo Jim conosceva la mia firma."
+    },
+    "prepared": {
+      "thought": "Ripensai a tutte le volte che mi aveva chiesto come stavo. Glielo avevo sempre detto.",
+      "lead": "Devo raggiungerlo dove ha messo al sicuro le copie."
+    },
+    "letter": {
+      "thought": "",
+      "lead": ""
+    },
+    "farewell": {
+      "thought": "",
+      "lead": "PORTA LA VERITÀ FUORI DA BITTER CREEK."
+    },
+    "carry": {
+      "thought": "",
+      "lead": ""
+    },
+    "complete": {
+      "thought": "",
+      "lead": ""
+    }
+  },
+  "lead": {
+    "ticket": "Cercherò al diner la copia del conto di Jim.",
+    "ledger": "Dovrei dare un’occhiata al tavolo quattro.",
+    "table": "Forse al diner è rimasta anche la parte del foglio con le annotazioni della cameriera.",
+    "carbon": "Dovrei controllare i registri delle chiamate al distretto.",
+    "calls": "Voglio sapere chi occupava la camera 207 del Roosevelt.",
+    "reports": "Dovrei capire dove sono finite le casse del Ponte Sud.",
+    "key": "Entrerò nella 207. Voglio vedere cosa si lasciavano.",
+    "notes": "Dovrei cercare gli originali che Hale ha lasciato all’Herald.",
+    "draft": "Voglio vedere come il giornale registrava le spese di Hale.",
+    "freight": "Voglio sapere se quelle casse sono ancora a Blackwell.",
+    "stock": "Voglio sapere che cosa Blackwell si fece pagare dal Comune.",
+    "invoice": "Devo verificare se i pezzi dichiarati montati erano davvero usciti dalle casse.",
+    "seal": "Devo confrontare i sigilli delle casse con la fattura Blackwell.",
+    "transfer": "Dovrei cercare agli archivi municipali il fascicolo del 1932.",
+    "audit": "Devo chiarire che cosa aveva firmato Margaret e perché chiedeva delle copie.",
+    "objection": "Dovrei vedere come avevano risposto alla sua obiezione.",
+    "lesson": "Voglio capire che cosa firmò Margaret e chi autorizzò la spesa.",
+    "warning": "Voglio capire che cosa firmò Margaret e chi autorizzò la spesa.",
+    "gate": "Voglio verificare se Margaret riuscì a salire sul treno per Helena.",
+    "wire": "Devo scoprire se Margaret riuscì a prendere quel treno.",
+    "rail": "Dovrei controllare il registro delle partenze e la testimonianza del varco.",
+    "manifest": "Mi serve il confronto tra il registro del treno e quello del varco.",
+    "burial": "Devo trovare una conferma dell’identità della donna.",
+    "witness": "Mi serve un’altra conferma di chi fosse la donna.",
+    "dental": "Devo leggere il referto originale per capire come fosse morta.",
+    "permit": "Devo raggiungere Jim al deposito municipale, dall’ingresso est.",
+    "filed": "Devo capire da dove veniva quel rapporto.",
+    "order": "Voglio capire da dove veniva quella descrizione.",
+    "dispatch": "Devo confrontare quella targa con i rapporti dell’intervento.",
+    "switch": "Devo trovare il rapporto originale dell’agente che ricevette l’ordine.",
+    "signed": "Devo confrontare la targa che scrissi quella notte con quella del garage.",
+    "winter": "Devo raggiungerlo nel locale dove ha messo al sicuro le copie.",
+    "bundle": "PORTA LA VERITÀ FUORI DA BITTER CREEK."
+  }
+}

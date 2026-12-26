@@ -1,0 +1,252 @@
+{
+  "clues": [
+    {
+      "id": "filed",
+      "title": "La copia agli atti",
+      "type": "Distretto",
+      "area": "depot",
+      "x": -3,
+      "z": 1.86,
+      "requires": [
+        "inside"
+      ],
+      "content": "18 XI 1932   /   VERBALE 86\nCurva del mulino, ore 17:42\nBerlina scura. Targa illeggibile.\n\nUomo armato, ferito a una spalla. Dimesso dopo le cure. Nessun altro occupante.\n\nVisto del capitano. Archiviare.",
+      "comment": "La curva del mulino. Conoscevo quel posto fin troppo bene. Nel rapporto si parlava di un uomo dimesso, ma non c’era il suo nome.",
+      "detail": "Il numero del ricovero è quello di un bracciante caduto da un fienile il 12 novembre. Sei giorni prima.",
+      "discovered": false,
+      "updates": []
+    },
+    {
+      "id": "order",
+      "title": "L’ordine di servizio",
+      "type": "Centrale",
+      "area": "depot",
+      "x": 3,
+      "z": 1.86,
+      "requires": [
+        "inside"
+      ],
+      "content": "18 XI 1932   /   ORE 17:31\nPattuglia alla curva del mulino\n\nFermare la berlina nera col fanale destro rotto. Rapinatore in fuga, armato. Viaggia solo. Può sparare.\n\nOrdine diretto del capitano.",
+      "comment": "Un uomo senza nome. Per la macchina avevano indicato persino il fanale rotto.",
+      "detail": "Nessun avviso di rapina nel registro delle chiamate. Il messaggio era partito dall’ufficio del capitano.",
+      "discovered": false,
+      "updates": []
+    },
+    {
+      "id": "dispatch",
+      "title": "Il foglio del garage",
+      "type": "Parco comunale",
+      "area": "depot",
+      "x": -3,
+      "z": -2.35,
+      "requires": [
+        "inside"
+      ],
+      "content": "18 XI 1932   /   ORE 17:18\nBerlina comunale 8 • MT 416\nFanale posteriore destro rotto.\n\nRitiro personale · M. Sullivan\nDestinazione · stazione\nPasseggeri · nessuno",
+      "comment": "Margaret ritirò la berlina del Comune. Era sola, diretta alla stazione. Mi segnai la targa.",
+      "detail": "Allegata la ricevuta della rimessa. «Rientro col carro attrezzi dalla curva del mulino. Vetro posteriore in frantumi.»",
+      "discovered": false,
+      "updates": []
+    },
+    {
+      "id": "switch",
+      "title": "La linea privata",
+      "type": "Copia stenografica",
+      "area": "depot",
+      "x": 3,
+      "z": -2.35,
+      "requires": [
+        "inside"
+      ],
+      "content": "18 XI 1932   /   ORE 17:24\nGarage → ufficio del capitano\n«Alla guida della 8 c’è la signora Sullivan, sola. Ha le copie.»\n\n17:28  Capitano → vice\n«Passatela per la macchina del rapinatore. All’agente niente nome. Mandatelo alla curva.»",
+      "comment": "Il garage aveva detto al capitano chi guidava. Poco dopo lui parlava di un rapinatore. Che cosa aveva sentito la pattuglia?",
+      "detail": "In calce, il segno tondo che Hale usava per la seconda fonte. L’ordine alla pattuglia partì tre minuti più tardi.",
+      "discovered": false,
+      "updates": []
+    },
+    {
+      "id": "signed",
+      "title": "Jack Mercer — personale",
+      "type": "Originale",
+      "area": "study",
+      "x": -3,
+      "z": -2.25,
+      "requires": [
+        "filed",
+        "order",
+        "dispatch",
+        "switch"
+      ],
+      "content": "18 XI 1932   /   VERBALE 86\nCurva del mulino, ore 17:42\n\n«Ho sparato un solo colpo attraverso il vetro posteriore della MT 416. Non ho visto in viso il conducente. Il capitano mi ha ordinato di tornare al posto di blocco.»\n\nAgente   Jack Mercer",
+      "comment": "La J scendeva sotto il rigo. La firma era mia.",
+      "detail": "Copia a carbone della prima stesura, controfirmata dal capitano. A matita, una nota di Jack del mattino dopo. «Dice che l’hanno dimesso. Caso chiuso.»",
+      "discovered": false,
+      "updates": []
+    },
+    {
+      "id": "winter",
+      "title": "Il quaderno di Jim",
+      "type": "Diario",
+      "area": "study",
+      "x": 3,
+      "z": -2.26,
+      "requires": [
+        "reckoning"
+      ],
+      "content": "27 XI 1932\n«Ruth ha riconosciuto Meg. Ho visto il turno di Jack, la scheda del garage e il referto. Un colpo solo. So chi ha sparato. Non so cosa gli abbiano detto.»\n\n4 III 1935\n«Spostano le carte. Gli ho stretto la mano oggi. Ho dovuto usare tutte e due le mie.»\n\n10 XII 1937 · «Ho il verbale, l’ordine e le parole del capitano. Ora posso dimostrare che gli hanno mentito. Ho messo le carte in ordine per lui. La copia da portare via è nel locale di servizio.»",
+      "comment": "Ripensai a tutte le volte che mi aveva chiesto come stavo. Glielo avevo sempre detto.",
+      "detail": "Tre date, la stessa mano. Sull’ultima pagina Jim aveva ripassato la parola «dimostrare».",
+      "discovered": false,
+      "updates": []
+    },
+    {
+      "id": "letter",
+      "title": "L’ultima lettera",
+      "type": "Personale",
+      "area": "service",
+      "x": -2.5,
+      "z": -1.74,
+      "requires": [
+        "winter"
+      ],
+      "content": "Jack,\n\nper cinque anni ho cercato di odiarti.\n\nDio solo sa quanto ci abbia provato.\n\nMa ti conoscevo prima che conoscessi Margaret. Conoscevo l'uomo che eri prima che questa città ci rovinasse entrambi.\n\nNon sapevi chi ci fosse in quella macchina.\n\nLoro sì.\n\nNon ti ho chiamato qui per vendicarmi. Ti ho chiamato perché sei l'ultimo uomo a cui posso affidare la verità.\n\nNon farmi pentire di averti perdonato.\n\nJim.",
+      "comment": "",
+      "detail": "Jim era morto. Nella tasca interna del cappotto, una busta datata 11 dicembre 1937. «Per Jack, se non riesco a dargli le carte di persona.»",
+      "discovered": false,
+      "updates": []
+    },
+    {
+      "id": "bundle",
+      "title": "La cartella di tela",
+      "type": "Registro di lavoro",
+      "area": "service",
+      "x": 3,
+      "z": -1.92,
+      "requires": [
+        "farewell"
+      ],
+      "content": "11 XII 1937   /   J. SULLIVAN\n«Lasciata la 207. Per salvare gli originali destinati al macero mi sono chiuso qui. Ho spedito l’invito a Jack. Sa dove abito. Il custode gli darà la strada.»\n\n«La scala del soppalco ha ceduto. Ho portato giù la cassa. Non riesco a stare in piedi.»",
+      "comment": "Sul dorso, nell’ordine in cui Jim li aveva messi, i quattro fogli mancanti, le deposizioni e il mio rapporto. Li presi tutti.",
+      "detail": "La busta che avevo in tasca portava il timbro dell’11 e quello del sacco postale bloccato al passo. Consegnata il 22.",
+      "discovered": false,
+      "updates": []
+    }
+  ],
+  "events": [
+    {
+      "id": "difference",
+      "requires": [
+        "filed",
+        "order",
+        "dispatch",
+        "switch"
+      ],
+      "section": "Collegamenti",
+      "text": "Il comando conosceva la conducente prima di inviare l’ordine. Mi mancava il rapporto dell’agente mandato alla curva."
+    },
+    {
+      "id": "match",
+      "requires": [
+        "signed",
+        "memory"
+      ],
+      "section": "Interrogativi",
+      "text": "Quale vettura colpì il proiettile alla curva del mulino?"
+    },
+    {
+      "id": "reckoning",
+      "requires": [
+        "match",
+        "linked"
+      ],
+      "section": "Fatti",
+      "text": "Fui io a sparare a Margaret. Il comando sapeva chi guidava. Mi dissero che avevo ferito un uomo e che era sopravvissuto."
+    },
+    {
+      "id": "prepared",
+      "requires": [
+        "winter"
+      ],
+      "section": "Collegamenti",
+      "text": "Jim sapeva chi aveva sparato dal 1932. Il 10 dicembre 1937 aveva finalmente provato l’inganno. Le copie sono nel locale di servizio."
+    },
+    {
+      "id": "farewell",
+      "requires": [
+        "letter",
+        "still"
+      ],
+      "section": "Fatti",
+      "text": "Jim è morto. La sua lettera era nella tasca interna del cappotto."
+    },
+    {
+      "id": "carry",
+      "requires": [
+        "bundle"
+      ],
+      "section": "Fatti",
+      "text": "Ho preso gli originali e il mio verbale. La mia firma resta al suo posto."
+    },
+    {
+      "id": "complete",
+      "requires": [
+        "carry",
+        "departed"
+      ],
+      "section": "Fatti",
+      "text": "Ho lasciato Bitter Creek con le carte di Jim."
+    }
+  ],
+  "puzzle": {
+    "question": "Che cosa mi permette di stabilire chi era nella macchina che colpii?",
+    "choices": [
+      "La targa del mio rapporto e la firma di chi ritirò da sola quella berlina.",
+      "Il ricovero citato nella copia archiviata dal capitano.",
+      "Il fanale rotto nella descrizione del rapinatore."
+    ],
+    "answer": 0,
+    "feedback": [
+      "",
+      "Quel ricovero risaliva a prima dello sparo. Chi era finito davvero in ospedale?",
+      "Un fanale rotto poteva farmi riconoscere una macchina. E la persona al volante?"
+    ],
+    "abstract": {
+      "signed": "Un colpo attraverso il vetro posteriore della *MT 416*. Non vidi in faccia chi guidava. Firma di Jack Mercer.",
+      "dispatch": "*MT 416* · vettura del Comune, fanale rotto. Ritiro firmato da Margaret Sullivan. *Nessun passeggero*.",
+      "switch": "Il garage comunica il nome della conducente. Il capitano ordina di descrivere l’auto come quella di un *rapinatore*.",
+      "filed": "Targa illeggibile. Uomo ferito e dimesso. Il ricovero citato riguarda un bracciante, *prima dello sparo*."
+    }
+  },
+  "sequences": {
+    "memory": [
+      "Conoscevo quel rapporto.",
+      "Ricordavo quella notte.",
+      "Mi avevano detto che nell'automobile c'era un uomo armato. Un criminale ricercato.",
+      "Ricordavo la firma del capitano.",
+      "Ricordavo il rumore dei vetri.",
+      "Ricordavo tutto.",
+      "",
+      "Mi avevano detto che era sopravvissuto."
+    ],
+    "linked": [
+      "Non c'era nessun uomo in quella macchina.",
+      "",
+      "C'era Margaret.",
+      ""
+    ],
+    "still": [
+      "",
+      "Avevo attraversato quella città per salvare il mio migliore amico.",
+      "Non sapevo che avesse trascorso gli ultimi cinque anni a cercare di salvare me.",
+      ""
+    ]
+  },
+  "revisions": {
+    "filed": "L’uomo dimesso era un’invenzione. Il mio nome sparì insieme alla targa.",
+    "order": "Avevano scelto le parole che mi avrebbero fatto sparare.",
+    "burial": "Il 19 novembre il capitano mi disse che il ferito era vivo. Quella mattina Ruth riconobbe Margaret.",
+    "pencil": "La gomma è ancora lì. Questa volta la firma rimane.",
+    "money": "Il secondo vaglia pagò la copia della telefonata che il capitano avrebbe voluto cancellare.",
+    "photo": "Avevo raccontato a Jim che l’avevo vista felice in questa foto. Lui mi lasciò finire."
+  }
+}

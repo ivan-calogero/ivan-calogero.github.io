@@ -1,0 +1,19 @@
+Una traccia per scena. Copia qui uno o più file con questi nomi.
+
+il-posto-vuoto.mp3
+una-chiave-sola.mp3
+il-pollice.mp3
+la-nona-sedia.mp3
+la-meta-che-viaggia.mp3
+
+luomo-che-credevamo-di-conoscere.mp3   (rettifica su Jim)
+la-donna-che-non-parti-mai.mp3         (referto al cimitero)
+il-ricordo.mp3                         (memoria di Jack)
+la-curva-del-mulino.mp3                (rivelazione dopo il confronto)
+la-lettera-di-jim.mp3                  (lettura della lettera)
+il-perdono.mp3                         (silenzio dopo la lettera)
+
+Poi fai doppio clic su "Aggiorna musica.cmd" nella cartella del gioco e riapri la pagina. Occorre Node.js.
+Per disattivare una scena, sposta il file fuori da questa cartella e aggiorna di nuovo.
+Vanno bene anche .ogg .m4a .wav .flac .opus se supportati dal browser. Usa una sola estensione per ciascun nome.
+I brani per lo shuffle vanno invece in music e possono avere qualsiasi nome.

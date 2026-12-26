@@ -1,0 +1,313 @@
+{
+  "clues": [
+    {
+      "id": "audit",
+      "title": "Il registro delle copie",
+      "type": "Protocollo",
+      "area": "archive",
+      "x": -3,
+      "z": -2.5,
+      "requires": [
+        "trail"
+      ],
+      "content": "RAGIONERIA  •  16 XI 1932\nM. Sullivan, impiegata · autorizzata alla copia.\nMancano i fogli 71–74.\n\n«Pagato due volte. Stessi mandati, firme della polizia. Copie al telegrafo della stazione.»\nRinvii · obiezione, personale, corso serale.",
+      "comment": "Margaret aveva segnato una spesa pagata due volte. Qualcuno aveva strappato le pagine. Volevo leggere la sua obiezione.",
+      "detail": "Sotto la cucitura restano quattro strisce strappate. Sul foglio di guardia, le date delle consultazioni di Jim. Un inverno dopo l’altro, dal 1932 al 1937.",
+      "discovered": false,
+      "updates": []
+    },
+    {
+      "id": "evening",
+      "title": "La stanza in più",
+      "type": "Domanda",
+      "area": "archive",
+      "x": 3,
+      "z": -2.5,
+      "requires": [
+        "trail"
+      ],
+      "content": "4 OTTOBRE 1932\nAlla commissione scolastica\n\n«Vorrei insegnare a tenere i libri a chi esce dalla filanda alle sei. Se non ci concedete l’aula, useremo la stanza di casa mia. Ci stanno otto persone. Nove, se Jim sposta la radio.»\nM. Sullivan",
+      "comment": "Aveva trovato posto per otto persone. Nove, se Jim spostava la radio.",
+      "detail": "Ha unito un bilancio dei costi e una pianta della stanza. La sua paga è l’unica riga lasciata in bianco.",
+      "discovered": false,
+      "updates": []
+    },
+    {
+      "id": "wishes",
+      "title": "Dal mio portafogli · Auguri da casa",
+      "type": "Ricordo",
+      "area": "station",
+      "x": -3,
+      "z": 1.9,
+      "requires": [
+        "audit"
+      ],
+      "content": "NATALE 1931\n\n«Caro Jack, vieni alle sette. Porta il pane. Se Jim dice che sa fare il sugo, porta anche il sugo. Questa volta tocca a voi due lavare i piatti.»\nMeg",
+      "comment": "Il pane lo portai. Del sugo non mi fidai nemmeno io.",
+      "detail": "Mi ero seduto sulla panca. Cercando il biglietto di Jim nel portafogli avevo trovato il suo, piegato in quattro. Quella sera Jim ruppe due piatti. Io tre.",
+      "discovered": false,
+      "updates": []
+    },
+    {
+      "id": "pencil",
+      "title": "Dal mio taschino · La matita di Jim",
+      "type": "Ricordo",
+      "area": "archive",
+      "x": 3,
+      "z": 1.8,
+      "requires": [
+        "trail"
+      ],
+      "content": "SULLA GHIERA D’ARGENTO\nJ.M.   •   XII 1931\n\n«Per quando dovrai correggere un verbale. O chiedere scusa.»",
+      "comment": "Per sei anni me l’ero portata dietro. Non ricordavo di aver usato la gomma.",
+      "detail": "La tirai fuori per copiare una data dal calendario. Jim aveva inciso le lettere storte con la punta di un temperino.",
+      "discovered": false,
+      "updates": []
+    },
+    {
+      "id": "rail",
+      "title": "Biglietto e talloncino",
+      "type": "Biglietteria",
+      "area": "station",
+      "x": -3,
+      "z": -2.5,
+      "requires": [
+        "risk"
+      ],
+      "content": "18 XI 1932  /  HELENA\nTreno 6   •   ore 18:20\nM. Sullivan  /  n. 804\nBiglietto integro.\n\nBAGAGLIO B61 • ore 16:05\nUna valigia. Mai ritirata.\nMatrice al deposito. Ricevuta gemella consegnata alla proprietaria.",
+      "comment": "Margaret aveva consegnato la valigia. Il biglietto era intatto. Restava da capire chi fosse salito.",
+      "detail": "Il biglietto era tornato alla stazione col verbale degli oggetti smarriti. Il talloncino del deposito bagagli era rimasto cucito alla matrice.",
+      "discovered": false,
+      "updates": []
+    },
+    {
+      "id": "manifest",
+      "title": "Registro delle partenze",
+      "type": "Capostazione",
+      "area": "station",
+      "x": 3,
+      "z": -2.55,
+      "requires": [
+        "risk"
+      ],
+      "content": "18 XI 1932  /  N. 6\nUnico treno della sera.\n\n16 passeggeri saliti.\n16 titoli verificati a bordo.\nNessun 804. Nessun titolo emesso sul treno.\nFirmato dal capotreno.",
+      "comment": "Il capotreno aveva controllato il biglietto di ogni passeggero. Volevo sapere chi li aveva visti salire.",
+      "detail": "Il convoglio partì in orario, senza fermate fino a Helena. Non c’erano carrozze aggiunte.",
+      "discovered": false,
+      "updates": []
+    },
+    {
+      "id": "gate",
+      "title": "Il turno di sera",
+      "type": "Banchina",
+      "area": "north",
+      "x": -5,
+      "z": -5.7,
+      "requires": [
+        "risk"
+      ],
+      "content": "18 XI 1932  /  VARCO UNICO\n«Ho contato sedici persone. Conosco la signora Sullivan dalla scuola. Non passò di qui. Alle 19 consegnai la sua valigia al capostazione.»\nE. Doyle",
+      "comment": "Doyle conosceva Margaret e non la vide passare. Devo confrontare il suo conto con quello del capotreno.",
+      "detail": "Il verbale di consegna rimanda al protocollo degli effetti personali. Nessuna firma di ritiro.",
+      "discovered": false,
+      "updates": []
+    },
+    {
+      "id": "wire",
+      "title": "Un telegramma per Helena",
+      "type": "Telegrafo",
+      "area": "station",
+      "x": 3,
+      "z": 1.9,
+      "requires": [
+        "risk"
+      ],
+      "content": "18 XI 1932  •  15:48\nPROCURATORE FEDERALE\nHELENA, MONTANA\n\n«Porterò di persona le copie dei mandati. Non chiedete conferma al mio ufficio. Ho controllato le firme due volte.»\nMargaret Sullivan",
+      "comment": "Aveva scritto al procuratore federale. Quello era il motivo per raggiungere Helena. Mi mancava la prova che ci fosse arrivata.",
+      "detail": "Sul retro la sua minuta. Aveva cancellato «Credo di poter provare» e scritto «Porterò». ",
+      "discovered": false,
+      "updates": []
+    },
+    {
+      "id": "burial",
+      "title": "Il registro del custode",
+      "type": "Sepolture",
+      "area": "keeper",
+      "x": -3,
+      "z": -2.5,
+      "requires": [
+        "noTrain"
+      ],
+      "content": "20 XI 1932   •   C–14\nDonna sconosciuta.\nRinvenuta il 19 novembre.\n\nNella tasca del cappotto, ricevuta della valigia B61 del 18 novembre. Destinazione Helena.",
+      "comment": "Nella tasca della sconosciuta c’era la ricevuta della valigia di Margaret. Una ricevuta può cambiare mano.",
+      "detail": "La riga per il nome era stata raschiata con una lama. Il custode aveva conservato le carte escluse dalla copia ufficiale.",
+      "discovered": false,
+      "updates": []
+    },
+    {
+      "id": "witness",
+      "title": "Dichiarazione dell’infermiera",
+      "type": "Testimonianza",
+      "area": "keeper",
+      "x": 3,
+      "z": -2.5,
+      "requires": [
+        "noTrain"
+      ],
+      "content": "19 XI 1932   •   C–14\n«Ho lavato il viso della donna. Era Margaret Sullivan. Abbiamo diviso una stanza per quattro anni, prima del suo matrimonio. Ho chiesto di avvertire Jim.»\nRuth Bell, infermiera",
+      "comment": "Ruth l’aveva riconosciuta. Volevo un riscontro che non dipendesse soltanto dalla memoria di una persona.",
+      "detail": "Dichiarazione firmata davanti al custode. Nella copia inviata al Comune quella pagina non c’è.",
+      "discovered": false,
+      "updates": []
+    },
+    {
+      "id": "dental",
+      "title": "Due impronte",
+      "type": "Perizia",
+      "area": "keeper",
+      "x": 3,
+      "z": 1.86,
+      "requires": [
+        "noTrain"
+      ],
+      "content": "C–14   /   RISCONTRO\nConfronto fra il calco del 19 XI 1932 e quello di M. Sullivan, marzo 1931.\n\nPonte asimmetrico, dente incluso e doppia frattura dell’incisivo coincidono. Identità confermata.\nDr. L. Frost\nNota del custode · duplicato del referto medico originale nel tubo sotto la targhetta C–14.",
+      "comment": "Due calchi coincidevano. Il nome era Margaret Sullivan. Lessi due volte «identità confermata».",
+      "detail": "Frost fece il confronto senza leggere la dichiarazione dell’infermiera.",
+      "discovered": false,
+      "updates": []
+    },
+    {
+      "id": "permit",
+      "title": "Il duplicato per Jim",
+      "type": "Buono di accesso",
+      "area": "keeper",
+      "x": -3,
+      "z": 1.85,
+      "requires": [
+        "loss"
+      ],
+      "content": "10 XII 1937  /  ORE 17:10\nSullivan J.  •  047\nConsultati originali del 1932 fuori inventario.\nDeposito municipale, ingresso est.\n\nSul retro, di Jim:\n«Se viene Jack, mandalo al deposito. Lo aspetto lì.»",
+      "comment": "Jim aveva scritto che mi aspettava al deposito. Speravo soltanto di non arrivare tardi.",
+      "detail": "Il custode aveva infilato la copia in una busta per me. Era classificata sotto il numero della tomba, dietro le schede già restituite.",
+      "discovered": false,
+      "updates": []
+    }
+  ],
+  "events": [
+    {
+      "id": "rumour",
+      "requires": [
+        "transfer"
+      ],
+      "section": "Ipotesi",
+      "text": "Il 1932. Era l’anno in cui dicevano che Margaret fosse partita. Forse c’entrava qualcosa."
+    },
+    {
+      "id": "books",
+      "requires": [
+        "audit"
+      ],
+      "section": "Fatti",
+      "text": "Margaret segnalò un doppio pagamento. Le pagine del registro mancano. Resta il rimando al telegrafo."
+    },
+    {
+      "id": "federal",
+      "requires": [
+        "wire"
+      ],
+      "section": "Collegamenti",
+      "text": "Margaret promise al procuratore di portare le copie a Helena di persona."
+    },
+    {
+      "id": "crossing",
+      "requires": [
+        "wire",
+        "rail",
+        "manifest",
+        "gate"
+      ],
+      "section": "Interrogativi",
+      "text": "Un biglietto intatto, un uomo al varco e uno sul treno. Le loro storie combaciavano?"
+    },
+    {
+      "id": "noTrain",
+      "requires": [
+        "crossing",
+        "checked"
+      ],
+      "section": "Fatti",
+      "text": "Margaret non salì sul treno per Helena. La valigia rimase alla stazione. Per gli effetti personali il registro rimanda al custode del cimitero."
+    },
+    {
+      "id": "identity",
+      "requires": [
+        "burial",
+        "witness",
+        "dental"
+      ],
+      "section": "Collegamenti",
+      "text": "Ruth riconobbe Margaret. I calchi lo confermano. Il referto sotto la targhetta C–14 può spiegare come è morta."
+    },
+    {
+      "id": "loss",
+      "requires": [
+        "identity",
+        "grave"
+      ],
+      "section": "Fatti",
+      "text": "Margaret Sullivan fu uccisa. La sua morte venne occultata. Jim cercava la verità da cinque anni."
+    },
+    {
+      "id": "east",
+      "requires": [
+        "permit"
+      ],
+      "section": "Interrogativi",
+      "text": "«Se viene Jack.» Aveva lasciato posto al dubbio perfino mentre mi aspettava."
+    },
+    {
+      "id": "threshold",
+      "requires": [
+        "east",
+        "outside"
+      ],
+      "section": "Fatti",
+      "text": "Il buono del custode porta all’ingresso est del deposito."
+    }
+  ],
+  "puzzle": {
+    "question": "Che cosa posso dire del viaggio di Margaret verso Helena?",
+    "choices": [
+      "Il deposito della valigia dimostra che arrivò a Helena.",
+      "Il biglietto intatto dimostra che morì prima della partenza.",
+      "Preparò il viaggio, ma non salì sul treno della sera."
+    ],
+    "answer": 2,
+    "feedback": [
+      "La valigia passò da Doyle al capostazione. Fin dove potevo seguire Margaret?",
+      "Un biglietto può restare intatto per cento ragioni. Che cosa vide davvero Doyle?",
+      ""
+    ],
+    "abstract": {
+      "rail": "Margaret deposita la valigia. Il suo biglietto per Helena è *intatto*. La valigia non viene ritirata.",
+      "gate": "Doyle conosce Margaret. All’*unico varco* conta sedici persone. Non la vede passare. Più tardi consegna la valigia al capostazione.",
+      "manifest": "A bordo, *tanti biglietti quanti passeggeri* al varco. Nessuno comprò il titolo sul treno. Quello di Margaret non risulta fra i controllati."
+    }
+  },
+  "scene": [
+    "Nel tubo sotto il numero 14 c’era la copia del medico. «Ferita d’arma da fuoco alla nuca. Omicidio.» Sul certificato comunale avevano scritto «assideramento».",
+    "Margaret non aveva lasciato Jim. L’avevano uccisa. E Jim aveva passato cinque anni a cercare di provarlo.",
+    "Ricordavo ancora la sera in cui Jim mi disse che Margaret se n'era andata.",
+    "Gli offrii da bere.",
+    "Era l'unica cosa che sapevo fare per un amico.",
+    "Cinque anni dopo, avrei voluto avergli offerto qualcosa di meglio.",
+    "",
+    "Cinque inverni passati ad aspettare una donna che non avrebbe mai aperto quella porta.",
+    "E noi gli dicevamo di andare avanti."
+  ],
+  "revisions": {
+    "whisky": "Non era l'alcol a tenerlo sveglio la notte. L'alcol serviva a farlo dormire.",
+    "photo": "Avevo sempre guardato Jim in quella fotografia. Stavolta guardai lei. Margaret gli teneva una mano sulla spalla mentre lui cercava di fermare il cappello.",
+    "recruits": "Avrei voluto riavere quei due ragazzi per cinque minuti. Per dirgli di ascoltarsi."
+  }
+}

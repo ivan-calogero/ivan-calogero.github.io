@@ -1,0 +1,332 @@
+{
+  "clues": [
+    {
+      "id": "freight",
+      "title": "Il foglio di scarico",
+      "type": "Scarico",
+      "area": "works",
+      "x": -3.22,
+      "z": -2.36,
+      "requires": [],
+      "content": "BLACKWELL  /  CORTILE\n3 XII 37  ·  23:40\nAutocarro del distretto\nPonte Sud  →  porta ricambi\n\nS 403–406   quattro colli\nRitirato da 047   [a macchina]\nFirma del ricevente __________\nSul retro, impronta del timbro 047.",
+      "comment": "Quattro casse della polizia, arrivate da Blackwell. Lo 047 era battuto a macchina. Dove doveva firmare un uomo, il foglio era bianco.",
+      "detail": "Sul retro del foglio di scarico, vicino alla data, l’impronta sbavata del timbro 047. La riga della firma è rimasta bianca.",
+      "discovered": false,
+      "updates": [
+        {
+          "when": "truth",
+          "text": "Mi ero immaginato perfino come fosse vestito. Su questo foglio Jim non aveva messo una sola lettera."
+        }
+      ]
+    },
+    {
+      "id": "motor",
+      "title": "La scheda del ponte",
+      "type": "Riscontro",
+      "area": "garage",
+      "x": -2.58,
+      "z": -2.72,
+      "requires": [],
+      "content": "PONTE I  /  ORDINE 231\nSpazzaneve n. 2 · asse rotto\nDal 28 novembre in attesa di pezzi.\n6 dicembre · lavoro sospeso.\n\nServono quattro cuscinetti.",
+      "comment": "Il sei dicembre lo spazzaneve aspettava ancora quattro pezzi. Alla neve non mancava niente.",
+      "detail": "L’ordine appartiene allo spazzaneve. Al suo posto, sul ponte, una berlina privata.",
+      "discovered": false,
+      "updates": []
+    },
+    {
+      "id": "tin",
+      "title": "Due tazze di latta",
+      "type": "Ricordo",
+      "area": "garage",
+      "x": 2.57,
+      "z": -2.72,
+      "requires": [],
+      "content": "Una parola incisa a punzone sul fondo di ciascuna tazza.\n\n      GIORNO     NOTTE\n\nSul bordo di entrambe manca lo smalto, nello stesso punto.",
+      "comment": "Due tazze, lo smalto saltato nello stesso punto. Chissà quanto durava un turno in quella officina.",
+      "detail": "Dentro una tazza un bottone avvolto in carta da sigarette. A matita, «Ricordati di cucirlo prima della messa».",
+      "discovered": false,
+      "updates": []
+    },
+    {
+      "id": "invoice",
+      "title": "Fattura alla città",
+      "type": "Fattura",
+      "area": "office",
+      "x": -2.84,
+      "z": -2.62,
+      "requires": [],
+      "content": "BLACKWELL MOTOR WORKS\n4 XII 1937    /    MANDATO 91\nFondo sgombero neve\n\nCuscinetti nuovi   S 403–406\n4 × $18 = $72    PAGATO\nMontati sullo spazzaneve 2",
+      "comment": "La città aveva pagato Blackwell per rimettere in strada lo spazzaneve. Qualcuno aveva controllato il lavoro?",
+      "detail": "Il Comune ha pagato in contanti. La quietanza porta il timbro del distretto al posto del visto del capofficina.",
+      "discovered": false,
+      "updates": []
+    },
+    {
+      "id": "payroll",
+      "title": "Le buste del venerdì",
+      "type": "Conto riservato",
+      "area": "office",
+      "x": 2.84,
+      "z": -2.62,
+      "requires": [],
+      "content": "CONTO RISERVATO   /   047\n26 XI    $25\n03 XII   $25\n10 XII   $25\n\n«Sullivan chiede una copia ogni venerdì. Sistemare prima di chiudere.»",
+      "comment": "Tre venerdì. Venticinque dollari ogni volta. Avevo già visto quelle cifre. Jim teneva delle copie a casa: forse stavolta sapevo cosa cercare.",
+      "detail": "Non c’è una colonna per le uscite. In alto, scritto con la stessa matita dei conti, «Quanto sa?»",
+      "discovered": false,
+      "updates": [
+        {
+          "when": "truth",
+          "text": "Avevo letto una paga dove c’era una serie di cifre. Il conto non dice perché Blackwell le segnasse."
+        }
+      ]
+    },
+    {
+      "id": "ashes",
+      "title": "La minuta nella stufa",
+      "type": "Riscontro",
+      "area": "office",
+      "x": 3.41,
+      "z": 1.65,
+      "requires": [],
+      "content": "«Finché il capoturno firma, lasciate passare il camion. Le targhe vanno solo sul registro piccolo. Non fatemi pagare due volte la protezione.»",
+      "comment": "Qualcuno pagava perché i camion passassero. Non sapevo ancora chi fosse, né chi riscuotesse.",
+      "detail": "Sul retro, il preventivo per un parabrezza. Il cliente aveva chiesto di poter pagare un dollaro alla volta.",
+      "discovered": false,
+      "updates": []
+    },
+    {
+      "id": "stock",
+      "title": "Il marchio sulle casse",
+      "type": "Inventario",
+      "area": "parts",
+      "x": -3,
+      "z": -2.55,
+      "requires": [],
+      "content": "S 403 · 404 · 405 · 406\nCuscinetti / sigilli di sequestro\nPONTE SUD    3 XII 37\n\nContati il 6 XII. Ancora integri.\nRivendita sospesa.",
+      "comment": "I ricambi sequestrati erano ancora nelle casse. I sigilli tenevano meglio dei registri.",
+      "detail": "Il gesso segna quattro volte la stessa destinazione. Un rivenditore a Butte. Le fascette del distretto sono ancora strette intorno ai coperchi.",
+      "discovered": false,
+      "updates": []
+    },
+    {
+      "id": "wage",
+      "title": "La paga trattenuta",
+      "type": "Ricordo",
+      "area": "parts",
+      "x": -3,
+      "z": 1.84,
+      "requires": [],
+      "content": "5 XII · A chi chiude\n«Scalate il vetro dalla mia paga. Il ragazzo ha ancora il polso fasciato. Sono stato io a dirgli di sollevare la cassa.»\nSul totale corretto, «Metà ciascuno».",
+      "comment": "Uno si offriva di pagare tutto. Qualcun altro non gliel’aveva permesso.",
+      "detail": "Il totale della busta è corretto a mano. Sotto la cifra, qualcuno ha scritto «Metà ciascuno».",
+      "discovered": false,
+      "updates": []
+    },
+    {
+      "id": "blotter",
+      "title": "La carta sotto i vaglia",
+      "type": "Carta assorbente",
+      "area": "home",
+      "x": 3.1,
+      "z": 1.66,
+      "requires": [
+        "payroll",
+        "money"
+      ],
+      "content": "CARTA ASSORBENTE · letta allo specchio\n«047 / venerdì / $25\nCercare a ritroso dal mandato 91.\nChi può farmi avere il duplicato senza passare dal capo?»",
+      "comment": "Jim cercava una seconda copia dell’ordine di pagamento, senza passare dal capo. Di chi aveva smesso di fidarsi?",
+      "detail": "Jim aveva cerchiato la parola «duplicato» fino a bucare il foglio.",
+      "discovered": false,
+      "updates": []
+    },
+    {
+      "id": "seal",
+      "title": "La seconda impronta",
+      "type": "Verbale",
+      "area": "police",
+      "x": 3,
+      "z": -2.46,
+      "requires": [
+        "reports",
+        "freight"
+      ],
+      "content": "RETRO DEL VERBALE · 3 XII\nSei sigilli   S 401–406\nIn custodia   S 401 e 402\n\nTimbro 047 ritirato per rifacimento il 2 XII. Consegnato all’ufficio del capo.",
+      "comment": "Al distretto erano rimaste solo due casse. E il timbro 047 era già nell’ufficio del capo quando il camion arrivò da Blackwell.",
+      "detail": "L’impronta del timbro è sul retro del foglio di scarico di Blackwell. Sul davanti le cifre sono a macchina. Nessuno dei due segni mi diceva chi guidasse il camion.",
+      "discovered": false,
+      "updates": []
+    },
+    {
+      "id": "objection",
+      "title": "L’obiezione di Margaret",
+      "type": "Ragioneria",
+      "area": "archive",
+      "x": -3,
+      "z": -2.5,
+      "requires": [
+        "audit"
+      ],
+      "content": "RAGIONERIA · 7 XI 1932\nMandato 38 / manutenzione strade\n«Basta cambiare il numero della fattura per far pagare due volte lo stesso asse. Controllate il numero inciso sul pezzo. Quello resta.»\nM. Sullivan\nAllegati 38/A e 38/B · asse 614.",
+      "comment": "Si poteva cambiare il numero della fattura. Sul metallo restava inciso quello dell’asse. Margaret sapeva dove guardare.",
+      "detail": "Restano i fori dello spago. Aveva cucito assieme i due conti perché nessuno li separasse per sbaglio.",
+      "discovered": false,
+      "updates": []
+    },
+    {
+      "id": "warning",
+      "title": "Il richiamo disciplinare",
+      "type": "Personale",
+      "area": "archive",
+      "x": 3,
+      "z": 1.8,
+      "requires": [
+        "audit"
+      ],
+      "content": "11 XI 1932   /   PERSONALE\nAlla sig.ra Sullivan\nRestituire entro lunedì le copie del mandato 38. Ulteriori rilievi sul fondo strade comporteranno la sospensione senza paga.\n\nRicevuto. M.S.",
+      "comment": "Le chiedevano le copie e minacciavano di lasciarla senza paga. In fondo Margaret aveva scritto una parola sola. «Ricevuto».",
+      "detail": "In fondo al richiamo una domanda di Margaret. «Chi risponde della firma di un agente sul secondo pagamento?»",
+      "discovered": false,
+      "updates": []
+    },
+    {
+      "id": "lesson",
+      "title": "Il quaderno a quadretti",
+      "type": "Corso serale",
+      "area": "archive",
+      "x": 3,
+      "z": -2.5,
+      "requires": [
+        "audit"
+      ],
+      "content": "14 XI 1932 · CORSO SERALE\nMandato 38 · «Lo stesso asse, due fatture. Chi ha preso il denaro? Leggete sopra le firme.»\n\nALLEGATI · COPIE AUTENTICHE\n38/A • PER RICEVUTA delle carte — M.S.\n38/B • PER PAGAMENTO — agente di turno, firma autografa\nCassa comunale • secondo pagamento eseguito, stesso asse n. 614.",
+      "comment": "Margaret chiedeva ai suoi allievi di leggere le parole sopra la firma. Mi accorsi che anch’io avevo letto solo il nome.",
+      "detail": "In margine, «Togliere i nomi veri prima della lezione. Se mi mandano via, prima fila di banchi a casa nostra».",
+      "discovered": false,
+      "updates": []
+    },
+    {
+      "id": "parcel",
+      "title": "Lo spago da pacchi",
+      "type": "Ricordo",
+      "area": "office",
+      "x": -3,
+      "z": 1.82,
+      "requires": [],
+      "content": "RITIRI / CONSEGNE\n«Quando la neve chiude il vicolo le paghe si ritirano in cucina. Bussate forte. La signora sente poco.»",
+      "comment": "A casa di qualcuno, nei giorni di neve, la cucina diventava una banca.",
+      "detail": "Lo spago delle buste era stato tagliato tutto alla stessa lunghezza. Anche quello costava.",
+      "discovered": false,
+      "updates": []
+    }
+  ],
+  "events": [
+    {
+      "id": "cut",
+      "requires": [
+        "payroll",
+        "freight"
+      ],
+      "section": "Ipotesi",
+      "text": "Lo 047 è sul conto e sullo scarico. Bastava a mettere Jim sul camion?"
+    },
+    {
+      "id": "shipment",
+      "requires": [
+        "seal",
+        "stock",
+        "invoice"
+      ],
+      "section": "Interrogativi",
+      "text": "La fattura raccontava il lavoro finito. Volevo sentire la versione del magazziniere."
+    },
+    {
+      "id": "fraud",
+      "requires": [
+        "shipment",
+        "traced"
+      ],
+      "section": "Fatti",
+      "text": "Il Comune aveva pagato per montare ricambi ancora chiusi nelle casse. Restava da capire che parte avesse Jim."
+    },
+    {
+      "id": "correction",
+      "requires": [
+        "truth",
+        "fraud"
+      ],
+      "section": "Collegamenti",
+      "text": "Avevo scambiato il numero di un uomo per la sua firma. Le prove mi avevano costretto a leggere meglio."
+    },
+    {
+      "id": "signature",
+      "requires": [
+        "warning",
+        "lesson",
+        "objection"
+      ],
+      "section": "Interrogativi",
+      "text": "Una firma in fondo a un foglio può voler dire più di una cosa."
+    },
+    {
+      "id": "risk",
+      "requires": [
+        "signature",
+        "verified"
+      ],
+      "section": "Fatti",
+      "text": "Margaret aveva contestato la spesa. L’agente autorizzò il pagamento. A lei minacciarono di togliere la paga."
+    }
+  ],
+  "cases": [
+    {
+      "title": "Quattro casse",
+      "ids": [
+        "seal",
+        "stock",
+        "invoice"
+      ],
+      "question": "Che cosa posso contestare al Comune con queste carte?",
+      "choices": [
+        "Blackwell aveva già venduto i ricambi a un commerciante.",
+        "Il Comune aveva versato a Jim i soldi della riparazione.",
+        "Il Comune aveva pagato un montaggio che non poteva essere avvenuto."
+      ],
+      "answer": 2,
+      "feedback": [
+        "Una destinazione scritta col gesso. Chi aveva firmato per l’acquisto?",
+        "Lo 047 mi perseguitava. Il timbro mi diceva chi aveva incassato?",
+        ""
+      ],
+      "abstract": {
+        "seal": "Delle sei casse del Ponte Sud, due restano al distretto. Le altre quattro hanno i sigilli *S 403–406*. Il capo custodisce il timbro 047.",
+        "stock": "*S 403–406*. Due giorni dopo il pagamento i sigilli sono *ancora intatti*. A gesso, un rivenditore a Butte. Rivendita sospesa.",
+        "invoice": "Il Comune ha pagato Blackwell per i ricambi *S 403–406*. La fattura li dichiara *già montati* sullo spazzaneve."
+      }
+    },
+    {
+      "title": "In doppia copia",
+      "ids": [
+        "objection",
+        "warning",
+        "lesson"
+      ],
+      "question": "Che cosa aveva fatto Margaret, stando alle carte firmate?",
+      "choices": [
+        "Aveva ricevuto le carte e contestato la spesa. Un agente autorizzò il pagamento.",
+        "Aveva autorizzato lei la seconda spesa, poi aveva cercato di coprirla.",
+        "Era già stata licenziata quando aveva preparato la lezione."
+      ],
+      "answer": 0,
+      "feedback": [
+        "",
+        "Era la domanda che faceva agli allievi. Che cosa dice la riga sopra ciascuna firma?",
+        "Minacciavano di toglierle la paga. Dovevo distinguere una minaccia da un provvedimento."
+      ],
+      "abstract": {
+        "objection": "Margaret chiede di controllare l’asse. *Due fatture* diverse riportano lo stesso numero inciso sul pezzo.",
+        "warning": "L’ufficio rivuole le copie. *Se insiste* la sospenderanno senza paga. Margaret firma di aver ricevuto il richiamo.",
+        "lesson": "Copie autentiche allegate al corso\n*Per ricevuta* delle carte · Margaret\n*Per pagamento* · agente di turno\nLa cassa registra una seconda uscita."
+      }
+    }
+  ]
+}

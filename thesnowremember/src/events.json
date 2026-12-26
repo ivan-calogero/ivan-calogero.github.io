@@ -1,0 +1,114 @@
+{
+  "events": [
+    {
+      "id": "debt",
+      "requires": [
+        "money"
+      ],
+      "section": "Ipotesi",
+      "text": "Ogni settimana la stessa somma. Un debito, forse. Non sapevo con chi."
+    },
+    {
+      "id": "coffee",
+      "requires": [
+        "carbon",
+        "calls"
+      ],
+      "section": "Collegamenti",
+      "text": "Il caffè andava al Roosevelt. Dal posto di Jim chiamavano proprio quell’albergo."
+    },
+    {
+      "id": "meeting",
+      "requires": [
+        "coffee",
+        "register",
+        "badge"
+      ],
+      "section": "Collegamenti",
+      "text": "J.S. compariva più volte sul registro. Le iniziali coincidevano, ma non dimostravano un incontro."
+    },
+    {
+      "id": "blackmail",
+      "requires": [
+        "meeting",
+        "money"
+      ],
+      "section": "Ipotesi",
+      "text": "Le visite e i pagamenti coincidevano. Non sapevo se Jim stesse comprando il silenzio di qualcuno o qualcosa di diverso."
+    },
+    {
+      "id": "mismatch",
+      "requires": [
+        "reports",
+        "notes"
+      ],
+      "section": "Collegamenti",
+      "text": "Il capo aveva registrato meno casse di quelle sequestrate. La distinta portava il nome di Blackwell."
+    },
+    {
+      "id": "compare",
+      "requires": [
+        "mismatch",
+        "accounts",
+        "draft",
+        "money",
+        "fraud"
+      ],
+      "section": "Interrogativi",
+      "text": "Una spesa ogni venerdì. A cambiare era il segno che Hale ci metteva accanto."
+    },
+    {
+      "id": "truth",
+      "requires": [
+        "compare",
+        "solved"
+      ],
+      "section": "Fatti",
+      "text": "Jim anticipava di tasca propria il denaro per ottenere testimonianze e documenti sulla corruzione nel dipartimento."
+    },
+    {
+      "id": "trail",
+      "requires": [
+        "transfer"
+      ],
+      "section": "Interrogativi",
+      "text": "Una pratica vecchia di cinque anni. Jim l’aveva richiesta il giorno prima di sparire."
+    },
+    {
+      "id": "duplicates",
+      "requires": [
+        "payroll",
+        "money"
+      ],
+      "section": "Interrogativi",
+      "text": "Il conto di Blackwell e i vaglia di Jim combaciavano settimana per settimana. Che cosa mi era sfuggito a casa sua?"
+    },
+    {
+      "id": "method",
+      "requires": [
+        "blotter"
+      ],
+      "section": "Collegamenti",
+      "text": "Jim cercava una copia dell’ordine di pagamento senza passare dal capo."
+    }
+  ],
+  "puzzle": {
+    "question": "Per che cosa Jim anticipava il denaro?",
+    "choices": [
+      "Per i pernottamenti di Hale al Roosevelt.",
+      "Per ottenere prove da tre persone diverse.",
+      "Per comprare il silenzio di Hale."
+    ],
+    "answer": 1,
+    "feedback": [
+      "Il registro provava le visite. Per le camere avrei cercato una ricevuta dell’albergo. Che cosa indicavano invece i tre simboli?",
+      "",
+      "Avrei capito un nome solo. Perché Hale aveva tenuto distinti i compensi?"
+    ],
+    "abstract": {
+      "money": "Jim spedisce *tre vaglia uguali*, uno ogni venerdì. I nomi di chi incassa sono cancellati.",
+      "accounts": "Le copie riportano *gli stessi tre vaglia*, nello stesso ordine. Anticipi J.S. · *△   ○   ×*. Rimborso rifiutato dal giornale.",
+      "draft": "Legenda dei compensi di Hale\n*△* Magazziniere · verbale\n*○* Centralinista · registro\n*×* Agente di notte · deposizione"
+    }
+  }
+}

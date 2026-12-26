@@ -1,0 +1,108 @@
+[
+  {
+    "id": "whisky",
+    "title": "Bottiglia di whisky",
+    "type": "Oggetto",
+    "area": "home",
+    "x": -2.84,
+    "z": 0.77,
+    "content": "OLD PINE  /  RYE WHISKEY\nMontana · 90 proof\n\nSul fondo, due dita di liquore. Sul collo, un filo di lana grigia.",
+    "comment": "C’erano giorni in cui Jim si alzava dal letto. E giorni in cui si limitava a cambiare bottiglia.",
+    "detail": "Il tappo è incastrato fra le assi. Sul tavolo ci sono quattro cerchi di polvere e un solo bicchiere.",
+    "requires": [],
+    "discovered": false,
+    "updates": []
+  },
+  {
+    "id": "photo",
+    "title": "Jim e Margaret",
+    "type": "Fotografia",
+    "area": "home",
+    "x": -4.74,
+    "z": 2.9,
+    "content": "Helena, estate 1929\n\nMargaret ha una mano sulla spalla di Jim. Lui cerca di tenere fermo il cappello contro il vento.",
+    "comment": "Jim sorrideva ancora, allora. È strano come una fotografia possa conservare qualcosa che il tempo ha già distrutto.",
+    "detail": "Sul retro, nella grafia di Margaret, «La prima casa con una stanza in più». L'angolo è consumato dal pollice.",
+    "requires": [],
+    "discovered": false,
+    "updates": []
+  },
+  {
+    "id": "badge",
+    "title": "Il distintivo",
+    "type": "Distintivo",
+    "area": "home",
+    "x": 0,
+    "z": -3.18,
+    "content": "BITTER CREEK POLICE\nDETECTIVE   /   N° 047\n\nL’argento si è annerito lungo i bordi. Sul retro, accanto allo spillone, è fissata una piccola chiave con la scritta «DISTRETTO · SERVIZIO».",
+    "comment": "Lo 047 di Jim. L’avevo visto su centinaia di verbali. Alla spilla aveva fissato la chiave di servizio.",
+    "detail": "Lo spillone è piegato. Jim lo fissava alla fodera con un punto di filo nero. Il filo è stato tagliato.",
+    "requires": [],
+    "discovered": false,
+    "updates": []
+  },
+  {
+    "id": "money",
+    "title": "I tre vaglia",
+    "type": "Documento",
+    "area": "home",
+    "x": 3.1,
+    "z": 1.66,
+    "content": "UNION TRUST  /  COPIE DELL’ORDINANTE\nJ. Sullivan\n26 NOV 1937    n. 212    $25\n03 DIC 1937    n. 246    $25\n10 DIC 1937    n. 281    $25\nBeneficiario   [omesso]",
+    "comment": "Ogni venerdì Jim spediva la stessa somma. Chi si era preso la briga di cancellare il destinatario?",
+    "detail": "Totale, settantacinque dollari. Su ogni copia la stessa iniziale a matita, una R. L’ultima portava la data del giorno prima della scomparsa.",
+    "requires": [],
+    "discovered": false,
+    "updates": []
+  },
+  {
+    "id": "ticket",
+    "title": "Due caffè",
+    "type": "Ricevuta",
+    "area": "home",
+    "x": -2.78,
+    "z": -2.22,
+    "content": "BITTER CREEK DINER\n11 DEC 37   06:40    #318\n-------------------------\nCOFFEE   2 × 5¢       10¢\nTABLE  4             PAID",
+    "comment": "Jim aveva conservato il conto di due caffè. Alla cassa del diner doveva esserne rimasta una copia.",
+    "detail": "Il conto era ripiegato fra le carte sulla scrivania. Sul retro era rimasta l’impronta delle cifre.",
+    "requires": [],
+    "discovered": false,
+    "updates": [
+      {
+        "when": "ledger",
+        "text": "La matrice conferma che uno dei due caffè era da asporto."
+      }
+    ]
+  },
+  {
+    "id": "ledger",
+    "title": "Il blocchetto della cassa",
+    "type": "Registro",
+    "area": "diner",
+    "x": -3.64,
+    "z": -1.05,
+    "content": "ORDERS    /    11 DEC 37\n317   PIE          15¢\n318   COFFEE × 2   10¢\n319   EGGS         20¢\nNota sul 318 · uno da portar via.",
+    "comment": "Uno dei due caffè era da portar via. Forse avevo immaginato una persona seduta dove non c’era nessuno.",
+    "detail": "La carta assorbiva il caffè molto meglio dell’inchiostro. La nota sul margine era ancora leggibile.",
+    "requires": [],
+    "discovered": false,
+    "updates": []
+  },
+  {
+    "id": "table",
+    "title": "Tavolo quattro",
+    "type": "Appunto",
+    "area": "diner",
+    "x": 3,
+    "z": 2,
+    "content": "B.C. BUS LINES\nORARIO INVERNALE 1937\n\nHELENA          06:55\nBUTTE           08:10\nLa corsa delle 06:55 è cerchiata. Sul margine, un’impronta blu a rovescio. Sulla carta carbone del tavolo accanto manca lo stesso angolo.",
+    "comment": "Jim avrebbe fatto in tempo a prendere l’autobus. Ma era quell’angolo strappato a interessarmi. La carta carbone aveva lasciato il segno.",
+    "detail": "Orario invernale distribuito dal diner. Il cerchio è a matita. Nessun nome accanto alla corsa.",
+    "requires": [
+      "ledger",
+      "ticket"
+    ],
+    "discovered": false,
+    "updates": []
+  }
+]

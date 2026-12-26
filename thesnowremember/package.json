@@ -1,0 +1,28 @@
+{
+  "name": "noir-ascii",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node story-test.mjs && node tests.mjs",
+    "dev": "vite",
+    "music": "node music-index.mjs",
+    "build": "tsc && vite build && node offline.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@fontsource/anton": "^5.3.1",
+    "@types/three": "^0.188.0",
+    "playwright-core": "^1.66.1",
+    "three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  },
+  "devDependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "prettier": "^3.10.3"
+  }
+}
