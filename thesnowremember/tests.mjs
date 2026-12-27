@@ -465,7 +465,7 @@ try {
       await close();
       if (!alt) {
         await press("Tab");
-        await check("da approfondire");
+        await check("non letto");
         await check("letto");
         await snap("taccuino");
         await press("2");
@@ -808,7 +808,7 @@ try {
     await check("cimitero");
     if (process.env.RESUME) await reload();
     await press("Tab");
-    await page.locator("nav button").nth(6).click();
+    await page.locator("nav button").nth(2).click();
     await check("uccisa");
     await check("non salì");
     await snap("rettifiche");

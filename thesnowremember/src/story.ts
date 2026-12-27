@@ -250,7 +250,7 @@ export function activeLead() {
       );
     return at(
       "dental",
-      "Mi serve una conferma medica del riconoscimento di Ruth.",
+      "Il custode avrà visto passare anche un medico. Mi serve una conferma del riconoscimento di Ruth.",
     );
   }
   if (known("risk") || known("legacyRail")) {
@@ -259,26 +259,26 @@ export function activeLead() {
       return at(
         "rail",
         known("manifest") || known("gate")
-          ? "Voglio sapere con quale biglietto Margaret intendeva partire."
+          ? "Alla stazione qualcuno avrà annotato il biglietto. Voglio sapere con quale Margaret intendeva partire."
           : routes.federal.lead,
       );
     if (!known("manifest"))
       return at(
         "manifest",
-        "Devo verificare quali biglietti controllarono a bordo.",
+        "Il capotreno avrà lasciato i suoi conti in stazione. Devo verificare quali biglietti controllò a bordo.",
       );
-    return at("gate", "Voglio sapere chi passò dal varco della stazione.");
+    return at("gate", "Sulla banchina c’era un varco. Voglio sapere chi passò di lì.");
   }
   if (known("books")) {
     if (!known("objection"))
       return at(
         "objection",
-        "Voglio leggere l’obiezione di Margaret. Perché parlava di due pagamenti?",
+        "Margaret metteva tutto per iscritto. Agli archivi voglio leggere la sua obiezione: perché parlava di due pagamenti?",
       );
     if (!known("warning")) return at("warning", intentions.lead.objection);
     return at(
       "lesson",
-      "Voglio capire che cosa firmò Margaret. Le carte del corso potrebbero spiegarmelo.",
+      "Voglio capire che cosa firmò Margaret. Tra le carte del corso, agli archivi, potrebbe esserci la spiegazione.",
     );
   }
   if (known("trail")) return at("audit", routes.trail.lead);
@@ -534,15 +534,7 @@ export function restore(ids: string[]) {
   ids.forEach(record);
 }
 
-export const tabs = [
-  "Reperti",
-  "Da approfondire",
-  "Fatti",
-  "Ipotesi",
-  "Collegamenti",
-  "Interrogativi",
-  "Cronologia",
-];
+export const tabs = ["Reperti", "Deduzioni", "Cronologia"];
 // The last supported fact and a tentative reading. Historical entries stay below.
 export function caseNote(): [string, string] {
   const h = known;
@@ -655,14 +647,14 @@ export function journal(
   read: Set<string>,
   memories: string[] = [],
 ) {
-  const list = clues.filter((c) => known(c.id) && (!tab || !read.has(c.id)));
+  const list = clues.filter((c) => known(c.id));
   const [fact, doubt] = caseNote();
   const now =
     (fact ? `<span><small>FATTO</small> ${fact}</span>` : "") +
     (doubt ? `<span><small>IPOTESI</small> ${doubt}</span>` : "");
   const logs = history
     .map((id) => events.find((e) => e.id === id))
-    .filter((e) => e && (tab === 6 || e.section === tabs[tab]));
+    .filter(Boolean);
   const nav = tabs
     .map(
       (s, i) =>
@@ -670,7 +662,7 @@ export function journal(
     )
     .join("");
   const side: string[] = [];
-  if (tab === 5 && !known("truth")) {
+  if (tab === 1 && !known("truth")) {
     if (known("calls") && !known("register") && !known("carbon"))
       side.push(
         "Voglio sapere chi occupava la 207 del Roosevelt. Il posto 047 chiamava sempre lì.",
@@ -680,19 +672,19 @@ export function journal(
     if (known("cut") && !known("seal")) side.push(routes.cut.lead);
   }
   const appendix =
-    tab === 5
+    tab === 1
       ? side.map((s) => `<p><small>DA VERIFICARE</small><br>${s}</p>`).join("")
-      : tab === 6
+      : tab === 2
         ? memories
             .map((s) => `<p><small>APPUNTI PERSONALI</small><br>${s}</p>`)
             .join("")
         : "";
   const body =
-    tab < 2
+    tab === 0
       ? list
           .map(
             (c, i) =>
-              `<button class="${i === index ? "active" : ""}" data-act="${c.id}"><em>${String(i + 1).padStart(2, "0")}</em>${c.title}<small>${read.has(c.id) ? "LETTO" : "◆ DA APPROFONDIRE"}</small></button>`,
+              `<button class="${i === index ? "active" : ""}" data-act="${c.id}"><em>${String(i + 1).padStart(2, "0")}</em>${c.title}<small>${read.has(c.id) ? "LETTO" : "◆ NON LETTO"}</small></button>`,
           )
           .join("")
       : logs

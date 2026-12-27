@@ -526,7 +526,7 @@ function set(m: Mode) {
     view(journal(tab, index, read, memories()).html);
     main.querySelector(".list .active")?.scrollIntoView({ block: "nearest" });
     const list = main.querySelector(".list")!;
-    if (tab === 6) list.scrollTop = list.scrollHeight;
+    if (tab === 2) list.scrollTop = list.scrollHeight;
   }
   if (m === "compare") view(compare(answerError));
   if (m === "truth")
@@ -1157,13 +1157,13 @@ window.onkeydown = (e) => {
     if (k === "ArrowDown" || k === "ArrowUp") {
       e.preventDefault();
       const delta = k === "ArrowDown" ? 1 : -1;
-      if (tab < 2 && list.length) {
+      if (tab === 0 && list.length) {
         index = (index + delta + list.length) % list.length;
         set("book");
       } else main.querySelector(".list")!.scrollBy(0, delta * 75);
       return;
     }
-    if (tab < 2 && (k === "KeyE" || k === "Enter") && list[index])
+    if (tab === 0 && (k === "KeyE" || k === "Enter") && list[index])
       return examine(list[index], true);
   }
   if (k === "Escape") act("back");

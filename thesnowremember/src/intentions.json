@@ -14,7 +14,7 @@
     },
     "table": {
       "thought": "Uno dei due caffè era da portar via. Magari la seconda sedia era rimasta vuota.",
-      "lead": "Dovrei dare un’occhiata al tavolo quattro."
+      "lead": "Al diner, dovrei dare un’occhiata al tavolo quattro."
     },
     "carbon": {
       "thought": "Quindici minuti tra il conto e l’autobus. Sul bordo dell’orario era rimasto il segno di una carta carbone.",
@@ -30,7 +30,7 @@
     },
     "meeting": {
       "thought": "J.S. compariva più volte sul registro. Le iniziali coincidevano, ma non dimostravano un incontro.",
-      "lead": "Voglio sapere a chi Hale lasciava entrare nella 207."
+      "lead": "Al Roosevelt serviva un’autorizzazione anche per salire. Voglio sapere a chi Hale lasciava entrare nella 207."
     },
     "blackmail": {
       "thought": "Le visite e i pagamenti coincidevano. Non sapevo se Jim stesse comprando il silenzio di qualcuno o qualcosa di diverso.",
@@ -38,11 +38,11 @@
     },
     "key": {
       "thought": "Per vedersi servivano due uomini. Per lasciarsi qualcosa bastava una chiave.",
-      "lead": "Entrerò nella 207. Voglio vedere cosa si lasciavano."
+      "lead": "Entrerò nella 207, al piano di sopra del Roosevelt. Voglio vedere cosa si lasciavano."
     },
     "mismatch": {
       "thought": "Il capo aveva registrato meno casse di quelle sequestrate. La distinta portava il nome di Blackwell.",
-      "lead": "Voglio seguire le casse sparite fino a Blackwell Motor Works."
+      "lead": "Blackwell Motor Works, nel vicolo oltre l’Herald. Voglio seguire le casse sparite fin là."
     },
     "draft": {
       "thought": "Hale aveva lasciato gli originali in redazione. Forse l’articolo spiegava perché.",
@@ -54,7 +54,7 @@
     },
     "seal": {
       "thought": "Sul foglio di Blackwell c’erano quattro sigilli. Volevo sapere quali erano rimasti in custodia al distretto.",
-      "lead": "Voglio verificare quali casse restarono al distretto."
+      "lead": "Del verbale, al distretto, avevo letto una facciata sola. Voglio verificare quali casse restarono in custodia."
     },
     "blotter": {
       "thought": "Tre venerdì. Venticinque dollari ogni volta. Avevo già visto quelle cifre tra le carte di Jim.",
@@ -102,7 +102,7 @@
     },
     "federal": {
       "thought": "Margaret promise al procuratore di portare le copie a Helena di persona.",
-      "lead": "Devo verificare se riuscì a prendere quel treno."
+      "lead": "Se prese quel treno, in stazione ne è rimasta traccia. Devo verificarlo."
     },
     "crossing": {
       "thought": "Un biglietto intatto, un uomo al varco e uno sul treno. Le loro storie combaciavano?",
@@ -114,11 +114,11 @@
     },
     "burial": {
       "thought": "La ricevuta era sua. Ma poteva essere finita in un’altra tasca.",
-      "lead": "Voglio sapere chi riconobbe la donna che aveva la ricevuta."
+      "lead": "Un custode ricorda chi si ferma davanti a una tomba. Voglio sapere chi riconobbe la donna che aveva la ricevuta."
     },
     "identity": {
       "thought": "Ruth riconobbe Margaret. I calchi lo confermano. Il referto sotto la targhetta C–14 può spiegare come è morta.",
-      "lead": "Devo leggere il referto originale associato alla tomba C–14."
+      "lead": "Al cimitero, sotto la targhetta C–14. Devo leggere il referto originale."
     },
     "loss": {
       "thought": "",
@@ -138,7 +138,7 @@
     },
     "difference": {
       "thought": "Il comando conosceva la conducente prima di inviare l’ordine. Mi mancava il rapporto dell’agente mandato alla curva.",
-      "lead": "Devo trovare il rapporto originale di quell’intervento."
+      "lead": "Jim ne avrà tenuto copia vicino a sé, oltre il magazzino. Devo trovare il rapporto originale di quell’intervento."
     },
     "memory": {
       "thought": "",
@@ -175,21 +175,21 @@
   },
   "lead": {
     "ticket": "Cercherò al diner la copia del conto di Jim.",
-    "ledger": "Dovrei dare un’occhiata al tavolo quattro.",
+    "ledger": "Al diner, dovrei dare un’occhiata al tavolo quattro.",
     "table": "Forse al diner è rimasta anche la parte del foglio con le annotazioni della cameriera.",
     "carbon": "Dovrei controllare i registri delle chiamate al distretto.",
     "calls": "Voglio sapere chi occupava la camera 207 del Roosevelt.",
     "reports": "Dovrei capire dove sono finite le casse del Ponte Sud.",
     "key": "Entrerò nella 207. Voglio vedere cosa si lasciavano.",
     "notes": "Dovrei cercare gli originali che Hale ha lasciato all’Herald.",
-    "draft": "Voglio vedere come il giornale registrava le spese di Hale.",
-    "freight": "Voglio sapere se quelle casse sono ancora a Blackwell.",
-    "stock": "Voglio sapere che cosa Blackwell si fece pagare dal Comune.",
+    "draft": "Anche l’Herald teneva i suoi conti. Voglio vedere come registrava le spese di Hale.",
+    "freight": "Blackwell avrà un magazzino. Voglio sapere se quelle casse sono ancora lì.",
+    "stock": "Le fatture restano in ufficio. Voglio sapere che cosa Blackwell si fece pagare dal Comune.",
     "invoice": "Devo verificare se i pezzi dichiarati montati erano davvero usciti dalle casse.",
     "seal": "Devo confrontare i sigilli delle casse con la fattura Blackwell.",
     "transfer": "Dovrei cercare agli archivi municipali il fascicolo del 1932.",
     "audit": "Devo chiarire che cosa aveva firmato Margaret e perché chiedeva delle copie.",
-    "objection": "Dovrei vedere come avevano risposto alla sua obiezione.",
+    "objection": "Agli archivi devono aver conservato anche la risposta. Voglio vedere come presero la sua obiezione.",
     "lesson": "Voglio capire che cosa firmò Margaret e chi autorizzò la spesa.",
     "warning": "Voglio capire che cosa firmò Margaret e chi autorizzò la spesa.",
     "gate": "Voglio verificare se Margaret riuscì a salire sul treno per Helena.",

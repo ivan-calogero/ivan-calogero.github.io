@@ -123,7 +123,7 @@
     "x": -3,
     "z": 1.65,
     "requires": [],
-    "content": "HERALD  /  ANTICIPI J.S.\nCOPIE UNION TRUST\n26 XI    n. 212   △   $25\n03 XII   n. 246   ○   $25\n10 XII   n. 281   ×   $25\n\nRimborso richiesto da R. Hale per conto di J.S. · RESPINTO",
+    "content": "HERALD  /  ANTICIPI J.S.\nCOPIE UNION TRUST\n26 XI    △   $25\n03 XII   ○   $25\n10 XII   ×   $25\n\nRimborso richiesto da R. Hale per conto di J.S. · RESPINTO",
     "comment": "Ogni settimana un anticipo uguale, ogni volta un segno diverso. Il giornale si era rifiutato di pagare il conto.",
     "detail": "Gli importi erano rimasti a carico di chi aveva anticipato il denaro. Il contabile non li aveva iscritti fra le spese del giornale.",
     "discovered": false,

@@ -35,7 +35,7 @@ La voce del prologo è quella di Jack il 22 dicembre 1937, prima di leggere le c
 Casa — whisky, foto di Helena, 047, vaglia, ricevuta 318. Diner — matrice, orario del tavolo quattro, retro della matrice. Distretto — centralino, verbali, prima divisa, trasferimento. Hotel — registro, chiave, appunti, minaccia. Herald — anticipi respinti e bozza. Le rettifiche del taccuino conservano il testo originario.
 
 
-## Il verbale 86 e i due messaggi
+## Il verbale del mulino e i due messaggi
 
 - Il 18 novembre 1932 Margaret lascia il bagaglio B61 alle 16:05 e torna a prendere le copie. Alle 17:18 ritira da sola la berlina 8, MT 416, col fanale destro rotto. Alle 17:24 il garage informa il comando. Alle 17:28 il capitano ordina di sostituire la vera identità con una falsa segnalazione. Alle 17:31 l’agente riceve l’ordine.
 - Alle 17:42 alla curva del mulino Jack spara una volta attraverso il lunotto. Il capitano lo rimanda al blocco prima che veda la conducente. Il garage registra il recupero del mezzo. La copia agli atti omette targa e tiratore e ricicla il ricovero di un bracciante del 12. Il carbone firmato sopravvive. La mattina seguente il capitano rassicura Jack. Il referto C–14 e la perizia del custode collegano la ferita e la vittima.
@@ -61,4 +61,4 @@ Le aggiunte non spostano i tre momenti di rivelazione. Nessuna modifica alle dat
 
 ## Mandato 38 e riscontro indipendente
 
-Margaret contesta l’asse 614 il 7 novembre. Il richiamo dell’11 minaccia la sospensione. Alle carte del corso del 14 sono allegate le copie autentiche 38/A e 38/B e la registrazione del secondo pagamento. L’esercizio spiega come leggere le firme. Solo gli atti documentano chi autorizzò il pagamento. L’appunto del 16 rimanda al telegrafo.
+Margaret contesta il doppio pagamento il 7 novembre. Il richiamo dell’11 minaccia la sospensione. Alle carte del corso del 14 sono allegate le copie autentiche 38/A e 38/B e la registrazione del secondo pagamento. L’esercizio spiega come leggere le firme. Solo gli atti documentano chi autorizzò il pagamento. L’appunto del 16 rimanda al telegrafo.
