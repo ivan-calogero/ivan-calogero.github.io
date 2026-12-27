@@ -27,7 +27,7 @@
       "x": -2.58,
       "z": -2.72,
       "requires": [],
-      "content": "PONTE I  /  ORDINE 231\nSpazzaneve n. 2 · asse rotto\nDal 28 novembre in attesa di pezzi.\n6 dicembre · lavoro sospeso.\n\nServono quattro cuscinetti.",
+      "content": "PONTE I\nSpazzaneve n. 2 · asse rotto\nDal 28 novembre in attesa di pezzi.\n6 dicembre · lavoro sospeso.\n\nServono quattro cuscinetti.",
       "comment": "Il sei dicembre lo spazzaneve aspettava ancora quattro pezzi. Alla neve non mancava niente.",
       "detail": "L’ordine appartiene allo spazzaneve. Al suo posto, sul ponte, una berlina privata.",
       "discovered": false,
@@ -166,7 +166,7 @@
       "requires": [
         "audit"
       ],
-      "content": "RAGIONERIA · 7 XI 1932\nMandato 38 / manutenzione strade\n«Basta cambiare il numero della fattura per far pagare due volte lo stesso asse. Controllate il numero inciso sul pezzo. Quello resta.»\nM. Sullivan\nAllegati 38/A e 38/B · asse 614.",
+      "content": "RAGIONERIA · 7 XI 1932\nMandato 38 / manutenzione strade\n«Basta cambiare il numero della fattura per far pagare due volte lo stesso asse. Controllate il numero inciso sul pezzo. Quello resta.»\nM. Sullivan\nAllegati 38/A e 38/B.",
       "comment": "Si poteva cambiare il numero della fattura. Sul metallo restava inciso quello dell’asse. Margaret sapeva dove guardare.",
       "detail": "Restano i fori dello spago. Aveva cucito assieme i due conti perché nessuno li separasse per sbaglio.",
       "discovered": false,
@@ -198,7 +198,7 @@
       "requires": [
         "audit"
       ],
-      "content": "14 XI 1932 · CORSO SERALE\nMandato 38 · «Lo stesso asse, due fatture. Chi ha preso il denaro? Leggete sopra le firme.»\n\nALLEGATI · COPIE AUTENTICHE\n38/A • PER RICEVUTA delle carte — M.S.\n38/B • PER PAGAMENTO — agente di turno, firma autografa\nCassa comunale • secondo pagamento eseguito, stesso asse n. 614.",
+      "content": "14 XI 1932 · CORSO SERALE\nMandato 38 · «Lo stesso asse, due fatture. Chi ha preso il denaro? Leggete sopra le firme.»\n\nALLEGATI · COPIE AUTENTICHE\n38/A • PER RICEVUTA delle carte — M.S.\n38/B • PER PAGAMENTO — agente di turno, firma autografa\nCassa comunale • secondo pagamento eseguito, stesso asse.",
       "comment": "Margaret chiedeva ai suoi allievi di leggere le parole sopra la firma. Mi accorsi che anch’io avevo letto solo il nome.",
       "detail": "In margine, «Togliere i nomi veri prima della lezione. Se mi mandano via, prima fila di banchi a casa nostra».",
       "discovered": false,

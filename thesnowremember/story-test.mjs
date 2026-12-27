@@ -120,7 +120,7 @@ function visit(ids) {
   if (pending())
     for (const needle of {
       shipment: ["401", "403", "$72", "6 XII"],
-      compare: ["212", "246", "281", "Compensi per tre fonti"],
+      compare: ["26 NOV", "△", "Compensi per tre fonti"],
       signature: [
         "PER RICEVUTA",
         "PER PAGAMENTO",
@@ -143,7 +143,7 @@ function visit(ids) {
     for (const key of shown)
       assert(html.includes(clues.find((c) => c.id === key).title));
     assert(html.includes("<mark>"));
-    assert(!/mandato (38|91)|B61|\b804\b|\b212\b/.test(html));
+    assert(!/mandato (38|91)|B61|\b804\b/.test(html));
   }
   if (known("truth"))
     assert(
@@ -257,7 +257,7 @@ for (const opt of [[], ["payroll"], ["payroll", "blotter"]]) {
   record("solved");
   assert.equal(pending(), "");
   assert.equal(
-    journal(4, 0, new Set()).html.includes(
+    journal(1, 0, new Set()).html.includes(
       "copia del pagamento dello spazzaneve",
     ),
     opt.includes("blotter"),

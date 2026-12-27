@@ -159,7 +159,7 @@ art.dental = `  1931        C-14
   L   R      L   R`;
 art.filed = art.order = art.switch = art.notes;
 art.signed = ` .----------------.
- |  86     18 XI  |
+ |         18 XI  |
  |  ============  |
  |  =======       |
  |  __J.Mercer__  |
