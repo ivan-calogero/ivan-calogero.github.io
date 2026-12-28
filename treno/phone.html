@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"
+    />
+    <link rel="icon" href="data:," />
+    <title>Tredici minuti · Telecomando</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="phone">
+    <p id="status">Scrivi il tuo nome e sali.</p>
+
+    <form id="join">
+      <input id="room" placeholder="Codice" maxlength="4" autocomplete="off" />
+      <input id="name" placeholder="Nome" maxlength="12" autocomplete="off" />
+      <button>Sali sul treno</button>
+    </form>
+
+    <section id="pad" hidden>
+      <p id="near"></p>
+      <div class="arrows">
+        <button id="left" aria-label="Sinistra">◀</button>
+        <button id="right" aria-label="Destra">▶</button>
+      </div>
+      <button id="act">🔍 Esamina</button>
+      <button id="pin">📌 Appendi l'ultimo indizio</button>
+      <ul id="pins"></ul>
+    </section>
+
+    <section id="ballot" hidden></section>
+
+    <dialog id="clue">
+      <h2 id="title"></h2>
+      <p id="text"></p>
+      <p id="timer"></p>
+    </dialog>
+
+    <script src="lib/peerjs.min.js"></script>
+    <script type="module" src="phone.js"></script>
+  </body>
+</html>
