@@ -10,4 +10,4 @@ Per provarlo in locale: `python3 -m http.server` nella cartella `treno/`, poi ap
 
 I telefoni si collegano alla TV con PeerJS (WebRTC) tramite il suo server pubblico: serve internet. Alcune reti (ospiti, aziendali) possono bloccare il collegamento. Se ricarichi la pagina della TV la partita riparte da zero.
 
-La storia è in `data.js`. Librerie in `lib/`: [PeerJS](lib/LICENSE-peerjs.txt) e qrcode-generator (MIT, intestazione nel file).
+La storia è in `data.js`. La TV disegna il treno in 3D (`scene.js`) e lo filtra con lo shader ASCII di The Snow Remembers (`ascii.js`). Librerie in `lib/`: [PeerJS](lib/LICENSE-peerjs.txt), [Three.js](lib/LICENSE-three.txt) 0.188 e qrcode-generator (MIT, intestazione nel file).

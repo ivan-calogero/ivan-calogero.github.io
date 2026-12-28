@@ -1,5 +1,6 @@
 // La TV è l'unica "verità" della partita: i telefoni mandano solo comandi.
 import * as D from "./data.js";
+import { draw } from "./scene.js";
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, text, cls) => {
@@ -241,14 +242,6 @@ setInterval(() => {
   sync();
 }, 200);
 
-const ctx = $("train").getContext("2d");
-function ascii(text, x, y, color, size = 22) {
-  ctx.fillStyle = color;
-  ctx.font = `bold ${size}px ui-monospace, Consolas, monospace`;
-  ctx.textAlign = "center";
-  text.split("\n").forEach((line, i) => ctx.fillText(line, x, y + i * size));
-}
-
 let before = performance.now();
 function frame(now) {
   const dt = Math.min(0.05, (now - before) / 1000);
@@ -257,40 +250,16 @@ function frame(now) {
     for (const p of players.values())
       p.x = Math.max(45, Math.min(1555, p.x + p.dir * 210 * dt));
 
-  ctx.clearRect(0, 0, 1600, 520);
-  for (let i = 0; i < 90; i++) {
-    const x = (i * 181 + now / (30 + (i % 5) * 8)) % 1600;
-    const y = (i * 97 + now / (18 + (i % 3) * 6)) % 520;
-    ascii(i % 4 ? "." : "*", x, y, "#ffffff44", 16);
-  }
-  for (const w of D.WAGONS) {
-    ctx.strokeStyle = "#8a8f98";
-    ctx.lineWidth = 3;
-    ctx.strokeRect(w.x, 90, 510, 340);
-    ascii(w.name, w.x + 255, 72, "#d8d4c8", 24);
-    ascii("(@@)          (@@)", w.x + 255, 462, "#8a8f98", 30);
-    for (let k = 0; k < 4; k++)
-      ascii("┌──┐\n│▒▒│\n└──┘", w.x + 75 + k * 120, 135, "#4a5568", 20);
-  }
-  ascii("═".repeat(120), 800, 495, "#4a5568", 22);
-
-  for (const s of D.SPOTS) {
-    ascii(s.art, s.x, 360, "#e9d8a6", 22);
-    if (s.together && phase === "play") {
+  const waiting = D.SPOTS.filter((s) => s.together && phase === "play").map(
+    (s) => {
       const t = Date.now();
       const count = online().filter(
         (q) => t - (pressing.get(q.id) ?? 0) < 4000 && spotNear(q) === s,
       ).length;
-      ascii(`SERVONO ${count}/${needed(s)}`, s.x, 335, "#ffd166", 18);
-    }
-  }
-  [...players.values()].forEach((p, i) => {
-    if (!p.online) return;
-    // Sagome affiancate, così restano leggibili anche davanti allo stesso oggetto.
-    const x = p.x + (i - (players.size - 1) / 2) * 44;
-    ascii(`(${p.n})\n/|\\\n/ \\`, x, 250, p.color);
-    ascii(p.name, x, 224 - (i % 3) * 20, p.color, 16);
-  });
+      return { spot: s, text: `SERVONO ${count}/${needed(s)}` };
+    },
+  );
+  draw([...players.values()], waiting, now);
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
