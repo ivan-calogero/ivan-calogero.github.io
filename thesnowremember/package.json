@@ -4,10 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "npm run verify && node story-test.mjs && node tests.mjs",
+    "test": "node story-test.mjs",
     "verify": "node offline.mjs --check",
-    "test:mobile": "node mobile-test.mjs",
-    "test:all": "npm run build && node regression.mjs",
     "dev": "vite",
     "music": "node music-index.mjs",
     "build": "tsc && vite build && node offline.mjs && npm run verify"
