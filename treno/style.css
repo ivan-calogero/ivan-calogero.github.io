@@ -32,10 +32,15 @@ button:disabled {
   margin: 0;
   letter-spacing: 0.2em;
 }
-.tv canvas {
+#train {
+  position: relative;
+  height: 46vh;
+}
+#train canvas {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  max-height: 48vh;
-  object-fit: contain;
+  height: 100%;
 }
 #lobby {
   display: flex;
