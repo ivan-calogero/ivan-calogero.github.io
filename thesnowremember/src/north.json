@@ -11,7 +11,7 @@
         "trail"
       ],
       "content": "RAGIONERIA  •  16 XI 1932\nM. Sullivan, impiegata · autorizzata alla copia.\nMancano i fogli 71–74.\n\n«Pagato due volte. Stessi mandati, firme della polizia. Copie al telegrafo della stazione.»\nRinvii · obiezione, personale, corso serale.",
-      "comment": "Margaret aveva segnato una spesa pagata due volte. Qualcuno aveva strappato le pagine. Volevo leggere la sua obiezione.",
+      "comment": "Margaret aveva segnato una spesa pagata due volte. Dal registro mancavano proprio quei fogli.",
       "detail": "Sotto la cucitura restano quattro strisce strappate. Sul foglio di guardia, le date delle consultazioni di Jim. Un inverno dopo l’altro, dal 1932 al 1937.",
       "discovered": false,
       "updates": []
@@ -72,7 +72,7 @@
       "x": -3,
       "z": -2.5,
       "requires": [
-        "risk"
+        "audit"
       ],
       "content": "18 XI 1932  /  HELENA\nTreno 6   •   ore 18:20\nM. Sullivan  /  n. 804\nBiglietto integro.\n\nBAGAGLIO B61 • ore 16:05\nUna valigia. Mai ritirata.\nMatrice al deposito. Ricevuta gemella consegnata alla proprietaria.",
       "comment": "Margaret aveva consegnato la valigia. Il biglietto era intatto. Restava da capire chi fosse salito.",
@@ -88,7 +88,7 @@
       "x": 3,
       "z": -2.55,
       "requires": [
-        "risk"
+        "audit"
       ],
       "content": "18 XI 1932  /  N. 6\nUnico treno della sera.\n\n16 passeggeri saliti.\n16 titoli verificati a bordo.\nNessun 804. Nessun titolo emesso sul treno.\nFirmato dal capotreno.",
       "comment": "Il capotreno aveva controllato il biglietto di ogni passeggero. Volevo sapere chi li aveva visti salire.",
@@ -104,7 +104,7 @@
       "x": -5,
       "z": -5.7,
       "requires": [
-        "risk"
+        "audit"
       ],
       "content": "18 XI 1932  /  VARCO UNICO\n«Ho contato sedici persone. Conosco la signora Sullivan dalla scuola. Non passò di qui. Alle 19 consegnai la sua valigia al capostazione.»\nE. Doyle",
       "comment": "Doyle conosceva Margaret e non la vide passare. Devo confrontare il suo conto con quello del capotreno.",
@@ -120,7 +120,7 @@
       "x": 3,
       "z": 1.9,
       "requires": [
-        "risk"
+        "audit"
       ],
       "content": "18 XI 1932  •  15:48\nPROCURATORE FEDERALE\nHELENA, MONTANA\n\n«Porterò di persona le copie dei mandati. Non chiedete conferma al mio ufficio. Ho controllato le firme due volte.»\nMargaret Sullivan",
       "comment": "Aveva scritto al procuratore federale. Quello era il motivo per raggiungere Helena. Mi mancava la prova che ci fosse arrivata.",
@@ -174,7 +174,12 @@
       "comment": "Due calchi coincidevano. Il nome era Margaret Sullivan. Lessi due volte «identità confermata».",
       "detail": "Frost fece il confronto senza leggere la dichiarazione dell’infermiera.",
       "discovered": false,
-      "updates": []
+      "updates": [
+        {
+          "when": "witness",
+          "text": "Il calco mi dava un nome. Ruth mi diceva che qualcuno aveva provato a farlo arrivare a Jim."
+        }
+      ]
     },
     {
       "id": "permit",
@@ -242,11 +247,10 @@
       "id": "identity",
       "requires": [
         "burial",
-        "witness",
         "dental"
       ],
       "section": "Collegamenti",
-      "text": "Ruth riconobbe Margaret. I calchi lo confermano. Il referto sotto la targhetta C–14 può spiegare come è morta."
+      "text": "La ricevuta collega la valigia alla sepoltura. I calchi identificano Margaret. Sotto la targhetta C–14 c’è la copia del referto."
     },
     {
       "id": "loss",
@@ -255,7 +259,7 @@
         "grave"
       ],
       "section": "Fatti",
-      "text": "Margaret Sullivan fu uccisa. La sua morte venne occultata. Jim cercava la verità da cinque anni."
+      "text": "Margaret Sullivan fu uccisa con un colpo alla nuca. Il Comune scrisse «assideramento». Jim cercava di provarlo da cinque anni."
     },
     {
       "id": "east",
@@ -276,22 +280,23 @@
     }
   ],
   "puzzle": {
-    "question": "Che cosa posso dire del viaggio di Margaret verso Helena?",
+    "question": "Quale ricostruzione tiene insieme il varco e i controlli a bordo?",
     "choices": [
-      "Il deposito della valigia dimostra che arrivò a Helena.",
-      "Il biglietto intatto dimostra che morì prima della partenza.",
-      "Preparò il viaggio, ma non salì sul treno della sera."
+      "Margaret passò il varco con un altro biglietto.",
+      "Salì senza titolo e pagò durante il viaggio.",
+      "Aveva il biglietto, ma non salì sul treno."
     ],
     "answer": 2,
     "feedback": [
-      "La valigia passò da Doyle al capostazione. Fin dove potevo seguire Margaret?",
-      "Un biglietto può restare intatto per cento ragioni. Che cosa vide davvero Doyle?",
+      "Un altro biglietto avrebbe ingannato il capotreno. E Doyle, che la conosceva e presidiava l’unico varco?",
+      "Un biglietto può restare intatto per cento ragioni. Ma a bordo non ne vendettero nemmeno uno.",
       ""
     ],
     "abstract": {
-      "rail": "Margaret deposita la valigia. Il suo biglietto per Helena è *intatto*. La valigia non viene ritirata.",
-      "gate": "Doyle conosce Margaret. All’*unico varco* conta sedici persone. Non la vede passare. Più tardi consegna la valigia al capostazione.",
-      "manifest": "A bordo, *tanti biglietti quanti passeggeri* al varco. Nessuno comprò il titolo sul treno. Quello di Margaret non risulta fra i controllati."
+      "wire": "Margaret promette di portare le copie a *Helena* di persona.",
+      "rail": "Titolo *804* intatto. Valigia depositata e mai ritirata.",
+      "gate": "Doyle conosce Margaret. All’*unico varco* conta 16 persone. Non la vede passare.",
+      "manifest": "16 passeggeri, 16 titoli verificati. *Nessun 804*. Nessuna vendita a bordo."
     }
   },
   "scene": [

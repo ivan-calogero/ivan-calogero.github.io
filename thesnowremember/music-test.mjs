@@ -100,6 +100,17 @@ try {
     el.dispatchEvent(new Event("input", { bubbles: true }));
   });
   await wait(() => Math.abs(window.decks.at(-1).volume - 0.28) < 0.001);
+  await page.locator("[data-pref=effects]").evaluate((el) => {
+    el.value = "0";
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  assert(
+    await page.evaluate(
+      () =>
+        JSON.parse(localStorage["snow-mix"]).effects === 0 &&
+        Math.abs(window.decks.at(-1).volume - 0.28) < 0.001,
+    ),
+  );
   await page.keyboard.press("Escape");
   await page.keyboard.press("F2");
   const phase = page.locator("aside select").nth(1);
@@ -178,6 +189,75 @@ try {
   await phase.selectOption("19");
   await wait(() => window.decks.every((d) => d.paused));
   assert.deepEqual(errors, []);
+  // Real cue files from the packaged catalog. Advance the media clock, not the scene.
+  await phase.selectOption("20");
+  await wait(
+    () =>
+      window.decks.at(-1).src.endsWith("/il-perdono.mp3") &&
+      window.decks.at(-1).currentTime > 0.1,
+  );
+  await page.evaluate(() => {
+    const a = window.decks.at(-1);
+    a.currentTime = a.duration - 0.18;
+  });
+  await wait(() => window.decks.every((d) => d.paused));
+  await phase.selectOption("9");
+  await page.keyboard.press("F2");
+  await page.keyboard.press("e");
+  await wait(
+    () =>
+      window.decks.at(-1).src.endsWith("/la-donna-che-non-parti-mai.mp3") &&
+      window.decks.at(-1).currentTime > 0.1,
+  );
+  assert.deepEqual(errors, []);
+  await page.close();
+  // Isolated browser profile, no filesystem changes or network fallback.
+  const faulty = await browser.newPage();
+  await faulty.context().setOffline(true);
+  const warnings = [];
+  faulty.on("console", (m) => {
+    if (m.text().includes("Brano non disponibile")) warnings.push(m.text());
+  });
+  await faulty.addInitScript(() => {
+    window.decks = [];
+    window.Audio = class extends Audio {
+      constructor() {
+        super();
+        window.decks.push(this);
+      }
+      set src(path) {
+        super.src =
+          window.decks.length === 1
+            ? "./music/missing-test.mp3"
+            : path.includes("introspective-music")
+              ? "data:audio/mpeg;base64,AAAA"
+              : path;
+      }
+      get src() {
+        return super.src;
+      }
+    };
+  });
+  await faulty.goto(pathToFileURL("The Snow Remembers.html").href);
+  await faulty.locator(".start").click();
+  await faulty.keyboard.press("Space");
+  await faulty.waitForFunction(
+    () => window.decks.length === 2 && window.decks[1].currentTime > 0.2,
+  );
+  await faulty.keyboard.press("F2");
+  await faulty.locator("aside select").nth(1).selectOption("9");
+  await faulty.keyboard.press("F2");
+  await faulty.keyboard.press("e");
+  await faulty.waitForFunction(
+    () =>
+      window.decks.length === 3 &&
+      window.decks[1].volume > 0.39 &&
+      !window.decks[1].paused,
+  );
+  assert.equal(warnings.length, 2);
+  console.log(
+    "Both real cues, independent mix, missing and corrupt media fallback OK",
+  );
   console.log(
     "Natural cue ending after scene and notebook, no early crossfade, same-track resume, short cue and silent letter OK",
   );

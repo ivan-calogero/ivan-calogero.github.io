@@ -126,7 +126,7 @@ try {
   assert.equal(audit.vehicles.length, 7);
   await load(35, 10.75, ["ticket"]);
   assert((await mask()) > 0);
-  await p.screenshot({ path: "screenshots/occlusione.png" });
+  await p.screenshot({ path: "test-results/occlusione.png" });
   await key("Escape");
   assert.equal(await mask(), -1);
   await p.locator("[data-pref=interval]").selectOption("60");
@@ -140,14 +140,27 @@ try {
       second = tick(61, true, seen),
       third = tick(61, true, seen);
     const block = guidance()(200, false, seen);
+    const { record } = await import("/src/story.ts");
+    const clock = guidance();
+    clock(45, true, new Set());
+    record("photo");
+    const kept = clock(16, true, new Set());
     settings.interval = 0;
-    return [first, second, third, block, guidance()(300, true, new Set())];
+    return [
+      first,
+      second,
+      third,
+      block,
+      guidance()(300, true, new Set()),
+      kept,
+    ];
   });
   assert.match(hints[0], /taccuino/);
   assert.match(hints[1], /cassa del diner/);
-  assert(!hints.slice(2).some(Boolean));
+  assert(!hints.slice(2, 5).some(Boolean));
+  assert.match(hints[5], /taccuino/);
   await load(38.85, -5.7, []);
-  await p.screenshot({ path: "screenshots/roosevelt-nord.png" });
+  await p.screenshot({ path: "test-results/roosevelt-nord.png" });
   assert(
     await p.evaluate(async () =>
       (await import("/src/world.ts")).rooms.street.children
@@ -158,9 +171,9 @@ try {
   await load(54, 4.24, []);
   await step(10);
   await p.waitForTimeout(600);
-  await p.screenshot({ path: "screenshots/insegna.png" });
+  await p.screenshot({ path: "test-results/insegna.png" });
   await load(54, -4.58, []);
-  await p.screenshot({ path: "screenshots/varco.png" });
+  await p.screenshot({ path: "test-results/varco.png" });
   restore(phases.slice(0, 22).flatMap((f) => f.ids));
   const old = history.filter(
     (id) =>
@@ -196,13 +209,21 @@ try {
   const approved = execFileSync("git", ["show", "fase-4:src/finale.json"], {
     encoding: "utf8",
   });
+  // Only the heading of the signed record was renamed in the approved edition.
+  const baseline = JSON.parse(approved);
+  const report = baseline.clues.find((c) => c.id === "signed");
+  assert.match(report.content, /VERBALE 86\n/);
+  report.content = report.content.replace(
+    "VERBALE 86\n",
+    "VERBALE DEL MULINO\n",
+  );
   const canon = (o) => [
     o.sequences,
     o.puzzle.answer,
     o.clues.filter((c) => ["letter", "signed", "bundle"].includes(c.id)),
   ];
   assert.deepEqual(
-    canon(JSON.parse(approved)),
+    canon(baseline),
     canon(JSON.parse(readFileSync("src/finale.json"))),
   );
   assert.deepEqual(errors, []);

@@ -22,12 +22,28 @@ export function controlsPanel() {
 }
 export function guidance() {
   let elapsed = 0,
-    progress = -1,
+    progress = "",
     stage = 0;
   return function tick(dt: number, free: boolean, said: Set<string>) {
     if (!settings.interval || known("signed")) return;
-    if (progress !== history.length) {
-      progress = history.length;
+    // A personal keepsake alone does not close an investigative question.
+    const checkpoint = history.filter(
+      (id) =>
+        ![
+          "whisky",
+          "photo",
+          "recruits",
+          "evening",
+          "pencil",
+          "wishes",
+          "tin",
+          "wage",
+          "parcel",
+        ].includes(id),
+    ).length;
+    const topic = checkpoint + ":" + pending();
+    if (progress !== topic) {
+      progress = topic;
       elapsed = stage = 0;
     }
     if (!free) return;

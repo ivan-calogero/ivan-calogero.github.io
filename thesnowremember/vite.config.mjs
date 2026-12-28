@@ -1,5 +1,6 @@
 import { catalog, embed, distribute } from "./music-index.mjs";
 export default {
+  base: "./",
   plugins: [
     {
       name: "bitter-creek-local-music",

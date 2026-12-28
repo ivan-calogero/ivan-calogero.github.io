@@ -1,0 +1,67 @@
+"Confronto";"Domanda";"Sintesi visibili per fonte";"Scelta";"Testo";"Esito";"Feedback"
+"shipment";"Che cosa posso contestare al Comune con queste carte?";"seal → Delle sei casse del Ponte Sud, due restano al distretto. Le altre quattro hanno i sigilli *S 403–406*. Il capo custodisce il timbro 047.
+stock → *S 403–406*. Due giorni dopo il pagamento i sigilli sono *ancora intatti*. A gesso, un rivenditore a Butte. Rivendita sospesa.
+invoice → Il Comune ha pagato Blackwell per i ricambi *S 403–406*. La fattura li dichiara *già montati* sullo spazzaneve.";"1";"Blackwell aveva già venduto i ricambi a un commerciante.";"Errata";"Una destinazione scritta col gesso. Chi aveva firmato per l’acquisto?"
+"shipment";"Che cosa posso contestare al Comune con queste carte?";"seal → Delle sei casse del Ponte Sud, due restano al distretto. Le altre quattro hanno i sigilli *S 403–406*. Il capo custodisce il timbro 047.
+stock → *S 403–406*. Due giorni dopo il pagamento i sigilli sono *ancora intatti*. A gesso, un rivenditore a Butte. Rivendita sospesa.
+invoice → Il Comune ha pagato Blackwell per i ricambi *S 403–406*. La fattura li dichiara *già montati* sullo spazzaneve.";"2";"Il Comune aveva versato a Jim i soldi della riparazione.";"Errata";"Lo 047 mi perseguitava. Il timbro mi diceva chi aveva incassato?"
+"shipment";"Che cosa posso contestare al Comune con queste carte?";"seal → Delle sei casse del Ponte Sud, due restano al distretto. Le altre quattro hanno i sigilli *S 403–406*. Il capo custodisce il timbro 047.
+stock → *S 403–406*. Due giorni dopo il pagamento i sigilli sono *ancora intatti*. A gesso, un rivenditore a Butte. Rivendita sospesa.
+invoice → Il Comune ha pagato Blackwell per i ricambi *S 403–406*. La fattura li dichiara *già montati* sullo spazzaneve.";"3";"Il Comune aveva pagato un montaggio che non poteva essere avvenuto.";"Corretta";""
+"compare";"Per che cosa Jim anticipava il denaro?";"money → Jim spedisce *tre vaglia uguali*, uno ogni venerdì. I nomi di chi incassa sono cancellati.
+accounts → Le copie riportano *gli stessi tre vaglia*, nello stesso ordine. Anticipi J.S. · *△   ○   ×*. Rimborso rifiutato dal giornale.
+draft → Legenda dei compensi di Hale
+*△* Magazziniere · verbale
+*○* Centralinista · registro
+*×* Agente di notte · deposizione";"1";"Per i pernottamenti di Hale al Roosevelt.";"Errata";"Il registro provava le visite. Per le camere avrei cercato una ricevuta dell’albergo. Che cosa indicavano invece i tre simboli?"
+"compare";"Per che cosa Jim anticipava il denaro?";"money → Jim spedisce *tre vaglia uguali*, uno ogni venerdì. I nomi di chi incassa sono cancellati.
+accounts → Le copie riportano *gli stessi tre vaglia*, nello stesso ordine. Anticipi J.S. · *△   ○   ×*. Rimborso rifiutato dal giornale.
+draft → Legenda dei compensi di Hale
+*△* Magazziniere · verbale
+*○* Centralinista · registro
+*×* Agente di notte · deposizione";"2";"Per ottenere prove da tre persone diverse.";"Corretta";""
+"compare";"Per che cosa Jim anticipava il denaro?";"money → Jim spedisce *tre vaglia uguali*, uno ogni venerdì. I nomi di chi incassa sono cancellati.
+accounts → Le copie riportano *gli stessi tre vaglia*, nello stesso ordine. Anticipi J.S. · *△   ○   ×*. Rimborso rifiutato dal giornale.
+draft → Legenda dei compensi di Hale
+*△* Magazziniere · verbale
+*○* Centralinista · registro
+*×* Agente di notte · deposizione";"3";"Per comprare il silenzio di Hale.";"Errata";"Avrei capito un nome solo. Perché Hale aveva tenuto distinti i compensi?"
+"signature";"Che cosa aveva fatto Margaret, stando alle carte firmate?";"objection → Margaret chiede di controllare l’asse. *Due fatture* diverse riportano lo stesso numero inciso sul pezzo.
+warning → L’ufficio rivuole le copie. *Se insiste* la sospenderanno senza paga. Margaret firma di aver ricevuto il richiamo.
+lesson → Copie autentiche allegate al corso
+*Per ricevuta* delle carte · Margaret
+*Per pagamento* · agente di turno
+La cassa registra una seconda uscita.";"1";"Aveva ricevuto le carte e contestato la spesa. Un agente autorizzò il pagamento.";"Corretta";""
+"signature";"Che cosa aveva fatto Margaret, stando alle carte firmate?";"objection → Margaret chiede di controllare l’asse. *Due fatture* diverse riportano lo stesso numero inciso sul pezzo.
+warning → L’ufficio rivuole le copie. *Se insiste* la sospenderanno senza paga. Margaret firma di aver ricevuto il richiamo.
+lesson → Copie autentiche allegate al corso
+*Per ricevuta* delle carte · Margaret
+*Per pagamento* · agente di turno
+La cassa registra una seconda uscita.";"2";"Aveva autorizzato lei la seconda spesa, poi aveva cercato di coprirla.";"Errata";"Era la domanda che faceva agli allievi. Che cosa dice la riga sopra ciascuna firma?"
+"signature";"Che cosa aveva fatto Margaret, stando alle carte firmate?";"objection → Margaret chiede di controllare l’asse. *Due fatture* diverse riportano lo stesso numero inciso sul pezzo.
+warning → L’ufficio rivuole le copie. *Se insiste* la sospenderanno senza paga. Margaret firma di aver ricevuto il richiamo.
+lesson → Copie autentiche allegate al corso
+*Per ricevuta* delle carte · Margaret
+*Per pagamento* · agente di turno
+La cassa registra una seconda uscita.";"3";"Era già stata licenziata quando aveva preparato la lezione.";"Errata";"Minacciavano di toglierle la paga. Dovevo distinguere una minaccia da un provvedimento."
+"crossing";"Che cosa posso dire del viaggio di Margaret verso Helena?";"rail → Margaret deposita la valigia. Il suo biglietto per Helena è *intatto*. La valigia non viene ritirata.
+gate → Doyle conosce Margaret. All’*unico varco* conta sedici persone. Non la vede passare. Più tardi consegna la valigia al capostazione.
+manifest → A bordo, *tanti biglietti quanti passeggeri* al varco. Nessuno comprò il titolo sul treno. Quello di Margaret non risulta fra i controllati.";"1";"Il deposito della valigia dimostra che arrivò a Helena.";"Errata";"La valigia passò da Doyle al capostazione. Fin dove potevo seguire Margaret?"
+"crossing";"Che cosa posso dire del viaggio di Margaret verso Helena?";"rail → Margaret deposita la valigia. Il suo biglietto per Helena è *intatto*. La valigia non viene ritirata.
+gate → Doyle conosce Margaret. All’*unico varco* conta sedici persone. Non la vede passare. Più tardi consegna la valigia al capostazione.
+manifest → A bordo, *tanti biglietti quanti passeggeri* al varco. Nessuno comprò il titolo sul treno. Quello di Margaret non risulta fra i controllati.";"2";"Il biglietto intatto dimostra che morì prima della partenza.";"Errata";"Un biglietto può restare intatto per cento ragioni. Che cosa vide davvero Doyle?"
+"crossing";"Che cosa posso dire del viaggio di Margaret verso Helena?";"rail → Margaret deposita la valigia. Il suo biglietto per Helena è *intatto*. La valigia non viene ritirata.
+gate → Doyle conosce Margaret. All’*unico varco* conta sedici persone. Non la vede passare. Più tardi consegna la valigia al capostazione.
+manifest → A bordo, *tanti biglietti quanti passeggeri* al varco. Nessuno comprò il titolo sul treno. Quello di Margaret non risulta fra i controllati.";"3";"Preparò il viaggio, ma non salì sul treno della sera.";"Corretta";""
+"match";"Che cosa mi permette di stabilire chi era nella macchina che colpii?";"signed → Un colpo attraverso il vetro posteriore della *MT 416*. Non vidi in faccia chi guidava. Firma di Jack Mercer.
+dispatch → *MT 416* · vettura del Comune, fanale rotto. Ritiro firmato da Margaret Sullivan. *Nessun passeggero*.
+switch → Il garage comunica il nome della conducente. Il capitano ordina di descrivere l’auto come quella di un *rapinatore*.
+filed → Targa illeggibile. Uomo ferito e dimesso. Il ricovero citato riguarda un bracciante, *prima dello sparo*.";"1";"La targa del mio rapporto e la firma di chi ritirò da sola quella berlina.";"Corretta";""
+"match";"Che cosa mi permette di stabilire chi era nella macchina che colpii?";"signed → Un colpo attraverso il vetro posteriore della *MT 416*. Non vidi in faccia chi guidava. Firma di Jack Mercer.
+dispatch → *MT 416* · vettura del Comune, fanale rotto. Ritiro firmato da Margaret Sullivan. *Nessun passeggero*.
+switch → Il garage comunica il nome della conducente. Il capitano ordina di descrivere l’auto come quella di un *rapinatore*.
+filed → Targa illeggibile. Uomo ferito e dimesso. Il ricovero citato riguarda un bracciante, *prima dello sparo*.";"2";"Il ricovero citato nella copia archiviata dal capitano.";"Errata";"Quel ricovero risaliva a prima dello sparo. Chi era finito davvero in ospedale?"
+"match";"Che cosa mi permette di stabilire chi era nella macchina che colpii?";"signed → Un colpo attraverso il vetro posteriore della *MT 416*. Non vidi in faccia chi guidava. Firma di Jack Mercer.
+dispatch → *MT 416* · vettura del Comune, fanale rotto. Ritiro firmato da Margaret Sullivan. *Nessun passeggero*.
+switch → Il garage comunica il nome della conducente. Il capitano ordina di descrivere l’auto come quella di un *rapinatore*.
+filed → Targa illeggibile. Uomo ferito e dimesso. Il ricovero citato riguarda un bracciante, *prima dello sparo*.";"3";"Il fanale rotto nella descrizione del rapinatore.";"Errata";"Un fanale rotto poteva farmi riconoscere una macchina. E la persona al volante?"

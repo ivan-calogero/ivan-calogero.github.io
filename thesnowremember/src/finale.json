@@ -42,7 +42,7 @@
       "requires": [
         "inside"
       ],
-      "content": "18 XI 1932   /   ORE 17:18\nBerlina comunale 8 • MT 416\nFanale posteriore destro rotto.\n\nRitiro personale · M. Sullivan\nDestinazione · stazione\nPasseggeri · nessuno",
+      "content": "18 XI 1932   /   ORE 17:18\nBerlina comunale 8 • MT 416\nFanale posteriore destro rotto.\n\nRitiro personale · firma autografa di M. Sullivan\nDestinazione · stazione\nPasseggeri · nessuno",
       "comment": "Margaret ritirò la berlina del Comune. Era sola, diretta alla stazione. Mi segnai la targa.",
       "detail": "Allegata la ricevuta della rimessa. «Rientro col carro attrezzi dalla curva del mulino. Vetro posteriore in frantumi.»",
       "discovered": false,
@@ -151,7 +151,7 @@
         "memory"
       ],
       "section": "Interrogativi",
-      "text": "Quale vettura colpì il proiettile alla curva del mulino?"
+      "text": "Chi poteva essere al volante della berlina a cui sparai?"
     },
     {
       "id": "reckoning",
@@ -198,23 +198,24 @@
     }
   ],
   "puzzle": {
-    "question": "Che cosa mi permette di stabilire chi era nella macchina che colpii?",
+    "question": "Quale ricostruzione del colpo alla curva è meglio sostenuta dalle carte?",
     "choices": [
-      "La targa del mio rapporto e la firma di chi ritirò da sola quella berlina.",
-      "Il ricovero citato nella copia archiviata dal capitano.",
-      "Il fanale rotto nella descrizione del rapinatore."
+      "Sparai alla vettura che il garage aveva segnalato con Margaret alla guida.",
+      "Colpii il rapinatore che il capitano diceva fosse stato dimesso.",
+      "La pattuglia cercava una berlina diversa da quella ritirata da Margaret."
     ],
     "answer": 0,
     "feedback": [
       "",
-      "Quel ricovero risaliva a prima dello sparo. Chi era finito davvero in ospedale?",
-      "Un fanale rotto poteva farmi riconoscere una macchina. E la persona al volante?"
+      "Il ricovero precedeva lo sparo. E perché la mia targa non compariva nella copia agli atti?",
+      "Il capitano sapeva chi guidava la 8. Ordinò di farla passare per quella del rapinatore. A quale auto apparteneva la targa che scrissi?"
     ],
     "abstract": {
-      "signed": "Un colpo attraverso il vetro posteriore della *MT 416*. Non vidi in faccia chi guidava. Firma di Jack Mercer.",
-      "dispatch": "*MT 416* · vettura del Comune, fanale rotto. Ritiro firmato da Margaret Sullivan. *Nessun passeggero*.",
-      "switch": "Il garage comunica il nome della conducente. Il capitano ordina di descrivere l’auto come quella di un *rapinatore*.",
-      "filed": "Targa illeggibile. Uomo ferito e dimesso. Il ricovero citato riguarda un bracciante, *prima dello sparo*."
+      "dispatch": "17:18 · *Berlina 8, MT 416*. Fanale destro rotto. Firma di Margaret, sola. Recuperata alla curva col vetro posteriore rotto.",
+      "switch": "17:24 · *Margaret guida la 8*, sola. Alle 17:28 il capitano dice di farla passare per l’auto del rapinatore.",
+      "order": "17:31 · Cercare un rapinatore su una berlina col *fanale destro rotto*.",
+      "signed": "17:42 · Jack spara attraverso il vetro posteriore della *MT 416*. Non vede il volto di chi guida.",
+      "filed": "Targa illeggibile. Un uomo dimesso. Il ricovero riguarda *un bracciante sei giorni prima*."
     }
   },
   "sequences": {

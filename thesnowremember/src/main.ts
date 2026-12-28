@@ -1,7 +1,7 @@
 import { score, nextSong, showTrack } from "./music";
 import cues from "./score.json";
 import "./closeup.css";
-import "./touch";
+import { touchLabels } from "./touch";
 import { cuts, eligible, shotPage } from "./interludes";
 import { observation, thoughts } from "./story";
 let noteUntil = 0,
@@ -59,24 +59,18 @@ function context() {
       "Buste · autorizzazioni",
       !known("register")
         ? "Le buste portavano soltanto un numero. Dovevo controllare il registro delle visite."
-        : !known("calls")
-          ? "Per aprire la busta della 207 mi serviva un riscontro su J.S. Forse il centralino del distretto."
-          : known("ticket")
-            ? "Le chiamate non spiegavano la visita di sabato. Dovevo ricostruire la colazione di Jim al diner."
-            : "Le telefonate non spiegavano la visita di sabato. Dovevo ricostruire la mattina di Jim al 114.",
+        : "Per aprire la busta della 207 mi serviva un riscontro su J.S. Forse il centralino del distretto.",
     );
-  if (area === "press" && !known("mismatch") && dist(3, -2.5) < 2.1)
+  if (area === "press" && !known("notes") && dist(3, -2.5) < 2.1)
     return offer(
       "Bozze senza firma",
-      !known("notes")
-        ? "Una pila di bozze senza firma. Mi servivano gli appunti di chi aveva scritto il pezzo."
-        : "Prima di scegliere la bozza giusta dovevo verificare le cifre di Hale al distretto.",
+      "Una pila di bozze senza firma. Mi servivano gli appunti di chi aveva scritto il pezzo.",
     );
   if (area === "yard" && dist(5.7, -5.8) < 1.9 && !known("identity"))
     return offer(
       "Targhetta · C–14",
       known("dental")
-        ? "Il tubo era sigillato. Prima di aprirlo volevo finire di leggere la pratica dal custode."
+        ? "I calchi mi davano un nome. Volevo legarlo alla ricevuta nel registro del custode."
         : "Un numero senza nome. Le pratiche erano dal custode.",
     );
   if (area === "diner" && dist(-3, 2) < 1.8 && !known("table"))
@@ -87,7 +81,7 @@ function context() {
   if (
     area === "north" &&
     dist(-5, -5.7) < 2 &&
-    !known("risk") &&
+    !known("audit") &&
     !known("legacyRail")
   )
     return offer(
@@ -107,7 +101,7 @@ function context() {
   )
     return offer(
       "Consultazioni",
-      "Una pratica per referto. Prima volevo leggere gli atti.",
+      "Le consultazioni erano in ordine di referto. Prima volevo capire che cosa aveva scritto il medico.",
     );
   if (area === "archive" && !known("trail") && x > 1.3)
     return offer(
@@ -116,16 +110,13 @@ function context() {
     );
   if (
     area === "station" &&
-    !known("risk") &&
+    !known("audit") &&
     !known("legacyRail") &&
-    Math.abs(x) > 1.4 &&
-    !(known("audit") && dist(-3, 1.9) < 2)
+    Math.abs(x) > 1.4
   )
     return offer(
       "Archivio ferroviario",
-      known("audit")
-        ? "Margaret citava il telegrafo. Prima dovevo capire quali carte voleva spedire."
-        : "Servivano gli estremi della pratica. Gli archivi erano lì accanto.",
+      "Servivano gli estremi della pratica. Gli archivi erano lì accanto.",
     );
 }
 import { controlsPanel, guidance, settings } from "./guidance";
@@ -232,6 +223,7 @@ const main = document.querySelector("main")!,
   aside = document.querySelector("aside")!;
 const keys = new Set<string>(),
   read = new Set<string>(),
+  seenNotes = new Set<string>(),
   said = new Set<string>();
 const slot = "snow-case-v2";
 let tab = 0,
@@ -239,12 +231,24 @@ let tab = 0,
   simulation = false,
   answerError = "",
   lastSave = 0;
-function save() {
+let wrongChoice = -1;
+function save(suspended = false) {
   if (!simulation)
     localStorage.setItem(
       slot,
       JSON.stringify({
         version: 5,
+        exam:
+          suspended && mode === "exam" ? { id: current.id, fromBook } : null,
+        comparison:
+          suspended && mode === "compare" && pending()
+            ? {
+                id: pending(),
+                errors,
+                wrongChoice,
+                open: !!main.querySelector("details[open]"),
+              }
+            : null,
         cut: mode === "reflection" ? cut : null,
         cinema: mode === "cinema" ? shot.snapshot() : null,
         ride: mode === "drive" ? ride : null,
@@ -257,6 +261,7 @@ function save() {
         angle,
         history,
         read: [...read],
+        seenNotes: [...seenNotes],
         said: [...said],
       }),
     );
@@ -302,8 +307,7 @@ function lastScene(dt: number) {
   }
   const id = shot.shot;
   record(id);
-  if (id === "linked")
-    Object.keys(finalRevisions).forEach((id) => read.delete(id));
+
   audio.volume(1, 1.3);
   afterZoom = 1;
   set("play");
@@ -349,12 +353,17 @@ function resume() {
   )
     record("legacyRail");
   read.clear();
+  seenNotes.clear();
   said.clear();
+  for (const key of data.seenNotes ?? []) seenNotes.add(key);
   data.read.forEach((s: string) => read.add(s));
   data.said.forEach((s: string) => said.add(s));
   audio.start();
   audio.ambience(area);
-  audio.volume(1);
+  // Match the mix at the service door and after the final fade on reload.
+  audio.volume(
+    data.ride >= 10 ? 0 : area === "service" && !known("farewell") ? 0.28 : 1,
+  );
   if (data.cinema) {
     shot.resume(data.cinema);
     return set("cinema");
@@ -369,6 +378,23 @@ function resume() {
     return set("quiet");
   }
   if (data.panel) return set(data.panel);
+  const exam = clues.find((c) => c.id === data.exam?.id && c.discovered);
+  if (exam) return examine(exam, !!data.exam.fromBook);
+  const quiz = data.comparison;
+  if (quiz && quiz.id === pending() && pending()) {
+    // Restore feedback directly. Reopening a save must never submit a choice.
+    const choice = quiz.wrongChoice;
+    wrongChoice =
+      Number.isInteger(choice) && puzzle().feedback[choice] ? choice : -1;
+    errors =
+      wrongChoice >= 0 && Number.isInteger(quiz.errors)
+        ? Math.max(0, quiz.errors)
+        : 0;
+    answerError = errors ? wrongAnswer(wrongChoice) : "";
+    set("compare");
+    if (quiz.open) main.querySelector("details")?.setAttribute("open", "");
+    return;
+  }
   cut = data.cut ?? null;
   if (cut) return set("reflection");
   recover();
@@ -385,6 +411,7 @@ function fresh() {
   restore([]);
   said.clear();
   read.clear();
+  seenNotes.clear();
   area = "street";
   cx = x = 6.38;
   cz = z = 5.28;
@@ -429,7 +456,7 @@ function advance(delta: number) {
     audio.hush(false);
     if (!known("loss")) {
       record("grave");
-      Object.keys(revisions).forEach((id) => read.delete(id));
+
       save();
     }
   } else {
@@ -473,10 +500,14 @@ const sound = () =>
   (audio.muted ? "OFF" : "ON") +
   "</button>";
 function view(html: string) {
+  html = touchLabels(html);
   if (lastUI !== html) {
     main.innerHTML = lastUI = html;
   }
 }
+window.addEventListener("inputmodechange", () => {
+  if (mode === "pause" || mode === "title") set(mode);
+});
 function set(m: Mode) {
   mode = m;
   const scene =
@@ -523,7 +554,14 @@ function set(m: Mode) {
   if (m === "book") {
     const rows = journal(tab, index, read);
     if (index >= rows.list.length) index = 0;
-    view(journal(tab, index, read, memories()).html);
+    const revised = new Set(
+      rows.list
+        .filter((c) =>
+          updates(c).some((u) => !seenNotes.has(c.id + ":" + u.when)),
+        )
+        .map((c) => c.id),
+    );
+    view(journal(tab, index, read, memories(), revised).html);
     main.querySelector(".list .active")?.scrollIntoView({ block: "nearest" });
     const list = main.querySelector(".list")!;
     if (tab === 2) list.scrollTop = list.scrollHeight;
@@ -712,7 +750,7 @@ function nearby() {
     };
   if (
     area === "station" &&
-    !known("risk") &&
+    !known("audit") &&
     !known("legacyRail") &&
     dist(0, -2) < 2
   )
@@ -737,7 +775,7 @@ function nearby() {
       (c) =>
         c.area === area &&
         c.requires.every(
-          (id) => known(id) || (id === "risk" && known("legacyRail")),
+          (id) => known(id) || (id === "audit" && known("legacyRail")),
         ) &&
         dist(c.x, c.z) <
           ([
@@ -885,20 +923,23 @@ function enter(a: Area, tx?: number, tz?: number) {
     say("La porta era aperta. Dietro il banco, nemmeno un grembiule.", true);
 }
 function examine(c: Clue, book: boolean) {
-  if (!c.discovered)
-    for (const other of clues)
-      if (other.updates.some((u) => u.when === c.id)) read.delete(other.id);
   if (!c.discovered) {
     noteUntil = clock + 4;
     until = 0;
   }
   record(c.id);
+  for (const u of updates(c)) seenNotes.add(c.id + ":" + u.when);
   if (c.id === "letter") read.add(c.id);
   if (["blotter", "seal"].includes(c.id)) until = 0;
   save();
   current = c;
   fromBook = book;
   set("exam");
+}
+function wrongAnswer(choice: number) {
+  return (
+    puzzle().feedback[choice] + (errors > 1 ? " " + feedback[pending()] : "")
+  );
 }
 function act(a: string) {
   if (a === "nextSong") return nextSong();
@@ -984,8 +1025,9 @@ function act(a: string) {
       save();
       set("truth");
     } else {
-      answerError =
-        puzzle().feedback[i] + (++errors > 1 ? " " + feedback[pending()] : "");
+      wrongChoice = i;
+      errors++;
+      answerError = wrongAnswer(i);
       set("compare");
     }
     return;
@@ -1218,7 +1260,7 @@ function move(dt: number) {
     if (Math.floor(phase / Math.PI) > prev)
       audio.effect(outside(area) ? "snow" : "wood");
   }
-  const suggestion = assist(dt, clock >= until, said);
+  const suggestion = assist(dt, clock >= until && !approach, said);
   if (suggestion) say(suggestion);
   if (
     clock >= until &&
@@ -1288,6 +1330,7 @@ function debug() {
     (i) => {
       restore(phases.slice(0, i + 1).flatMap((p) => p.ids));
       read.clear();
+      seenNotes.clear();
       cut = null;
       said.clear();
       area = "street";
@@ -1531,9 +1574,14 @@ function frame(t: number) {
     frames = 0;
   }
 }
-window.addEventListener("pagehide", () => {
+function suspend() {
+  keys.clear();
   if (!review && !["intro", "confirm", "title", "credits"].includes(mode))
-    save();
+    save(true);
+}
+window.addEventListener("pagehide", suspend);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) suspend();
 });
 debug();
 set("title");

@@ -88,12 +88,19 @@
   max-height: 43vh;
   overflow: auto;
 }
+.compare .matrix.synopsis {
+  max-height: none;
+  overflow: visible;
+}
+.compare .matrix strong {
+  overflow-wrap: anywhere;
+}
 .compare .matrix p {
   white-space: pre-line;
 }
 
 .matrix:has(strong:nth-of-type(4)) {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--sources, 4), minmax(0, 1fr));
   gap: 12px;
 }
 .matrix strong {

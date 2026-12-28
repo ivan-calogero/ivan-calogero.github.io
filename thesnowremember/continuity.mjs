@@ -45,7 +45,8 @@ try {
   await expect("Omicidio");
   await page.waitForTimeout(1000);
   for (let i = 0; i < 9; i++) await page.keyboard.press("e");
-  await expect("Dovevo tornare");
+  await expect("cos’altro aveva chiesto Jim al custode dopo aver letto quel referto");
+  assert(await page.evaluate(()=>JSON.parse(localStorage["snow-case-v2"]).history.includes("loss")));
   const calls = await page.evaluate(() => window.targets.map((a) => a[0]));
   assert.deepEqual(calls.slice(-2), [0.13, 1]);
   for (const [x, line] of [

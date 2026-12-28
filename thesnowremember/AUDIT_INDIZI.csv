@@ -1,0 +1,323 @@
+"ID";"Titolo";"Ambiente";"Tipo";"Funzione prevalente";"Contenuto";"Approfondimento";"Nucleo";"Conoscenze";"Ipotesi";"Errore plausibile";"Legami";"Jack base JSON";"Altre letture observation (campione)";"Aggiornamenti JSON";"Pista verso il reperto";"Prerequisiti diretti";"Accesso ulteriore";"Conseguenze dirette (con altri requisiti)";"Ruolo";"Carico";"Ridondanza o valore del dettaglio";"Ordine";"Alternative da valutare";"Proposta"
+"whisky";"Bottiglia di whisky";"Casa Sullivan";"Oggetto";"Emotivo";"OLD PINE  /  RYE WHISKEY
+Montana · 90 proof
+
+Sul fondo, due dita di liquore. Sul collo, un filo di lana grigia.";"Il tappo è incastrato fra le assi. Sul tavolo ci sono quattro cerchi di polvere e un solo bicchiere.";"Un bicchiere e un’abitudine";"Declino di Jim";"Beveva solo";"Ha perso ogni lucidità";"photo,money";"C’erano giorni in cui Jim si alzava dal letto. E giorni in cui si limitava a cambiare bottiglia.";"";"";"Vedi legami e ordine";"—";"Accesso fisico all’area";"Beveva solo";"Facoltativo";"B";"Quattro aloni non datano bevute";"Tardi può sembrare un verdetto";"Contrappunto a winter";"Lasciare il dubbio sul filo di lana"
+"photo";"Jim e Margaret";"Casa Sullivan";"Fotografia";"Emotivo";"Helena, estate 1929
+
+Margaret ha una mano sulla spalla di Jim. Lui cerca di tenere fermo il cappello contro il vento.";"Sul retro, nella grafia di Margaret, «La prima casa con una stanza in più». L'angolo è consumato dal pollice.";"Una coppia prima della crisi";"Chi è Margaret";"La stanza aveva un futuro";"La stanza implicava figli";"evening,winter";"Jim sorrideva ancora, allora. È strano come una fotografia possa conservare qualcosa che il tempo ha già distrutto.";"";"";"Vedi legami e ordine";"—";"Accesso fisico all’area";"Retro per La nona sedia";"Facoltativo";"B";"Anno di contesto";"Retro letto dopo wire perde la scena";"Ricordo indipendente del corso";"Rendere percepibile il retro"
+"badge";"Il distintivo";"Casa Sullivan";"Distintivo";"Essenziale";"BITTER CREEK POLICE
+DETECTIVE   /   N° 047
+
+L’argento si è annerito lungo i bordi. Sul retro, accanto allo spillone, è fissata una piccola chiave con la scritta «DISTRETTO · SERVIZIO».";"Lo spillone è piegato. Jim lo fissava alla fodera con un punto di filo nero. Il filo è stato tagliato.";"047 e chiave di servizio";"Casa di Jim";"Può aprire il distretto";"Numero uguale a firma";"calls,freight,seal";"Lo 047 di Jim. L’avevo visto su centinaia di verbali. Alla spilla aveva fissato la chiave di servizio.";"";"";"Per entrare al distretto mi serve una chiave di servizio. Cercherò al 114.";"—";"Accesso fisico all’area";"meeting → J.S. compariva più volte sul registro. Le iniziali coincidevano, ma non dimostravano un incontro.
+Distretto";"Obbligatorio";"B";"Nessuna, numero ricorrente";"Blackwell prima del distintivo";"Registro chiavi come riscontro";"Separare possesso e uso"
+"money";"I tre vaglia";"Casa Sullivan";"Documento";"Essenziale";"UNION TRUST  /  COPIE DELL’ORDINANTE
+J. Sullivan
+26 NOV 1937    $25
+03 DIC 1937    $25
+10 DIC 1937    $25
+Beneficiario   [omesso]";"Totale, settantacinque dollari. Su ogni copia la stessa iniziale a matita, una R. L’ultima portava la data del giorno prima della scomparsa.";"Tre vaglia uguali senza destinatario";"Jim è ordinante";"Spesa regolare";"Debito o ricatto";"accounts,draft,payroll";"Ogni venerdì Jim spediva la stessa somma. Chi si era preso la briga di cancellare il destinatario?";"Jim aveva pagato di tasca propria per far parlare le fonti.";"";"Devo cercare fra i conti di Jim al 114. La fattura non spiega il suo numero.";"—";"Accesso fisico all’area";"debt → Ogni settimana la stessa somma. Un debito, forse. Non sapevo con chi.
+blackmail → Le visite e i pagamenti coincidevano. Non sapevo se Jim stesse comprando il silenzio di qualcuno o qualcosa di diverso.
+compare → Una spesa ogni venerdì. A cambiare era il segno che Hale ci metteva accanto.
+duplicates → Il conto di Blackwell e i vaglia di Jim combaciavano settimana per settimana. Che cosa mi era sfuggito a casa sua?
+blotter";"Obbligatorio";"M";"Importi ripetuti";"Prima di Hale manca lo scopo";"payroll solo conferma";"Far seguire i segni, non i dollari"
+"ticket";"Due caffè";"Casa Sullivan";"Ricevuta";"Essenziale";"BITTER CREEK DINER
+11 DEC 37   06:40    #318
+-------------------------
+COFFEE   2 × 5¢       10¢
+TABLE  4             PAID";"Il conto era ripiegato fra le carte sulla scrivania. Sul retro era rimasta l’impronta delle cifre.";"Due caffè a un tavolo";"Provenienza domestica";"Appuntamento";"Due clienti seduti";"ledger,table";"Jim aveva conservato il conto di due caffè. Alla cassa del diner doveva esserne rimasta una copia.";"Era proprio il conto di Jim. Un caffè al tavolo, l’altro da portar via.";"ledger → La matrice conferma che uno dei due caffè era da asporto.";"Comincio da casa sua. Voglio capire che cosa ha lasciato a metà. 114 Main Street. / Quei caffè erano di Jim? Cercherò la copia del cliente al 114. / J.S. poteva essere Jim. Al 114 cercherò tracce della mattina dell’11.";"—";"Accesso fisico all’area";"table";"Obbligatorio";"B";"Prezzo di colore";"Con registro già letto cambia senso";"Carbonio firmato potrebbe identificare Jim";"Conservare il tavolo in chiaro"
+"ledger";"Il blocchetto della cassa";"Bitter Creek Diner";"Registro";"Essenziale";"ORDERS    /    11 DEC 37
+317   PIE          15¢
+318   COFFEE × 2   10¢
+319   EGGS         20¢
+Nota sul 318 · uno da portar via.";"La carta assorbiva il caffè molto meglio dell’inchiostro. La nota sul margine era ancora leggibile.";"Una tazza da asporto";"Conto corrispondente";"Consegna altrove";"Jim beve entrambi";"ticket,carbon";"Uno dei due caffè era da portar via. Forse avevo immaginato una persona seduta dove non c’era nessuno.";"Un caffè da portar via. Senza la copia del cliente non potevo nemmeno dire se fosse il suo.";"";"Cercherò al diner la copia del conto di Jim.";"—";"Accesso fisico all’area";"table";"Obbligatorio";"B";"Ordini vicini autentici";"Prima del conto cliente manca l’attribuzione";"Nota del fattorino";"Conservare commento inverso"
+"table";"Tavolo quattro";"Bitter Creek Diner";"Appunto";"Depistante";"B.C. BUS LINES
+ORARIO INVERNALE 1937
+
+HELENA          06:55
+BUTTE           08:10
+La corsa delle 06:55 è cerchiata. Sul margine, un’impronta blu a rovescio. Sulla carta carbone del tavolo accanto manca lo stesso angolo.";"Orario invernale distribuito dal diner. Il cerchio è a matita. Nessun nome accanto alla corsa.";"Corsa cerchiata e angolo mancante";"Tavolo indicato sul conto";"Forse partì in autobus";"Il cerchio prova la fuga";"ticket,carbon";"Jim avrebbe fatto in tempo a prendere l’autobus. Ma era quell’angolo strappato a interessarmi. La carta carbone aveva lasciato il segno.";"Avevo un orario cerchiato. Non sapevo nemmeno se Jim fosse salito.";"";"Al diner, dovrei dare un’occhiata al tavolo quattro.";"ledger + ticket";"Accesso fisico all’area";"carbon";"Obbligatorio";"M";"Seconda corsa di sfondo";"Esiste solo dopo due letture";"Strappo direttamente sulla copia";"Chiarire perché guardare di nuovo il tavolo"
+"carbon";"Il retro della matrice";"Bitter Creek Diner";"Diner";"Essenziale";"SABATO 11 DIC  ·  06:40  /  318
+«Il solito per Sullivan. L’altro al Roosevelt, come il venerdì scorso. Stavolta lo porti su il fattorino.»";"L’angolo strappato combacia con la traccia sull’orario. Un segno rotondo sul foglio, della misura di una tazza.";"Consegna abituale al Roosevelt";"Asporto e strappo";"Cercare un destinatario";"Jim portò il caffè";"calls,register";"Il secondo caffè andava al Roosevelt. Non sapevo ancora per chi, ma Jim poteva averlo ordinato per telefono.";"Il caffè andava al Roosevelt. Dal posto di Jim chiamavano proprio quell’albergo. Il fattorino portava il caffè. Chi aveva detto «salgo io»?";"";"Forse al diner è rimasta anche l’annotazione della cameriera.";"table";"Accesso fisico all’area";"coffee → Il caffè andava al Roosevelt. Dal posto di Jim chiamavano proprio quell’albergo.";"Obbligatorio";"M";"Numero conto già noto";"Con chiamate note nasce subito coffee";"Nota del portiere equivalente";"Motivare il passaggio al centralino"
+"calls";"Chiamate di servizio";"Distretto di polizia";"Centralino";"Essenziale";"POSTO 047   ·   CHIAMATE
+26 NOV   Roosevelt   207
+03 DIC   Roosevelt   207
+10 DIC   Roosevelt   207
+11 DIC   Roosevelt   207   06:32
+«Salgo io»   /   voce non annotata";"Qualcuno ha tirato una riga sulla quarta chiamata. La carta carbone non ne ha tenuto conto.";"047 chiama la 207, voce ignota";"Proprietario del numero";"Legame stabile con la camera";"La voce era Jim";"badge,carbon,register";"Dal posto di Jim chiamavano sempre la 207 del Roosevelt. Anche la mattina che sparì.";"Dal posto di Jim chiamavano sempre la 207 del Roosevelt. Anche la mattina che sparì. Chi aveva detto «Salgo io»?";"";"Dovrei controllare le chiamate al distretto.";"—";"badge";"coffee → Il caffè andava al Roosevelt. Dal posto di Jim chiamavano proprio quell’albergo.";"Obbligatorio";"M";"Quattro date comprimibili";"Prima del diner resta una seconda pista";"Registro portineria con provenienza";"Tenere la voce senza nome"
+"reports";"Due copie dello stesso verbale";"Distretto di polizia";"Ufficio del capo";"Essenziale";"SEQUESTRO  ·  PONTE SUD
+3 dicembre   /   turno B
+
+Copia dell’agente   6 casse
+Registro del capo   2 casse
+
+Medesima firma. Ore diverse.
+
+DISTINTA ALLEGATA
+BLACKWELL MOTOR WORKS — TRASPORTI
+Vicolo del Torchio · turno B";"Sulla copia a matita il magazziniere aveva lasciato un segno, un piccolo triangolo. Sul registro, accanto al suo nome, una macchia di colla.";"Sei casse diventano due";"Due copie stesso turno";"Sottrazione documentale";"Errore di conteggio";"notes,freight,seal";"Nel registro del capo mancavano quattro casse sequestrate. Sulla distinta dei trasporti c’era un nome. Blackwell.";"Il capo aveva registrato meno casse di quelle sequestrate. La distinta portava il nome di Blackwell. Volevo seguire quelle casse. / Sul foglio di Blackwell c’erano quattro sigilli. Volevo sapere quali erano rimasti in custodia al distretto. Mi bastava voltare il foglio.";"";"Prima di fidarmi delle cifre devo leggere il verbale del Ponte Sud al distretto.";"—";"badge";"mismatch → Il capo aveva registrato meno casse di quelle sequestrate. La distinta portava il nome di Blackwell.
+draft
+seal";"Obbligatorio";"M";"Ore utili solo come differenza";"Retro condizionato allo scarico";"Copia di Hale con sigilli se autenticata";"Segnalare subito esistenza del retro"
+"recruits";"La prima divisa";"Distretto di polizia";"Fotografia";"Emotivo";"BUTTE   ·   MAGGIO 1919
+J. Mercer e J. Sullivan
+
+Due reclute, un cappello solo. Il fotografo l’aveva tagliato a metà per farci stare nella cornice.";"Sul retro, di mio pugno, «Quando saremo noi a dare gli ordini». Non ricordavo di averlo scritto.";"Jack e Jim reclute insieme";"Identità dei due";"Lealtà antica";"Amicizia come alibi";"letter,winter";"Quel giorno Jim mi prestò due dollari. A ripensarci, non glieli avevo mai restituiti.";"";"";"Vedi legami e ordine";"—";"badge";"Lealtà antica";"Facoltativo";"B";"Data di atmosfera";"Dopo la lettera cambia tono";"Eco nella lettera";"Lasciare opzionale"
+"register";"Registro degli ospiti";"Hotel Roosevelt";"Roosevelt";"Essenziale";"CAMERA 207   /   PIANO II
+Robert Hale  ·  Herald
+
+26 XI   visita   J.S.
+03 XII  visita   J.S.
+10 XII  visita   J.S.
+11 XII  ore 06:50   J.S.
+Visite registrate all’ingresso, anche in assenza dell’ospite. Autorizzazioni presso la reception.";"Il portiere annotava anche le visite brevi. Per l’ultima manca l’ora d’uscita. Il registro delle chiavi è accanto alle scale.";"J.S. visitò la 207 di Hale";"Iniziali e stanza";"Scambio di carte";"Quattro incontri certi";"key,calls,carbon";"Hale occupava la 207. J.S. poteva essere Jim, ma due iniziali non erano una testimonianza.";"La busta spiegava perché Jim potesse entrare anche da solo.";"";"Devo scoprire chi occupava la 207 del Roosevelt.";"—";"Accesso fisico all’area";"meeting → J.S. compariva più volte sul registro. Le iniziali coincidevano, ma non dimostravano un incontro.";"Obbligatorio";"M";"Calendario duplicato";"Anticipo plausibile, busta bloccata";"Autorizzazione nominativa";"Distinguere accesso e presenza"
+"key";"La chiave di riserva";"Hotel Roosevelt";"Portineria";"Essenziale";"207  /  ROBERT HALE
+
+«Al signor Sullivan, anche se non sono in camera. Conosce la strada.»
+
+Una chiave di ottone nella busta.
+Il portiere autorizza il latore della chiave ad accedere alla 207 per ritirare le carte lasciate a Sullivan.";"Sul risvolto della busta qualcuno aveva scritto «scale a destra». La chiave è quella del secondo piano.";"Permesso anche in assenza";"Hale e Sullivan";"Ritiro senza incontro";"Prova di un patto criminale";"register,notes";"Per vedersi servivano due uomini. Per lasciarsi qualcosa bastava una chiave.";"";"";"Al Roosevelt serviva un’autorizzazione anche per salire. Voglio sapere a chi Hale lasciava entrare nella 207.";"meeting";"Accesso fisico all’area";"Accesso 207";"Obbligatorio";"B";"Numero stanza utile";"meeting più severo del permesso";"Registro e prova indipendente di identità";"Esplicitare cosa manca al portiere"
+"notes";"Taccuino di Robert Hale";"Il letto era ancora disfatto. Sul telefono, un velo di polvere.";"Stanza 207";"Essenziale";"R. HALE  /  PROMEMORIA
+△   Ponte Sud. Sei, non due.
+○   Chi ha firmato l’uscita?
+×   Rivedere il turno di notte.
+
+Jim chiede di tenere i nomi fuori dal giornale. Originali al mio tavolo, in redazione all’Herald.";"Una pagina manca. Sulla successiva è rimasto il solco di tre figure, nello stesso ordine.";"Tre simboli e originali all’Herald";"Hale giornalista";"Fonti da proteggere";"Simboli già decifrati";"draft,reports,accounts";"Hale aveva contato più casse del capo. Jim gli chiedeva di tacere i nomi. All’Herald erano rimasti gli originali.";"Hale contestava il conto delle casse. Prima di andare all’Herald volevo vedere il verbale della polizia.";"";"Entrerò nella 207, al piano di sopra del Roosevelt. Voglio vedere cosa si lasciavano.";"—";"key";"mismatch → Il capo aveva registrato meno casse di quelle sequestrate. La distinta portava il nome di Blackwell.
+draft";"Obbligatorio";"A";"Sei e due è richiamo";"Prima dei verbali porta indietro";"Copia verificata in redazione";"Mantenere legenda distinta"
+"threat";"Una busta senza francobollo";"Il letto era ancora disfatto. Sul telefono, un velo di polvere.";"Lettera";"Corroborante";"SULLIVAN,
+
+La prossima volta che esci dal bar guarda bene chi ti accompagna. Smetti di salire quelle scale.";"Il bordo è stato tagliato con un righello. Nessuna firma. Il timbro a secco del Roosevelt sotto la piega.";"Qualcuno sorvegliava Jim";"Scale della 207";"Pressioni per fermarlo";"Hale è l’autore";"notes,ashes";"Chi l’aveva scritto sapeva dove Jim beveva e quali scale prendeva. Non mi piaceva il tono.";"Jim saliva quelle scale per lasciare le prove. Qualcuno se n’era accorto.";"";"Vedi legami e ordine";"—";"key";"Pressioni per fermarlo";"Facoltativo";"B";"Nessuna";"Prima di truth sostiene sospetto";"Contesto di intimidazione soltanto";"Non attribuire la minaccia"
+"accounts";"Spese non rimborsate";"Bitter Creek Herald";"Contabilità";"Essenziale";"HERALD  /  ANTICIPI J.S.
+COPIE UNION TRUST
+26 XI    △   $25
+03 XII   ○   $25
+10 XII   ×   $25
+
+Rimborso richiesto da R. Hale per conto di J.S. · RESPINTO";"Gli importi erano rimasti a carico di chi aveva anticipato il denaro. Il contabile non li aveva iscritti fra le spese del giornale.";"Anticipi segnati, rimborso rifiutato";"Vaglia e legenda";"Jim sostenne le spese";"Hale incassò";"money,draft";"Ogni settimana un anticipo uguale, ogni volta un segno diverso. Il giornale si era rifiutato di pagare il conto.";"Le copie del giornale combaciavano coi vaglia di Jim. Cambiava solo il segno accanto a ogni spesa. / Jim anticipava il denaro. Hale tentò di farglielo riavere. Il giornale disse di no.";"";"Anche l’Herald teneva i suoi conti. Voglio vedere come registrava le spese di Hale.";"—";"Accesso fisico all’area";"compare → Una spesa ogni venerdì. A cambiare era il segno che Hale ci metteva accanto.";"Obbligatorio";"A";"Date e cifre riprese";"Leggibile prima dei vaglia";"Ricevute nominative se esistessero";"Affiancare le due serie come già nel confronto"
+"draft";"La bozza in piombo";"Bitter Creek Herald";"Bozze";"Essenziale";"BITTER CREEK HERALD
+EDIZIONE SOSPESA  /  R. HALE
+
+«Al Ponte Sud furono sequestrate sei casse. Ne restano due. Due agenti hanno sostituito i verbali dopo il turno. Un sergente incassava una quota per ogni prova scomparsa.»";"LEGENDA DI HALE
+Compensi per tre fonti distinte
+△ Magazziniere · verbale originale
+○ Centralinista · registro uscite
+× Agente di notte · deposizione
+Una ricevuta per persona. Nomi riservati.";"Inchiesta sospesa e legenda di tre fonti";"Segni nelle spese";"Acquisto di testimonianze";"Bozza pubblicata o già provata";"notes,accounts,money";"Hale aveva scritto delle casse sparite. L’articolo era rimasto in tipografia. Volevo capire che cosa significavano quei segni.";"La bozza non uscì. Le fonti avevano rischiato lo stesso.";"";"Hale ha lasciato gli originali all’Herald. Voglio leggere quello che preparava.";"notes + reports";"Accesso fisico all’area";"compare → Una spesa ogni venerdì. A cambiare era il segno che Hale ci metteva accanto.";"Obbligatorio";"A";"Turni secondari";"Legenda nel dettaglio ripresa in sintesi";"Tre quietanze distinte";"Indicare che la legenda viene dal retro"
+"transfer";"Scheda di trasferimento";"Distretto di polizia";"Archivio";"Essenziale";"RICHIESTA RISERVATA  /  047
+10 dicembre 1937
+
+FASCICOLO   1932
+Trasferito il 4 marzo 1935
+ARCHIVI MUNICIPALI
+
+Richiedente   J. Sullivan";"Dove un tempo c’era un’etichetta restava solo un rettangolo più chiaro. Mi segnai l’anno e la data del trasferimento.";"Jim cercò il 1932 agli archivi";"047 e indagine sulle fonti";"Il passato spiega la ricerca";"Trasferimento uguale a sparizione";"audit,winter";"Jim aveva chiesto una pratica del 1932 il giorno prima di sparire. Il fascicolo era stato trasferito agli archivi municipali.";"";"";"Voglio sapere quali carte Jim aveva chiesto a nome suo al distretto.";"truth";"badge";"trail → Una pratica vecchia di cinque anni. Jim l’aveva richiesta il giorno prima di sparire.
+rumour → Il 1932. Era l’anno in cui dicevano che Margaret fosse partita. Forse c’entrava qualcosa.";"Obbligatorio";"M";"Data di trasloco secondaria";"Solo dopo truth, motivo del ritorno tenue";"Richiesta citata fra le carte di Hale";"Ancorare il ritorno al richiedente"
+"audit";"Il registro delle copie";"Archivi municipali";"Protocollo";"Essenziale";"RAGIONERIA  •  16 XI 1932
+M. Sullivan, impiegata · autorizzata alla copia.
+Mancano i fogli 71–74.
+
+«Pagato due volte. Stessi mandati, firme della polizia. Copie al telegrafo della stazione.»
+Rinvii · obiezione, personale, corso serale.";"Sotto la cucitura restano quattro strisce strappate. Sul foglio di guardia, le date delle consultazioni di Jim. Un inverno dopo l’altro, dal 1932 al 1937.";"Fogli mancanti, doppia spesa e copie al telegrafo";"Impiego di Margaret";"Difendeva le prove";"Ha sottratto lei i fogli";"objection,warning,lesson,wire";"Margaret aveva segnato una spesa pagata due volte. Qualcuno aveva strappato le pagine. Volevo leggere la sua obiezione.";"";"";"Dovrei andare agli archivi municipali e cercare il fascicolo del 1932.";"trail";"Accesso fisico all’area";"books → Margaret segnalò un doppio pagamento. Le pagine del registro mancano. Resta il rimando al telegrafo.
+wishes
+objection
+warning
+lesson";"Obbligatorio";"A";"Numeri pagine utili solo al ritorno";"Suggerisce stazione prima di risk";"Rinvio sul registro telegrafico";"Spiegare l’attesa del riscontro sulle firme"
+"evening";"La stanza in più";"Archivi municipali";"Domanda";"Emotivo";"4 OTTOBRE 1932
+Alla commissione scolastica
+
+«Vorrei insegnare a tenere i libri a chi esce dalla filanda alle sei. Se non ci concedete l’aula, useremo la stanza di casa mia. Ci stanno otto persone. Nove, se Jim sposta la radio.»
+M. Sullivan";"Ha unito un bilancio dei costi e una pianta della stanza. La sua paga è l’unica riga lasciata in bianco.";"Margaret voleva insegnare a casa";"Stanza della foto";"Autonomia e solidarietà";"Stanza per un figlio";"photo,lesson";"Aveva trovato posto per otto persone. Nove, se Jim spostava la radio.";"";"";"Vedi legami e ordine";"trail";"Accesso fisico all’area";"La nona sedia";"Facoltativo";"B";"Numero posti diventa immagine";"Dopo wire la riflessione decade";"Lezione come eco autonoma";"Conservare la radio"
+"wishes";"Dal mio portafogli · Auguri da casa";"Sala d’attesa";"Ricordo";"Emotivo";"NATALE 1931
+
+«Caro Jack, vieni alle sette. Porta il pane. Se Jim dice che sa fare il sugo, porta anche il sugo. Questa volta tocca a voi due lavare i piatti.»
+Meg";"Mi ero seduto sulla panca. Cercando il biglietto di Jim nel portafogli avevo trovato il suo, piegato in quattro. Quella sera Jim ruppe due piatti. Io tre.";"Meg invitava Jack a cena";"Meg è Margaret";"Rapporto familiare";"Invito recente";"photo,recruits";"Il pane lo portai. Del sugo non mi fidai nemmeno io.";"";"";"Vedi legami e ordine";"audit";"Accesso fisico all’area";"Rapporto familiare";"Facoltativo";"B";"Ora decorativa";"Prima della tomba prepara perdita";"Ricordo conviviale";"Conservare ironia"
+"pencil";"Dal mio taschino · La matita di Jim";"Archivi municipali";"Ricordo";"Emotivo";"SULLA GHIERA D’ARGENTO
+J.M.   •   XII 1931
+
+«Per quando dovrai correggere un verbale. O chiedere scusa.»";"La tirai fuori per copiare una data dal calendario. Jim aveva inciso le lettere storte con la punta di un temperino.";"Iniziali e invito a correggersi";"J.M. suggerisce Jack";"Debito morale";"Confessione anticipata";"signed,letter";"Per sei anni me l’ero portata dietro. Non ricordavo di aver usato la gomma.";"";"";"Vedi legami e ordine";"trail";"Accesso fisico all’area";"Debito morale";"Facoltativo";"B";"Data incisa";"Senso pieno tardivo";"Richiamo nella firma";"Non spiegare in anticipo"
+"rail";"Biglietto e talloncino";"Sala d’attesa";"Biglietteria";"Essenziale";"18 XI 1932  /  HELENA
+Treno 6   •   ore 18:20
+M. Sullivan  /  n. 804
+Biglietto integro.
+
+BAGAGLIO B61 • ore 16:05
+Una valigia. Mai ritirata.
+Matrice al deposito. Ricevuta gemella consegnata alla proprietaria.";"Il biglietto era tornato alla stazione col verbale degli oggetti smarriti. Il talloncino del deposito bagagli era rimasto cucito alla matrice.";"Biglietto intatto, ricevuta gemella della valigia";"Destinazione prevista";"Forse non salì";"Era già morta";"manifest,gate,burial";"Margaret aveva consegnato la valigia. Il biglietto era intatto. Restava da capire chi fosse salito.";"La valigia restò in stazione. Margaret non salì sul treno per Helena.";"";"Alla stazione qualcuno avrà annotato il biglietto. Voglio sapere con quale Margaret intendeva partire. / Se prese quel treno, in stazione ne è rimasta traccia. Devo verificarlo.";"risk";"Accesso fisico all’area";"crossing → Un biglietto intatto, un uomo al varco e uno sul treno. Le loro storie combaciavano?";"Obbligatorio";"A";"Due ID con ruoli diversi";"Prima di wire manca il motivo";"Matrice anche al deposito";"Nominare metà e proprietaria"
+"manifest";"Registro delle partenze";"Sala d’attesa";"Capostazione";"Essenziale";"18 XI 1932  /  N. 6
+Unico treno della sera.
+
+16 passeggeri saliti.
+16 titoli verificati a bordo.
+Nessun 804. Nessun titolo emesso sul treno.
+Firmato dal capotreno.";"Il convoglio partì in orario, senza fermate fino a Helena. Non c’erano carrozze aggiunte.";"Tutti controllati, manca quel titolo";"Conoscere il biglietto";"Non usò quel titolo";"Nessun viaggio possibile";"rail,gate";"Il capotreno aveva controllato il biglietto di ogni passeggero. Volevo sapere chi li aveva visti salire.";"Ogni passeggero aveva un biglietto. Mi mancava quello di Margaret. / Il capotreno controllò tutti i biglietti. Quello di Margaret non risultava. E al varco? / Il conto di Doyle coincideva con quello del capotreno. Fra i biglietti mancava quello di Margaret. / La valigia restò in stazione. Margaret non salì sul treno per Helena.";"";"Il capotreno avrà lasciato i suoi conti in stazione. Devo verificare quali biglietti controllò a bordo.";"risk";"Accesso fisico all’area";"crossing → Un biglietto intatto, un uomo al varco e uno sul treno. Le loro storie combaciavano?";"Obbligatorio";"M";"Conteggio utile, numero isolato debole";"Prima di rail manca identità";"Elenco nominativo completo se verificato";"Preservare esclusione di acquisti a bordo"
+"gate";"Il turno di sera";"North Avenue";"Banchina";"Essenziale";"18 XI 1932  /  VARCO UNICO
+«Ho contato sedici persone. Conosco la signora Sullivan dalla scuola. Non passò di qui. Alle 19 consegnai la sua valigia al capostazione.»
+E. Doyle";"Il verbale di consegna rimanda al protocollo degli effetti personali. Nessuna firma di ritiro.";"Doyle non la vede al varco unico";"Conoscenza personale";"Passeggeri e titoli tornano";"Testimone infallibile";"manifest,rail";"Doyle conosceva Margaret e non la vide passare. Devo confrontare il suo conto con quello del capotreno.";"Doyle non la vide passare. Il suo conto coincideva con quello del capotreno. / La valigia restò in stazione. Margaret non salì sul treno per Helena.";"";"Sulla banchina c’era un varco. Voglio sapere chi passò di lì.";"risk";"Accesso fisico all’area";"crossing → Un biglietto intatto, un uomo al varco e uno sul treno. Le loro storie combaciavano?";"Obbligatorio";"M";"Ora consegna secondaria";"Prima della valigia conta il varco";"Altro riscontro indipendente sul passaggio";"Conservare motivo del riconoscimento"
+"wire";"Un telegramma per Helena";"Sala d’attesa";"Telegrafo";"Essenziale";"18 XI 1932  •  15:48
+PROCURATORE FEDERALE
+HELENA, MONTANA
+
+«Porterò di persona le copie dei mandati. Non chiedete conferma al mio ufficio. Ho controllato le firme due volte.»
+Margaret Sullivan";"Sul retro la sua minuta. Aveva cancellato «Credo di poter provare» e scritto «Porterò». ";"Copie promesse al procuratore";"Contestazione della spesa";"Temeva l’ufficio";"La promessa prova l’arrivo";"audit,rail,gate";"Aveva scritto al procuratore federale. Quello era il motivo per raggiungere Helena. Mi mancava la prova che ci fosse arrivata.";"Aveva promesso di portare le copie. Sul treno per Helena non c’era.";"";"Dovrei seguire il riferimento lasciato da Margaret al telegrafo della stazione.";"risk";"Accesso fisico all’area";"federal → Margaret promise al procuratore di portare le copie a Helena di persona.
+crossing → Un biglietto intatto, un uomo al varco e uno sul treno. Le loro storie combaciavano?";"Obbligatorio";"M";"Orario colloca intenzione";"Obbligatorio ma assente dalla sintesi";"Rinvio dell’archivio solo per la direzione";"Distinguere movente e imbarco"
+"burial";"Il registro del custode";"Ufficio del custode";"Sepolture";"Essenziale";"20 XI 1932   •   C–14
+Donna sconosciuta.
+Rinvenuta il 19 novembre.
+
+Nella tasca del cappotto, ricevuta della valigia B61 del 18 novembre. Destinazione Helena.";"La riga per il nome era stata raschiata con una lama. Il custode aveva conservato le carte escluse dalla copia ufficiale.";"Ricevuta nella tasca di una sconosciuta";"Matrice e ricevuta";"Potrebbe essere Margaret";"Oggetto uguale a identità";"rail,witness,dental";"Nella tasca della sconosciuta c’era la ricevuta della valigia di Margaret. Una ricevuta può cambiare mano.";"I calchi lo confermavano. La ricevuta era rimasta nella tasca di Margaret.";"";"Dovrei andare dal custode e capire che cosa aveva registrato. / Devo capire come la ricevuta entrò nel registro del custode.";"noTrain";"Accesso fisico all’area";"identity → Ruth riconobbe Margaret. I calchi lo confermano. Il referto sotto la targhetta C–14 può spiegare come è morta.";"Obbligatorio";"M";"Codice utile per legare fonti";"Dopo dental documenta la catena";"Riconoscimento e calco per la sola identità";"Conservare dubbio sul passaggio di mano"
+"witness";"Dichiarazione dell’infermiera";"Ufficio del custode";"Testimonianza";"Corroborante";"19 XI 1932   •   C–14
+«Ho lavato il viso della donna. Era Margaret Sullivan. Abbiamo diviso una stanza per quattro anni, prima del suo matrimonio. Ho chiesto di avvertire Jim.»
+Ruth Bell, infermiera";"Dichiarazione firmata davanti al custode. Nella copia inviata al Comune quella pagina non c’è.";"Ruth riconobbe l’ex coinquilina";"Donna del settore C";"Jim poteva saperlo";"La richiesta prova che fu avvertito";"burial,dental,winter";"Ruth l’aveva riconosciuta. Volevo un riscontro che non dipendesse soltanto dalla memoria di una persona.";"Ruth aveva riconosciuto Margaret. I calchi le davano ragione.";"";"Un custode ricorda chi si ferma davanti a una tomba. Voglio sapere chi riconobbe la donna che aveva la ricevuta. / Era Margaret. Voglio sapere chi la vide e se avvertirono Jim.";"noTrain";"Accesso fisico all’area";"identity → Ruth riconobbe Margaret. I calchi lo confermano. Il referto sotto la targhetta C–14 può spiegare come è morta.";"Obbligatorio";"M";"Quattro anni motivano credibilità";"Dopo dental spiega chi sapeva";"Calco per identità, diario per Jim";"Separare domanda di avviso da consegna"
+"dental";"Due impronte";"Ufficio del custode";"Perizia";"Essenziale";"C–14   /   RISCONTRO
+Confronto fra il calco del 19 XI 1932 e quello di M. Sullivan, marzo 1931.
+
+Ponte asimmetrico, dente incluso e doppia frattura dell’incisivo coincidono. Identità confermata.
+Dr. L. Frost
+Nota del custode · duplicato del referto medico originale nel tubo sotto la targhetta C–14.";"Frost fece il confronto senza leggere la dichiarazione dell’infermiera.";"Calchi coincidenti e rinvio al tubo";"Identità della sepolta in questione";"Cercare la causa";"Identità implica omicidio";"burial,witness,grave";"Due calchi coincidevano. Il nome era Margaret Sullivan. Lessi due volte «identità confermata».";"";"";"Il custode avrà visto passare anche un medico. Mi serve una conferma del riconoscimento di Ruth.";"noTrain";"Accesso fisico all’area";"identity → Ruth riconobbe Margaret. I calchi lo confermano. Il referto sotto la targhetta C–14 può spiegare come è morta.";"Obbligatorio";"M";"Dettaglio clinico autentico";"Se primo anticipa certezza e luogo";"Ruth più ricevuta danno probabilità";"Motivare la verifica degli altri due atti"
+"permit";"Il duplicato per Jim";"Ufficio del custode";"Buono di accesso";"Essenziale";"10 XII 1937  /  ORE 17:10
+Sullivan J.  •  047
+Consultati originali del 1932 fuori inventario.
+Deposito municipale, ingresso est.
+
+Sul retro, di Jim:
+«Se viene Jack, mandalo al deposito. Lo aspetto lì.»";"Il custode aveva infilato la copia in una busta per me. Era classificata sotto il numero della tomba, dietro le schede già restituite.";"Jim indica ingresso est e originali";"Visita al custode";"Jim lo aspettava";"È ancora vivo";"grave,threshold,bundle";"Jim aveva scritto che mi aspettava al deposito. Speravo soltanto di non arrivare tardi.";"";"";"Voglio sapere dal custode quali carte Jim consultò dopo il referto.";"loss";"Accesso fisico all’area";"east → «Se viene Jack.» Aveva lasciato posto al dubbio perfino mentre mi aspettava.";"Obbligatorio";"B";"Ora secondaria";"Richiede ritorno dopo tomba";"Messaggio consegnato all’uscita";"Far capire perché ricontattare il custode"
+"filed";"La copia agli atti";"Deposito municipale";"Distretto";"Depistante";"18 XI 1932   /   VERBALE DEL MULINO
+Curva del mulino, ore 17:42
+Berlina scura. Targa illeggibile.
+
+Uomo armato, ferito a una spalla. Dimesso dopo le cure. Nessun altro occupante.
+
+Visto del capitano. Archiviare.";"Il numero del ricovero è quello di un bracciante caduto da un fienile il 12 novembre. Sei giorni prima.";"Versione d’archivio con uomo dimesso";"Curva e ricovero";"Copertura ufficiale";"Ferito sopravvissuto";"order,switch,signed";"La curva del mulino. Conoscevo quel posto fin troppo bene. Nel rapporto si parlava di un uomo dimesso, ma non c’era il suo nome.";"";"";"Devo ricostruire l’intervento confrontando i documenti del deposito. / Voglio sapere che cosa finì agli atti.";"inside";"permit → threshold";"difference → Il comando conosceva la conducente prima di inviare l’ordine. Mi mancava il rapporto dell’agente mandato alla curva.
+signed";"Obbligatorio";"A";"Data del ricovero è decisiva";"Prima del dettaglio sembra coerente";"Confronto fra originali e centrale";"Conservare data in sintesi"
+"order";"L’ordine di servizio";"Deposito municipale";"Centrale";"Essenziale";"18 XI 1932   /   ORE 17:31
+Pattuglia alla curva del mulino
+
+Fermare la berlina nera col fanale destro rotto. Rapinatore in fuga, armato. Viaggia solo. Può sparare.
+
+Ordine diretto del capitano.";"Nessun avviso di rapina nel registro delle chiamate. Il messaggio era partito dall’ufficio del capitano.";"Ordine di fermare un rapinatore solo";"Pattuglia alla curva";"Agente indotto a sbagliare";"Rapinatore reale";"switch,dispatch,signed";"Un uomo senza nome. Per la macchina avevano indicato persino il fanale rotto.";"";"";"Devo capire che ordine ricevette la pattuglia.";"inside";"permit → threshold";"difference → Il comando conosceva la conducente prima di inviare l’ordine. Mi mancava il rapporto dell’agente mandato alla curva.
+signed";"Obbligatorio";"M";"Minuti stabiliscono precedenza";"Prima della centrale sembra credibile";"Trascrizione integrale radio";"Richiamare il destinatario nel confronto"
+"dispatch";"Il foglio del garage";"Deposito municipale";"Parco comunale";"Essenziale";"18 XI 1932   /   ORE 17:18
+Berlina comunale 8 • MT 416
+Fanale posteriore destro rotto.
+
+Ritiro personale · M. Sullivan
+Destinazione · stazione
+Passeggeri · nessuno";"Allegata la ricevuta della rimessa. «Rientro col carro attrezzi dalla curva del mulino. Vetro posteriore in frantumi.»";"Margaret ritirò sola la vettura";"Targa e fanale";"Era alla guida";"Ritiro garantisce guida continua";"switch,signed";"Margaret ritirò la berlina del Comune. Era sola, diretta alla stazione. Mi segnai la targa.";"";"";"Devo risalire alla provenienza della vettura.";"inside";"permit → threshold";"difference → Il comando conosceva la conducente prima di inviare l’ordine. Mi mancava il rapporto dell’agente mandato alla curva.
+signed";"Obbligatorio";"M";"Fanale insufficiente ma utile";"Con switch anticipa l’inganno";"Avvistamento indipendente vicino alla curva";"Distinguere ritiro e istante del colpo"
+"switch";"La linea privata";"Deposito municipale";"Copia stenografica";"Essenziale";"18 XI 1932   /   ORE 17:24
+Garage → ufficio del capitano
+«Alla guida della 8 c’è la signora Sullivan, sola. Ha le copie.»
+
+17:28  Capitano → vice
+«Passatela per la macchina del rapinatore. All’agente niente nome. Mandatelo alla curva.»";"In calce, il segno tondo che Hale usava per la seconda fonte. L’ordine alla pattuglia partì tre minuti più tardi.";"Il capitano sapeva e ordinò la falsa descrizione";"Catena garage comando";"Inganno deliberato";"Agente complice";"dispatch,order,signed";"Il garage aveva detto al capitano chi guidava. Poco dopo lui parlava di un rapinatore. Che cosa aveva sentito la pattuglia?";"Quattro minuti tra le due telefonate. Cosa avevano detto alla pattuglia?";"";"Devo capire che cosa si dissero al comando.";"inside";"permit → threshold";"difference → Il comando conosceva la conducente prima di inviare l’ordine. Mi mancava il rapporto dell’agente mandato alla curva.
+signed";"Obbligatorio";"A";"Orari utili come ordine";"Se primo rivela il piano prima del falso";"Registrazione autenticata";"Mantenere separato il sapere dell’agente"
+"signed";"Jack Mercer — personale";"La stanza di Jim";"Originale";"Essenziale";"18 XI 1932   /   VERBALE DEL MULINO
+Curva del mulino, ore 17:42
+
+«Ho sparato un solo colpo attraverso il vetro posteriore della MT 416. Non ho visto in viso il conducente. Il capitano mi ha ordinato di tornare al posto di blocco.»
+
+Agente   Jack Mercer";"Copia a carbone della prima stesura, controfirmata dal capitano. A matita, una nota di Jack del mattino dopo. «Dice che l’hanno dimesso. Caso chiuso.»";"Jack sparò alla MT 416 senza vedere il volto";"Ritiro e ordine";"Può aver colpito Margaret";"Conosceva il bersaglio";"dispatch,switch,match";"La J scendeva sotto il rigo. La firma era mia.";"";"";"Jim ne avrà tenuto copia vicino a sé, oltre il magazzino. Devo trovare il rapporto originale di quell’intervento.";"filed + order + dispatch + switch";"deposito → difference";"match → Quale vettura colpì il proiettile alla curva del mulino?
+recalled → memory";"Obbligatorio";"A";"Targa determinante";"Ultimo per proteggere il ricordo";"Nessun sostituto emotivo";"Conservare l’autografo"
+"winter";"Il quaderno di Jim";"La stanza di Jim";"Diario";"Essenziale";"27 XI 1932
+«Ruth ha riconosciuto Meg. Ho visto il turno di Jack, la scheda del garage e il referto. Un colpo solo. So chi ha sparato. Non so cosa gli abbiano detto.»
+
+4 III 1935
+«Spostano le carte. Gli ho stretto la mano oggi. Ho dovuto usare tutte e due le mie.»
+
+10 XII 1937 · «Ho il verbale, l’ordine e le parole del capitano. Ora posso dimostrare che gli hanno mentito. Ho messo le carte in ordine per lui. La copia da portare via è nel locale di servizio.»";"Tre date, la stessa mano. Sull’ultima pagina Jim aveva ripassato la parola «dimostrare».";"Jim seppe dello sparo prima di provare l’inganno";"Responsabilità distinta dall’intenzione";"Preparò un messaggio";"Cinque anni di vendetta";"signed,letter,transfer";"Ripensai a tutte le volte che mi aveva chiesto come stavo. Glielo avevo sempre detto.";"";"";"Voglio sapere da quanto tempo Jim conosceva la mia firma.";"reckoning";"deposito → difference";"prepared → Jim sapeva chi aveva sparato dal 1932. Il 10 dicembre 1937 aveva finalmente provato l’inganno. Le copie sono nel locale di servizio.
+letter";"Obbligatorio";"A";"Date separano due conoscenze";"Solo dopo reckoning";"Nessuna scorciatoia al perdono";"Proteggere il gesto delle due mani"
+"letter";"L’ultima lettera";"Locale di servizio";"Personale";"Essenziale";"Jack,
+
+per cinque anni ho cercato di odiarti.
+
+Dio solo sa quanto ci abbia provato.
+
+Ma ti conoscevo prima che conoscessi Margaret. Conoscevo l'uomo che eri prima che questa città ci rovinasse entrambi.
+
+Non sapevi chi ci fosse in quella macchina.
+
+Loro sì.
+
+Non ti ho chiamato qui per vendicarmi. Ti ho chiamato perché sei l'ultimo uomo a cui posso affidare la verità.
+
+Non farmi pentire di averti perdonato.
+
+Jim.";"Jim era morto. Nella tasca interna del cappotto, una busta datata 11 dicembre 1937. «Per Jack, se non riesco a dargli le carte di persona.»";"Jim perdona e affida la verità";"Differenza fra sparare e sapere";"Portare via le prove";"Perdono equivale a innocenza";"winter,bundle";"";"";"";"Devo raggiungerlo nel locale dove ha messo al sicuro le copie.";"winter";"study → winter";"farewell → Jim è morto. La sua lettera era nella tasca interna del cappotto.
+folded → still";"Obbligatorio";"M";"Riprese intenzionali";"Lettura e pausa vincolate";"Nessuna equivalente";"Mantenere silenzio"
+"bundle";"La cartella di tela";"Locale di servizio";"Registro di lavoro";"Essenziale";"11 XII 1937   /   J. SULLIVAN
+«Lasciata la 207. Per salvare gli originali destinati al macero mi sono chiuso qui. Ho spedito l’invito a Jack. Sa dove abito. Il custode gli darà la strada.»
+
+«La scala del soppalco ha ceduto. Ho portato giù la cassa. Non riesco a stare in piedi.»";"La busta che avevo in tasca portava il timbro dell’11 e quello del sacco postale bloccato al passo. Consegnata il 22.";"Prove salvate, scala ceduta, invito spedito";"Fogli mancanti e ritardo";"Portare fuori gli originali";"Jim si sottrasse apposta";"audit,letter,carry";"Sul dorso, nell’ordine in cui Jim li aveva messi, i quattro fogli mancanti, le deposizioni e il mio rapporto. Li presi tutti.";"";"";"Vedi legami e ordine";"farewell";"study → winter";"carry → Ho preso gli originali e il mio verbale. La mia firma resta al suo posto.";"Obbligatorio";"M";"Timbri spiegano ritardo";"Retro facoltativo per cronologia";"Timbro sull’invito iniziale";"Verificare comprensione del ritardo"
+"freight";"Il foglio di scarico";"Cortile Blackwell";"Scarico";"Depistante";"BLACKWELL  /  CORTILE
+3 XII 37  ·  23:40
+Autocarro del distretto
+Ponte Sud  →  porta ricambi
+
+S 403–406   quattro colli
+Ritirato da 047   [a macchina]
+Firma del ricevente __________
+Sul retro, impronta del timbro 047.";"Sul retro del foglio di scarico, vicino alla data, l’impronta sbavata del timbro 047. La riga della firma è rimasta bianca.";"Quattro colli, 047 a macchina senza firma";"Verbale e timbro";"Qualcuno usò il numero";"Jim ritirò di persona";"badge,reports,seal";"Quattro casse della polizia, arrivate da Blackwell. Lo 047 era battuto a macchina. Dove doveva firmare un uomo, il foglio era bianco.";"Quattro casse della polizia, arrivate da Blackwell. Lo 047 era battuto a macchina. Dove doveva firmare un uomo, il foglio era bianco. Al distretto dovevano aver segnato i sigilli rimasti in custodia.";"truth → Mi ero immaginato perfino come fosse vestito. Su questo foglio Jim non aveva messo una sola lettera.";"Blackwell Motor Works, nel vicolo oltre l’Herald. Voglio seguire le casse sparite fin là. / Devo risalire allo scarico della merce nel cortile di Blackwell.";"—";"Accesso fisico all’area";"cut → Lo 047 è sul conto e sullo scarico. Bastava a mettere Jim sul camion?
+seal";"Obbligatorio";"A";"Sigle necessarie al tracciamento";"Prima del distintivo 047 è anonimo";"Registro camion autenticato";"Rendere evidente il vuoto della firma"
+"motor";"La scheda del ponte";"Blackwell Motor Works";"Riscontro";"Corroborante";"PONTE I
+Spazzaneve n. 2 · asse rotto
+Dal 28 novembre in attesa di pezzi.
+6 dicembre · lavoro sospeso.
+
+Servono quattro cuscinetti.";"L’ordine appartiene allo spazzaneve. Al suo posto, sul ponte, una berlina privata.";"Spazzaneve fermo, servono cuscinetti";"Lavoro fatturato";"Montaggio dubbio";"Guasto successivo lo dimostra";"invoice,stock";"Il sei dicembre lo spazzaneve aspettava ancora quattro pezzi. Alla neve non mancava niente.";"";"";"Vedi legami e ordine";"—";"Accesso fisico all’area";"Montaggio dubbio";"Facoltativo";"M";"Numero mezzo utile";"Può precedere fattura";"Diario continuo e seriali servirebbero";"Conservare come controllo indipendente"
+"tin";"Due tazze di latta";"Blackwell Motor Works";"Ricordo";"Emotivo";"Una parola incisa a punzone sul fondo di ciascuna tazza.
+
+      GIORNO     NOTTE
+
+Sul bordo di entrambe manca lo smalto, nello stesso punto.";"Dentro una tazza un bottone avvolto in carta da sigarette. A matita, «Ricordati di cucirlo prima della messa».";"Due turni, stesso logorio";"Officina";"Routine condivisa";"Codice di turni illeciti";"motor,wage";"Due tazze, lo smalto saltato nello stesso punto. Chissà quanto durava un turno in quella officina.";"";"";"Vedi legami e ordine";"—";"Accesso fisico all’area";"Routine condivisa";"Facoltativo";"B";"Nessuna";"Prima dei registri sembra un enigma";"Scenografia operaia";"Lasciare senza premio"
+"invoice";"Fattura alla città";"Blackwell · Contabilità";"Fattura";"Essenziale";"BLACKWELL MOTOR WORKS
+4 XII 1937    /    MANDATO 91
+Fondo sgombero neve
+
+Cuscinetti nuovi   S 403–406
+4 × $18 = $72    PAGATO
+Montati sullo spazzaneve 2";"Il Comune ha pagato in contanti. La quietanza porta il timbro del distretto al posto del visto del capofficina.";"Comune ha pagato pezzi dichiarati montati";"Identità del lotto";"Verificare installazione";"Pagamento prova esecuzione";"stock,seal,motor";"La città aveva pagato Blackwell per rimettere in strada lo spazzaneve. Qualcuno aveva controllato il lavoro?";"La fattura parlava di un lavoro finito. Volevo vedere se le casse del magazzino raccontavano la stessa storia. / Il Comune aveva pagato una riparazione mai fatta. I pezzi erano rimasti nelle casse.";"";"Le fatture restano in ufficio. Voglio sapere che cosa Blackwell si fece pagare dal Comune.";"—";"Accesso fisico all’area";"shipment → La fattura raccontava il lavoro finito. Volevo sentire la versione del magazziniere.";"Obbligatorio";"M";"Somma non decisiva";"Con stock già noto commento al futuro";"Quietanza con seriali e lavoro";"Usare passato se casse già viste"
+"payroll";"Le buste del venerdì";"Blackwell · Contabilità";"Conto riservato";"Depistante";"CONTO RISERVATO   /   047
+26 XI    $25
+03 XII   $25
+10 XII   $25
+
+«Sullivan chiede una copia ogni venerdì. Sistemare prima di chiudere.»";"Non c’è una colonna per le uscite. In alto, scritto con la stessa matita dei conti, «Quanto sa?»";"Blackwell annota le somme di Jim";"047 e settimane";"Controllo dei flussi";"Jim era a libro paga";"money,blotter,freight";"Tre venerdì. Venticinque dollari ogni volta. Avevo già visto quelle cifre. Jim teneva delle copie a casa: forse stavolta sapevo cosa cercare.";"Sullivan e lo 047. Tre somme uguali. Devo confrontare questo conto con le carte di Jim. / Ora sapevo dove andavano i soldi di Jim. Restava da capire perché Blackwell ne tenesse il conto.";"truth → Avevo letto una paga dove c’era una serie di cifre. Il conto non dice perché Blackwell le segnasse.";"Vedi legami e ordine";"—";"Accesso fisico all’area";"duplicates → Il conto di Blackwell e i vaglia di Jim combaciavano settimana per settimana. Che cosa mi era sfuggito a casa sua?
+cut → Lo 047 è sul conto e sullo scarico. Bastava a mettere Jim sul camion?
+blotter";"Facoltativo";"A";"Ripetizione funzionale";"Tardi resta aperto il perché";"Spunto verso il calco";"Chiarire limite della coincidenza"
+"ashes";"La minuta nella stufa";"Blackwell · Contabilità";"Riscontro";"Corroborante";"«Finché il capoturno firma, lasciate passare il camion. Le targhe vanno solo sul registro piccolo. Non fatemi pagare due volte la protezione.»";"Sul retro, il preventivo per un parabrezza. Il cliente aveva chiesto di poter pagare un dollaro alla volta.";"Si parla di protezione e doppio registro";"Transito dei camion";"Corruzione organizzata";"Jim riscuoteva";"freight,draft";"Qualcuno pagava perché i camion passassero. Non sapevo ancora chi fosse, né chi riscuotesse.";"C’era chi pagava per far passare un camion. Jim pagava per sapere come ci riuscivano.";"";"Vedi legami e ordine";"—";"Accesso fisico all’area";"Corruzione organizzata";"Facoltativo";"M";"Targhe di colore";"Prima di truth avvalora sospetto";"Contesto, manca pagamento specifico";"Evitare attribuzioni personali"
+"stock";"Il marchio sulle casse";"Magazzino ricambi";"Inventario";"Essenziale";"S 403 · 404 · 405 · 406
+Cuscinetti / sigilli di sequestro
+PONTE SUD    3 XII 37
+
+Contati il 6 XII. Ancora integri.
+Rivendita sospesa.";"Il gesso segna quattro volte la stessa destinazione. Un rivenditore a Butte. Le fascette del distretto sono ancora strette intorno ai coperchi.";"Pezzi sequestrati ancora sigillati dopo la fattura";"Stesso lotto, data relativa";"Montaggio impossibile";"Vendita già avvenuta";"invoice,seal,freight";"I ricambi sequestrati erano ancora nelle casse. I sigilli tenevano meglio dei registri.";"La fattura parlava di un lavoro finito. Volevo vedere se le casse del magazzino raccontavano la stessa storia. / Il Comune aveva pagato una riparazione mai fatta. I pezzi erano rimasti nelle casse.";"";"Blackwell avrà un magazzino. Voglio sapere se quelle casse sono ancora lì.";"—";"Accesso fisico all’area";"shipment → La fattura raccontava il lavoro finito. Volevo sentire la versione del magazziniere.";"Obbligatorio";"A";"Seriali da affiancare";"Prima della fattura manca il paradosso";"Rilievo sigilli datato e firmato";"Marcare sospensione della vendita"
+"wage";"La paga trattenuta";"Magazzino ricambi";"Ricordo";"Emotivo";"5 XII · A chi chiude
+«Scalate il vetro dalla mia paga. Il ragazzo ha ancora il polso fasciato. Sono stato io a dirgli di sollevare la cassa.»
+Sul totale corretto, «Metà ciascuno».";"Il totale della busta è corretto a mano. Sotto la cifra, qualcuno ha scritto «Metà ciascuno».";"Responsabilità condivisa per incidente";"Lavoro al magazzino";"Solidarietà fra turni";"Trattenuta collegata alla frode";"tin,parcel";"Uno si offriva di pagare tutto. Qualcun altro non gliel’aveva permesso.";"";"";"Vedi legami e ordine";"—";"Accesso fisico all’area";"Solidarietà fra turni";"Facoltativo";"B";"Data di atmosfera";"Vicino a stock pare altro conto";"Contrappunto umano";"Mantenere correzione manoscritta"
+"blotter";"La carta sotto i vaglia";"Casa Sullivan";"Carta assorbente";"Corroborante";"CARTA ASSORBENTE · letta allo specchio
+«047 / venerdì / $25
+Cercare a ritroso dal mandato 91.
+Chi può farmi avere il duplicato senza passare dal capo?»";"Jim aveva cerchiato la parola «duplicato» fino a bucare il foglio.";"Jim cercava il duplicato evitando il capo";"Conto e vaglia";"Indagava di nascosto";"Complicità dimostrata";"payroll,money,invoice";"Jim cercava una seconda copia dell’ordine di pagamento, senza passare dal capo. Di chi aveva smesso di fidarsi?";"";"";"Vedi legami e ordine";"payroll + money";"Accesso fisico all’area";"method → Jim cercava una copia dell’ordine di pagamento senza passare dal capo.";"Facoltativo";"A";"Mandato opaco senza fattura";"Richiede ritorno, può precedere invoice";"Indizio alternativo per sospettare, non per risolvere";"Valorizzare la rilettura dopo la fattura"
+"seal";"La seconda impronta";"Distretto di polizia";"Verbale";"Essenziale";"RETRO DEL VERBALE · 3 XII
+Sei sigilli   S 401–406
+In custodia   S 401 e 402
+
+Timbro 047 ritirato per rifacimento il 2 XII. Consegnato all’ufficio del capo.";"L’impronta del timbro è sul retro del foglio di scarico di Blackwell. Sul davanti le cifre sono a macchina. Nessuno dei due segni mi diceva chi guidasse il camion.";"Solo due in custodia, timbro al capo";"Sequestro e ritiro";"047 riproducibile";"Capo certamente autore materiale";"reports,freight,stock";"Al distretto erano rimaste solo due casse. E il timbro 047 era già nell’ufficio del capo quando il camion arrivò da Blackwell.";"";"";"Del verbale, al distretto, avevo letto una facciata sola. Voglio verificare quali casse restarono in custodia.";"reports + freight";"badge";"shipment → La fattura raccontava il lavoro finito. Volevo sentire la versione del magazziniere.";"Obbligatorio";"A";"Intervalli da visualizzare";"Prima visita retro invisibile";"Inventario datato in officina con provenienza";"Collegare richiesta al ritiro senza firma"
+"objection";"L’obiezione di Margaret";"Archivi municipali";"Ragioneria";"Essenziale";"RAGIONERIA · 7 XI 1932
+Mandato 38 / manutenzione strade
+«Basta cambiare il numero della fattura per far pagare due volte lo stesso asse. Controllate il numero inciso sul pezzo. Quello resta.»
+M. Sullivan
+Allegati 38/A e 38/B.";"Restano i fori dello spago. Aveva cucito assieme i due conti perché nessuno li separasse per sbaglio.";"Stesso asse fatturato due volte";"Pratica strade";"Frode ripetibile";"Stessa frode e stessi autori del 1937";"audit,lesson";"Si poteva cambiare il numero della fattura. Sul metallo restava inciso quello dell’asse. Margaret sapeva dove guardare.";"Margaret aveva firmato per ricevuta. A dare il via libera alla spesa era stato un agente.";"";"Margaret metteva tutto per iscritto. Agli archivi voglio leggere la sua obiezione: perché parlava di due pagamenti?";"audit";"Accesso fisico all’area";"signature → Una firma in fondo a un foglio può voler dire più di una cosa.";"Obbligatorio";"M";"Numero mandato di raccordo";"Dopo lesson ripete il metodo";"Annotazione equivalente firmata";"Tenere distinta la voce di Margaret"
+"warning";"Il richiamo disciplinare";"Archivi municipali";"Personale";"Essenziale";"11 XI 1932   /   PERSONALE
+Alla sig.ra Sullivan
+Restituire entro lunedì le copie del mandato 38. Ulteriori rilievi sul fondo strade comporteranno la sospensione senza paga.
+
+Ricevuto. M.S.";"In fondo al richiamo una domanda di Margaret. «Chi risponde della firma di un agente sul secondo pagamento?»";"Minaccia condizionale di sospensione";"Contestazione precedente";"Pressione sul personale";"Già licenziata";"objection,lesson";"Le chiedevano le copie e minacciavano di lasciarla senza paga. In fondo Margaret aveva scritto una parola sola. «Ricevuto».";"Margaret aveva firmato per ricevuta. A dare il via libera alla spesa era stato un agente.";"";"Agli archivi devono aver conservato anche la risposta. Voglio vedere come presero la sua obiezione.";"audit";"Accesso fisico all’area";"signature → Una firma in fondo a un foglio può voler dire più di una cosa.";"Obbligatorio";"M";"Data conferma cronologia";"Se primo manca la ragione";"Solo per rischio, non per autorizzazione";"Conservare il condizionale"
+"lesson";"Il quaderno a quadretti";"Archivi municipali";"Corso serale";"Essenziale";"14 XI 1932 · CORSO SERALE
+Mandato 38 · «Lo stesso asse, due fatture. Chi ha preso il denaro? Leggete sopra le firme.»
+
+ALLEGATI · COPIE AUTENTICHE
+38/A • PER RICEVUTA delle carte — M.S.
+38/B • PER PAGAMENTO — agente di turno, firma autografa
+Cassa comunale • secondo pagamento eseguito, stesso asse.";"In margine, «Togliere i nomi veri prima della lezione. Se mi mandano via, prima fila di banchi a casa nostra».";"Ricevuta e autorizzazione hanno firme diverse";"Due uscite per un asse";"Margaret contestò, un agente pagò";"Ogni firma è consenso";"warning,objection";"Margaret chiedeva ai suoi allievi di leggere le parole sopra la firma. Mi accorsi che anch’io avevo letto solo il nome.";"Margaret aveva firmato per ricevuta. A dare il via libera alla spesa era stato un agente.";"";"Voglio capire che cosa firmò Margaret. Tra le carte del corso, agli archivi, potrebbe esserci la spiegazione.";"audit";"Accesso fisico all’area";"signature → Una firma in fondo a un foglio può voler dire più di una cosa.";"Obbligatorio";"A";"Suffissi secondari";"Se prima può risolvere già il nucleo";"Allegati originali autenticati";"Lasciare leggibili le intestazioni"
+"parcel";"Lo spago da pacchi";"Blackwell · Contabilità";"Ricordo";"Emotivo";"RITIRI / CONSEGNE
+«Quando la neve chiude il vicolo le paghe si ritirano in cucina. Bussate forte. La signora sente poco.»";"Lo spago delle buste era stato tagliato tutto alla stessa lunghezza. Anche quello costava.";"A vicolo chiuso paghe in cucina";"Quartiere e neve";"Rete di vicinato";"Nuovo luogo obbligatorio";"wage,tin";"A casa di qualcuno, nei giorni di neve, la cucina diventava una banca.";"";"";"Vedi legami e ordine";"—";"Accesso fisico all’area";"Rete di vicinato";"Facoltativo";"B";"Indicazione concreta distraente";"Imperativo può sembrare pista";"Colore locale";"Testare se induce ricerca della cucina"

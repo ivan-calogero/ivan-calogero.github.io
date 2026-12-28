@@ -1,5 +1,9 @@
 # The Snow Remembers · Fase 5A.2 · Director’s Cut
 
+**Consolidamento** · [Rapporto e ripristino](CONSOLIDATION_REPORT.md) · [Controlli manuali](PLAYTEST_CHECKLIST.md) · [Questioni aperte](KNOWN_ISSUES.md)
+
+Per pubblicare il gioco copia tutto il contenuto di `dist/` nella sottocartella scelta. Per giocare offline conserva il file HTML autonomo accanto alle due cartelle musicali. Dopo ogni modifica esegui `npm run build`. Il comando `npm run verify` controlla la corrispondenza fra i pacchetti e la musica su disco.
+
 [Revisione e collaudo con spoiler](REVISIONE-5A2.md) · [Grafo](Indagine.svg) · [Note sui 52 reperti e le 43 transizioni](SCHEDE-5A2.md)
 
 Le cinque sequenze di riflessione avanzano da sole. E o → avanza, ← rilegge, Spazio o Esc salta. Ritrovi il ragionamento in Cronologia. Nei confronti usa ↑ e ↓ per scorrere i documenti se necessario. Nel menu di pausa regoli la frequenza dei promemoria e i volumi.
@@ -71,7 +75,8 @@ Con Node.js 25 (versione usata per la verifica) e npm, dalla cartella del proget
 
 - `npm run dev` avvia Vite sull'indirizzo indicato nel terminale.
 - `npm run build` verifica TypeScript, prepara `dist/` e rigenera l'HTML autonomo con `offline.mjs`.
-- `npm test` dopo la build usa Chrome installato, Playwright Core e l'anteprima locale di Vite. Aggiorna le catture della Director’s Cut. Imposta ALL_SHOTS=1 per rigenerare anche quelle precedenti. Il test del grafo controlla gli insiemi raggiungibili tenendo conto dei vincoli di accesso, senza simulare la geometria. Il percorso in Chrome usa un orologio controllato e input da tastiera simulati. La verifica separata del file offline usa il tempo reale. Il test di compatibilità usa Git per servire la build del tag `fase-2` nella stessa origine fino al trasferimento e poi ricarica la build attuale. Cambia anche l’ordine dei reperti. In PowerShell imposta `$env:RESUME="1"` prima di `npm.cmd test`.
+- `npm test` dopo la build usa Chrome installato, Playwright Core e l'anteprima locale di Vite. Scrive le catture in `test-results/` senza toccare quelle approvate. Imposta ALL_SHOTS=1 per rigenerare anche quelle precedenti. Il test del grafo controlla gli insiemi raggiungibili tenendo conto dei vincoli di accesso, senza simulare la geometria. Il percorso in Chrome usa un orologio controllato e input da tastiera simulati. La verifica separata del file offline usa il tempo reale. Il test di compatibilità usa Git per servire la build del tag `fase-2` nella stessa origine fino al trasferimento e poi ricarica la build attuale. Cambia anche l’ordine dei reperti. In PowerShell imposta `$env:RESUME="1"` prima di `npm.cmd test`.
+- `npm run test:all` ricompila ed esegue in sequenza le verifiche di progressione, regia, continuità, migrazione, musica e touch. Servono Chrome e i tag Git storici. Ogni esecuzione diretta di `node tests.mjs` accetta al massimo una fra ALT, MINI, FINAL, NORTH e RESUME. MINI usa già l’itinerario alternativo.
 
 Per verificare le riprese del finale separatamente, esegui `$env:FINAL="1"` e `node tests.mjs` in una nuova sessione PowerShell. Per il percorso completo lascia FINAL, RESUME e NORTH non impostate. Il filmato si rigenera con `node final-film.mjs` dopo la build, usando i checkpoint a 16 fotogrammi al secondo.
 

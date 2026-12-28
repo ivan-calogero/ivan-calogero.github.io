@@ -160,6 +160,7 @@ function sign(
   w: number,
   h: number,
   invert = false,
+  arrow = false,
 ) {
   const c = document.createElement("canvas");
   c.width = 1024;
@@ -172,7 +173,15 @@ function sign(
   ctx.strokeRect(8, 9, 1008, 174);
   ctx.font = "bold 142px Arial";
   ctx.textAlign = "center";
-  ctx.fillText(label, 512, 148, 970);
+  ctx.fillText(label, arrow ? 398 : 512, 148, arrow ? 726 : 970);
+  if (arrow) {
+    ctx.fillRect(782, 77, 134, 38);
+    ctx.beginPath();
+    ctx.moveTo(889, 30);
+    ctx.lineTo(990, 96);
+    ctx.lineTo(889, 162);
+    ctx.fill();
+  }
   const m = new T.Mesh(
     new T.PlaneGeometry(w, h),
     new T.MeshBasicMaterial({ map: new T.CanvasTexture(c) }),
@@ -218,7 +227,9 @@ function door(x: number, z: number) {
     );
 }
 function building(x: number, label: string, h: number, wood = false) {
-  box(x, h / 2, -4.1, 11.86, h, 8, wood ? 82 : 59);
+  const shell = box(x, h / 2, -4.1, 11.86, h, 8, wood ? 82 : 59);
+  if (label === "POLICE" || label === "ROOSEVELT")
+    cornerSign(shell, label === "ROOSEVELT");
   for (let j = 1; j < h * 4; j++) {
     box(x, j * 0.25, -0.08, 11.85, 0.022, 0.05, wood ? 31 : 105);
     if (!wood)
@@ -392,6 +403,74 @@ function car(x: number, z: number) {
   for (let i = -4; i <= 4; i++)
     box(x + 2.52, 0.88, z + i * 0.119, 0.07, 0.88, 0.05, 190);
 }
+// On the east wall, the right edge of a plaque points down the lane (-Z).
+function cornerSign(shell: T.Mesh, garage: boolean) {
+  const wall = shell.position.x + shell.scale.x / 2;
+  const width = garage ? 5.9 : 6.3;
+  const z = shell.position.z + shell.scale.z / 2 - 0.48 - width / 2;
+  const y = 3.27;
+  box(wall + 0.04, y, z, 0.08, 2.08, width + 0.12, 31);
+  box(wall + 0.07, y + 1.08, z, 0.14, 0.13, width + 0.25, 222);
+  const plaque = (label: string, dy: number, h: number, arrow: boolean) => {
+    sign(
+      label,
+      wall + 0.085,
+      y + dy,
+      z,
+      width,
+      h,
+      garage && !arrow,
+      arrow,
+    ).rotation.y = Math.PI / 2;
+  };
+  if (garage) {
+    plaque("BLACKWELL", 0.47, 1.06, false);
+    plaque("MOTOR WORKS", -0.55, 0.9, true);
+  } else {
+    plaque("CITY HALL", 0.52, 0.98, true);
+    plaque("STATION", -0.52, 0.98, true);
+  }
+}
+
+// Offset the high crest outside the walkable edge and feather the foot
+// towards the road. Reuse the instanced snow geometry of the kerbs.
+function snowbank(
+  edge: number,
+  start: number,
+  end: number,
+  side: -1 | 1,
+  alongX = false,
+) {
+  for (let i = 0; i <= Math.ceil(end - start); i++) {
+    const u = start + (i * (end - start)) / Math.ceil(end - start);
+    const wave = Math.sin(u * 1.32 + edge) + 0.5 * Math.cos(u * 3.7 + edge);
+    const gust = Math.cos(u * 0.74 - edge);
+    const ridge = alongX ? 0.84 : 1.48;
+    for (const [offset, depth, width, height, shade] of [
+      [1.73, 3.25, 3.2 + gust, ridge + 0.32 * wave, 212],
+      [
+        0.98,
+        1.87,
+        2.3 + wave * 0.38,
+        ridge * (0.54 + gust * 0.26) + wave * 0.11,
+        235,
+      ],
+      [0.21, 0.96, 1.46, 0.23 + 0.07 * wave, 216],
+    ]) {
+      const v = edge + side * (offset + wave * 0.09);
+      shape(
+        alongX ? u : v,
+        0.03,
+        alongX ? v : u,
+        alongX ? width : depth,
+        height * 2,
+        alongX ? depth : width,
+        shade,
+        ball,
+      );
+    }
+  }
+}
 const swinging: T.Mesh[] = [];
 function extension() {
   for (const [x, name, h] of [
@@ -436,10 +515,12 @@ function extension() {
       for (let i = -2; i < 3; i++)
         windowFrame(x + i * 2.25, y, -13.43, 1.32, 2, (i + x) % 3 === 0);
   }
-  box(54, 3.83, 0.43, 6.42, 1.56, 0.19, 32);
-  box(54, 4.65, 0.43, 6.54, 0.12, 0.32, 218);
-  sign("BLACKWELL", 54, 4.05, 0.55, 6.3, 1.08, true);
-  sign("M O T O R   W O R K S", 54, 3.29, 0.55, 6.3, 0.44);
+  snowbank(-6, 0, 11, -1);
+  snowbank(68, 0, 11, 1);
+  snowbank(10.9, -6, 29, 1, true);
+  snowbank(10.9, 54, 68, 1, true);
+  snowbank(30, 12, 17, -1);
+  snowbank(53, 12, 17, 1);
   sign("HARDWARE", 47, 3.76, -13.22, 8, 0.93);
   fence(31.3, -11.63, 2.4);
   fence(38.7, -11.63, 2.4);
@@ -624,6 +705,13 @@ function interior(a: Area) {
   }
   if (outside(a)) {
     buildNorth(a, kit);
+    if (a === "north") {
+      snowbank(-22, -7.6, 5.7, -1);
+      snowbank(23, -7.6, 5.7, 1);
+      snowbank(5.66, -22, -3, 1, true);
+      snowbank(5.66, 3, 23, 1, true);
+      snowbank(-7.52, -10, -7, -1, true);
+    }
     bake();
     return;
   }

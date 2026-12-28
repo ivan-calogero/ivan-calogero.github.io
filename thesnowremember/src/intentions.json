@@ -14,26 +14,26 @@
     },
     "table": {
       "thought": "Uno dei due caffè era da portar via. Magari la seconda sedia era rimasta vuota.",
-      "lead": "Al diner, dovrei dare un’occhiata al tavolo quattro."
+      "lead": "Un caffè andò via. Voglio vedere se al tavolo quattro del diner è rimasta una traccia dell’ordinazione."
     },
     "carbon": {
       "thought": "Quindici minuti tra il conto e l’autobus. Sul bordo dell’orario era rimasto il segno di una carta carbone.",
-      "lead": "Forse al diner è rimasta anche l’annotazione della cameriera."
+      "lead": "L’orario ha preso il blu della carta carbone. Forse al diner è rimasta l’annotazione della cameriera."
     },
     "access": {
       "thought": "Il secondo caffè andava al Roosevelt. Se Jim lo aveva ordinato dal distretto, poteva esserci una traccia.",
-      "lead": "Dovrei controllare le chiamate al distretto."
+      "lead": "Quel caffè finì al Roosevelt. Prima di uscire, Jim avrà telefonato? Voglio controllare le chiamate al distretto."
     },
     "coffee": {
       "thought": "Il caffè andava al Roosevelt. Dal posto di Jim chiamavano proprio quell’albergo.",
       "lead": "Devo scoprire chi occupava la 207 del Roosevelt."
     },
     "meeting": {
-      "thought": "J.S. compariva più volte sul registro. Le iniziali coincidevano, ma non dimostravano un incontro.",
-      "lead": "Al Roosevelt serviva un’autorizzazione anche per salire. Voglio sapere a chi Hale lasciava entrare nella 207."
+      "thought": "Il posto di Jim chiamava la 207 nei giorni in cui J.S. saliva al Roosevelt. Una visita non dimostrava un incontro.",
+      "lead": "Il registro rimanda alle autorizzazioni. Voglio vedere chi poteva entrare nella stanza di Hale."
     },
     "blackmail": {
-      "thought": "Le visite e i pagamenti coincidevano. Non sapevo se Jim stesse comprando il silenzio di qualcuno o qualcosa di diverso.",
+      "thought": "Nei tre venerdì dei vaglia, J.S. era salito al Roosevelt. Jim stava comprando il silenzio di qualcuno?",
       "lead": "Devo seguire il denaro, senza dare ancora la colpa a Jim."
     },
     "key": {
@@ -54,14 +54,14 @@
     },
     "seal": {
       "thought": "Sul foglio di Blackwell c’erano quattro sigilli. Volevo sapere quali erano rimasti in custodia al distretto.",
-      "lead": "Del verbale, al distretto, avevo letto una facciata sola. Voglio verificare quali casse restarono in custodia."
+      "lead": "Se il capo lasciò fuori quattro casse, sul retro del verbale dovrebbero esserci ancora i sigilli."
     },
     "blotter": {
       "thought": "Tre venerdì. Venticinque dollari ogni volta. Avevo già visto quelle cifre tra le carte di Jim.",
       "lead": "Dovrei tornare a casa di Jim e rileggere i suoi conti alla luce di quelli di Blackwell."
     },
     "shipment": {
-      "thought": "La fattura raccontava il lavoro finito. Volevo sentire la versione del magazziniere.",
+      "thought": "Per quelle quattro casse avevo uno scarico, una fattura e un inventario. Quale lavoro aveva pagato la città?",
       "lead": "Voglio capire se Blackwell ha davvero montato i ricambi pagati dal Comune."
     },
     "fraud": {
@@ -102,7 +102,7 @@
     },
     "federal": {
       "thought": "Margaret promise al procuratore di portare le copie a Helena di persona.",
-      "lead": "Se prese quel treno, in stazione ne è rimasta traccia. Devo verificarlo."
+      "lead": "Margaret promise di andare a Helena. Voglio sapere se alla stazione comprò un biglietto."
     },
     "crossing": {
       "thought": "Un biglietto intatto, un uomo al varco e uno sul treno. Le loro storie combaciavano?",
@@ -110,14 +110,14 @@
     },
     "noTrain": {
       "thought": "Margaret non salì sul treno per Helena. La valigia rimase alla stazione. Per gli effetti personali il registro rimanda al custode del cimitero.",
-      "lead": "Dovrei andare dal custode e capire che cosa aveva registrato."
+      "lead": "Il rinvio sugli effetti personali porta al custode del cimitero. Voglio seguire la ricevuta della valigia."
     },
     "burial": {
       "thought": "La ricevuta era sua. Ma poteva essere finita in un’altra tasca.",
-      "lead": "Un custode ricorda chi si ferma davanti a una tomba. Voglio sapere chi riconobbe la donna che aveva la ricevuta."
+      "lead": "Una ricevuta può cambiare mano. Voglio sapere se qualcuno riconobbe quella donna."
     },
     "identity": {
-      "thought": "Ruth riconobbe Margaret. I calchi lo confermano. Il referto sotto la targhetta C–14 può spiegare come è morta.",
+      "thought": "La ricevuta collega la valigia alla sepoltura. I calchi identificano Margaret. Sotto la targhetta C–14 c’è la copia del referto.",
       "lead": "Al cimitero, sotto la targhetta C–14. Devo leggere il referto originale."
     },
     "loss": {
@@ -134,7 +134,7 @@
     },
     "inside": {
       "thought": "Di un verbale si facevano più copie. Contavo sull’abitudine di qualcuno di tenere la sua.",
-      "lead": "Devo ricostruire l’intervento confrontando i documenti del deposito."
+      "lead": "Jim venne fin qui per gli originali. Voglio capire che cosa meritasse tanta premura."
     },
     "difference": {
       "thought": "Il comando conosceva la conducente prima di inviare l’ordine. Mi mancava il rapporto dell’agente mandato alla curva.",
@@ -145,8 +145,8 @@
       "lead": "Devo verificare la targa che scrissi quella notte."
     },
     "match": {
-      "thought": "",
-      "lead": "Voglio sapere chi guidava la macchina che colpii."
+      "thought": "Chi poteva essere al volante della berlina a cui sparai?",
+      "lead": "Voglio ricostruire chi era al volante quando sparai."
     },
     "reckoning": {
       "thought": "",
@@ -184,7 +184,7 @@
     "notes": "Dovrei cercare gli originali che Hale ha lasciato all’Herald.",
     "draft": "Anche l’Herald teneva i suoi conti. Voglio vedere come registrava le spese di Hale.",
     "freight": "Blackwell avrà un magazzino. Voglio sapere se quelle casse sono ancora lì.",
-    "stock": "Le fatture restano in ufficio. Voglio sapere che cosa Blackwell si fece pagare dal Comune.",
+    "stock": "Per dei ricambi qualcuno avrà presentato il conto. Voglio vedere le fatture di Blackwell.",
     "invoice": "Devo verificare se i pezzi dichiarati montati erano davvero usciti dalle casse.",
     "seal": "Devo confrontare i sigilli delle casse con la fattura Blackwell.",
     "transfer": "Dovrei cercare agli archivi municipali il fascicolo del 1932.",

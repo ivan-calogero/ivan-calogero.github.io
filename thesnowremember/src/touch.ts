@@ -87,6 +87,9 @@ function release() {
   knob.style.translate = "";
   steer(0, 0);
 }
+window.addEventListener("blur", release);
+window.addEventListener("resize", release);
+document.addEventListener("visibilitychange", release);
 
 stick.onpointerdown = (e) => {
   finger = e.pointerId;
@@ -118,13 +121,30 @@ new MutationObserver(() => {
 function apply(touch: boolean) {
   release();
   document.body.classList.toggle("touch", touch);
+  tuning.title = touch ? "Parametri" : "Parametri (F2)";
+  tuning.setAttribute("aria-label", tuning.title);
   toggle.textContent = "Comandi: " + (touch ? "Touch" : "Tastiera");
 }
 toggle.onclick = () => {
   const touch = !document.body.classList.contains("touch");
   localStorage.setItem(slot, touch ? "touch" : "keyboard");
   apply(touch);
+  window.dispatchEvent(new Event("inputmodechange"));
   toggle.blur();
 };
 const saved = localStorage.getItem(slot);
 apply(saved ? saved === "touch" : matchMedia("(pointer: coarse)").matches);
+
+// Only adapt control labels. Leave the contents of documents and ASCII art intact.
+export function touchLabels(html: string) {
+  if (!document.body.classList.contains("touch")) return html;
+  return html
+    .replace(/(<(?:button|summary)\b[^>]*>)\[ (?:[A-Z]+|←) \] /g, "$1")
+    .replace("← → SEZIONE · ↑ ↓ SCORRI · E APRI", "Tocca una sezione o un reperto")
+    .replace("↑ ↓ &nbsp; SCORRI", "Scorri con il dito")
+    .replace("Nuova annotazione · TAB", "Nuova annotazione · Taccuino")
+    .replace("<kbd>TAB</kbd> poi <kbd>C</kbd> Confronta i documenti", "Taccuino → Confronta")
+    .replace("[TAB → C]", "Taccuino → Confronta")
+    .replace("[TAB]", "Apri il taccuino")
+    .replace("<strong>F2 · ", "<strong>Parametri · ");
+}

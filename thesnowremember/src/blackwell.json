@@ -147,14 +147,18 @@
       "x": 3,
       "z": -2.46,
       "requires": [
-        "reports",
-        "freight"
+        "reports"
       ],
       "content": "RETRO DEL VERBALE · 3 XII\nSei sigilli   S 401–406\nIn custodia   S 401 e 402\n\nTimbro 047 ritirato per rifacimento il 2 XII. Consegnato all’ufficio del capo.",
-      "comment": "Al distretto erano rimaste solo due casse. E il timbro 047 era già nell’ufficio del capo quando il camion arrivò da Blackwell.",
-      "detail": "L’impronta del timbro è sul retro del foglio di scarico di Blackwell. Sul davanti le cifre sono a macchina. Nessuno dei due segni mi diceva chi guidasse il camion.",
+      "comment": "Solo due casse in custodia. Il giorno prima del sequestro, il timbro di Jim era già finito nell’ufficio del capo.",
+      "detail": "Sei numeri in fila. Il registro del capo si fermava ai primi due. Gli altri quattro avrei saputo riconoscerli ovunque.",
       "discovered": false,
-      "updates": []
+      "updates": [
+        {
+          "when": "freight",
+          "text": "Lo 047 sullo scarico era un’impronta. Sul davanti le cifre erano a macchina. Nessuno dei due segni mi diceva chi guidasse il camion."
+        }
+      ]
     },
     {
       "id": "objection",
@@ -233,11 +237,12 @@
       "id": "shipment",
       "requires": [
         "seal",
+        "freight",
         "stock",
         "invoice"
       ],
       "section": "Interrogativi",
-      "text": "La fattura raccontava il lavoro finito. Volevo sentire la versione del magazziniere."
+      "text": "Per quelle quattro casse avevo uno scarico, una fattura e un inventario. Quale lavoro aveva pagato la città?"
     },
     {
       "id": "fraud",
@@ -282,25 +287,27 @@
       "title": "Quattro casse",
       "ids": [
         "seal",
+        "freight",
         "stock",
         "invoice"
       ],
-      "question": "Che cosa posso contestare al Comune con queste carte?",
+      "question": "Che cosa dimostrano le carte di Blackwell?",
       "choices": [
-        "Blackwell aveva già venduto i ricambi a un commerciante.",
-        "Il Comune aveva versato a Jim i soldi della riparazione.",
-        "Il Comune aveva pagato un montaggio che non poteva essere avvenuto."
+        "Il Comune pagò un lavoro eseguito con il lotto sequestrato.",
+        "Jim incassò il prezzo delle casse firmando lo scarico.",
+        "Il Comune pagò un montaggio che i sigilli smentiscono."
       ],
       "answer": 2,
       "feedback": [
-        "Una destinazione scritta col gesso. Chi aveva firmato per l’acquisto?",
-        "Lo 047 mi perseguitava. Il timbro mi diceva chi aveva incassato?",
+        "Se li avevano montati il quattro, come fecero a trovarli ancora sotto sigillo il sei?",
+        "Lo 047 mi perseguitava. Sotto il numero mancava la firma. E la fattura diceva a chi aveva pagato il Comune.",
         ""
       ],
       "abstract": {
-        "seal": "Delle sei casse del Ponte Sud, due restano al distretto. Le altre quattro hanno i sigilli *S 403–406*. Il capo custodisce il timbro 047.",
-        "stock": "*S 403–406*. Due giorni dopo il pagamento i sigilli sono *ancora intatti*. A gesso, un rivenditore a Butte. Rivendita sospesa.",
-        "invoice": "Il Comune ha pagato Blackwell per i ricambi *S 403–406*. La fattura li dichiara *già montati* sullo spazzaneve."
+        "seal": "Ponte Sud · Sei casse, due rimaste in custodia. Timbro *047* consegnato al capo il 2 dicembre.",
+        "freight": "3 dicembre · *S 403–406* scaricate da Blackwell. 047 a macchina. Firma in bianco.",
+        "invoice": "4 dicembre · Blackwell dichiara montati i cuscinetti *S 403–406*. Il Comune paga.",
+        "stock": "6 dicembre · *S 403–406*, sigilli di sequestro integri. Rivendita sospesa."
       }
     },
     {
@@ -310,20 +317,20 @@
         "warning",
         "lesson"
       ],
-      "question": "Che cosa aveva fatto Margaret, stando alle carte firmate?",
+      "question": "Che parte ebbe Margaret nel secondo pagamento?",
       "choices": [
-        "Aveva ricevuto le carte e contestato la spesa. Un agente autorizzò il pagamento.",
-        "Aveva autorizzato lei la seconda spesa, poi aveva cercato di coprirla.",
-        "Era già stata licenziata quando aveva preparato la lezione."
+        "Lo contestò. A disporlo fu un agente.",
+        "Lo autorizzò insieme all’agente di turno.",
+        "Lo fece sospendere prima che uscisse il denaro."
       ],
       "answer": 0,
       "feedback": [
         "",
         "Era la domanda che faceva agli allievi. Che cosa dice la riga sopra ciascuna firma?",
-        "Minacciavano di toglierle la paga. Dovevo distinguere una minaccia da un provvedimento."
+        "Minacciavano di sospendere lei. La cassa registrò anche la seconda uscita."
       ],
       "abstract": {
-        "objection": "Margaret chiede di controllare l’asse. *Due fatture* diverse riportano lo stesso numero inciso sul pezzo.",
+        "objection": "Margaret invita a controllare il numero inciso sull’asse. *Due fatture* per lo stesso pezzo.",
         "warning": "L’ufficio rivuole le copie. *Se insiste* la sospenderanno senza paga. Margaret firma di aver ricevuto il richiamo.",
         "lesson": "Copie autentiche allegate al corso\n*Per ricevuta* delle carte · Margaret\n*Per pagamento* · agente di turno\nLa cassa registra una seconda uscita."
       }

@@ -1,5 +1,12 @@
 const mini = !!process.env.MINI,
   alt = !!process.env.ALT || mini;
+const routes = ["ALT", "MINI", "FINAL", "NORTH", "RESUME"].filter(
+  (k) => process.env[k],
+);
+if (routes.length > 1)
+  throw Error(
+    "Percorsi di test esclusivi. Selezionare uno solo fra ALT, MINI, FINAL, NORTH e RESUME.",
+  );
 import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import { readFileSync } from "node:fs";
@@ -171,7 +178,7 @@ try {
         ? 1350
         : 75,
     );
-    await page.screenshot({ path: "screenshots/" + name + ".png" });
+    await page.screenshot({ path: "test-results/" + name + ".png" });
   };
   const inspect = async (x, z, label) => {
     await walk(x, z);
@@ -397,7 +404,7 @@ try {
         await walk(2, 0);
         await leave();
         for (const x of [62, 50, 37, 24, 12]) await walk(x, 4.24);
-        if (mini) {
+        if (!mini) {
           await walk(12, 1.4);
           await use("diner");
           await walk(0, 1.4);
@@ -451,22 +458,32 @@ try {
         await step(2);
         assert(!(await page.locator("main").innerText()).includes("Due caffè"));
         await walk(0, -1.43);
-        await walk(-2.51, -1.45);
+        if (!mini) await walk(-2.51, -1.45);
         await step(8);
         await snap("casa-conto");
       }
-      await use("Due caffè");
-      if (!alt) await press("e");
-      await snap("esame");
-      await close();
-      if (!legacy) await walk(0, -1.43);
+      if (!mini) {
+        await use("Due caffè");
+        if (!alt) await press("e");
+        await snap("esame");
+        await close();
+        if (!legacy) await walk(0, -1.43);
+      }
       await walk(1.82, 1.4);
       await use(legacy ? "pagamenti" : "vaglia");
       await close();
       if (!alt) {
         await press("Tab");
-        await check("non letto");
-        await check("letto");
+        await check(legacy ? "da approfondire" : "dettaglio facoltativo");
+        if (!legacy)
+          assert.doesNotMatch(
+            await page.locator("main").innerText(),
+            /NON LETTO/,
+          );
+        assert.match(
+          await page.locator("main").innerText(),
+          legacy ? /Jim e Margaret\s+LETTO/i : /Jim e Margaret\s+ACQUISITO/i,
+        );
         await snap("taccuino");
         await press("2");
         await check("grafia");
@@ -477,42 +494,44 @@ try {
       await use("strada");
       await walk(0, 3.96);
       await walk(12, 3.98);
-      await walk(12, 1.35);
-      await use("Entra");
-      await walk(0, 1.62);
-      await step(6);
-      await snap("diner");
-      await walk(-1.66, 0.68);
-      await walk(-3.62, 0.24);
       if (!mini) {
-        await use("blocchetto");
+        await walk(12, 1.35);
+        await use("Entra");
+        await walk(0, 1.62);
+        await step(6);
+        await snap("diner");
+        await walk(-1.66, 0.68);
+        await walk(-3.62, 0.24);
+        if (!alt) {
+          await use("blocchetto");
+          await close();
+        }
+        if (!alt) {
+          await press("Tab");
+          await press("5");
+          await check("La matrice conferma");
+          await close();
+          await press("Tab");
+        }
+        await walk(1.66, 0.8);
+        await walk(1.78, 1.98);
+        await use("Tavolo");
         await close();
-      }
-      if (!alt) {
         await press("Tab");
-        await press("5");
-        await check("La matrice conferma");
+        await check(legacy ? "sinistra" : "cameriera");
+        await page.locator('[data-act="table"]').click();
+        await check("orario invernale");
         await close();
         await press("Tab");
+        await walk(-1.72, 1.96);
+        await use("matrice");
+        await close();
+        await press("Tab");
+        await check(legacy ? "bussare" : "chiamate");
+        await press("Tab");
+        await walk(0, 3.14);
+        await use("strada");
       }
-      await walk(1.66, 0.8);
-      await walk(1.78, 1.98);
-      await use("Tavolo");
-      await close();
-      await press("Tab");
-      await check(legacy ? "sinistra" : "cameriera");
-      await page.locator('[data-act="table"]').click();
-      await check("orario invernale");
-      await close();
-      await press("Tab");
-      await walk(-1.72, 1.96);
-      await use("matrice");
-      await close();
-      await press("Tab");
-      await check(legacy ? "bussare" : "chiamate");
-      await press("Tab");
-      await walk(0, 3.14);
-      await use("strada");
       await walk(12, 4);
       await walk(24, 4);
       await walk(24, 1.4);
@@ -622,7 +641,7 @@ try {
       await snap("confronto");
       if (!legacy) await wrong("3");
       await press("1");
-      await check("pernottamenti");
+      await check(legacy ? "pernottamenti" : "per le camere");
       await check("simboli");
       await press("2");
       await check("affezionato");
@@ -744,7 +763,7 @@ try {
     await snap("riscontri");
     await wrong("1");
     await wrong("2");
-    await check("cento ragioni");
+    await check("a bordo non ne vendettero");
     await press("3");
     await check("Lei no");
     await scene();
@@ -767,7 +786,7 @@ try {
     await walk(0, -1.44);
     await inspect(-2.87, -1.65, "registro");
     await walk(0, -1.5);
-    await inspect(2.86, -1.36, "infermiera");
+    if (!mini) await inspect(2.86, -1.36, "infermiera");
     await walk(0, -1.5);
     await walk(0, 1.4);
     if (!process.env.RESUME && !alt) await inspect(1.31, 1.86, "impronte");
@@ -912,6 +931,11 @@ try {
   await walk(19, 2.4);
   await room("ritorno");
   await walk(9, 2.4);
+  if (process.env.FINAL) {
+    await reload();
+    assert((await saved()).history.includes("carry"));
+    await check("PORTA LA VERITÀ");
+  }
   await walk(0, 2.4);
   await walk(0, 5);
   await use("Main Street");
@@ -948,12 +972,25 @@ try {
     const { clues } = await import("./src/story.ts");
     assert.equal(
       clues.filter((c) => data.history.includes(c.id)).length,
-      mini ? 38 : 39,
+      mini ? 33 : 39,
     );
     assert(!data.said.includes("cut:3"));
     console.log("Alternate, no details OK", data.read);
   }
   await snap("crediti");
+  if (process.env.FINAL) {
+    const finished = await saved();
+    assert.equal(new Set(finished.history).size, finished.history.length);
+    await page.reload();
+    await step(2);
+    await check("nuova partita");
+    await press("t");
+    await check("Taccuino");
+    await close();
+    await press("c");
+    await check("Personaggi");
+    assert.deepEqual((await saved()).history, finished.history);
+  }
   assert(
     await page.evaluate(
       () => JSON.parse(localStorage["snow-case-v2"]).completed,

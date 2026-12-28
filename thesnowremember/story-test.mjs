@@ -41,14 +41,21 @@ assert.equal(new Set(all.map((c) => c.id)).size, all.length);
 for (const c of all)
   for (const r of c.requires) assert(all.some((n) => n.id === r));
 const seen = new Set();
+const necessary = new Set(clues.map((c) => c.id));
+let shortest = Infinity;
 function visit(ids) {
   restore(ids);
   const key = history.slice().sort().join(",");
   if (seen.has(key)) return;
   seen.add(key);
+  if (known("complete")) {
+    shortest = Math.min(shortest, clues.filter((c) => known(c.id)).length);
+    for (const id of necessary) if (!known(id)) necessary.delete(id);
+  }
   const next = clues
     .filter(
       (c) =>
+        !known("carry") &&
         ![
           "payroll",
           "blotter",
@@ -78,13 +85,19 @@ function visit(ids) {
     ["east", "outside"],
     ...finalSteps,
   ])
-    if (known(need) && !known(id)) next.push(id);
+    if (
+      known(need) &&
+      !known(id) &&
+      (id !== "checked" || pending() === "crossing")
+    )
+      next.push(id);
   if (known("truth")) assert(known("fraud"));
-  if (known("crossing")) assert(known("risk"));
+  if (pending() === "crossing") assert(known("risk"));
+  if (known("crossing") && !known("risk")) assert(!known("checked"));
   if (known("noTrain"))
     assert(["rail", "manifest", "gate", "wire", "checked"].every(known));
   if (known("loss"))
-    assert(["noTrain", "burial", "witness", "dental", "grave"].every(known));
+    assert(["noTrain", "burial", "dental", "grave"].every(known));
   if (!known("loss")) assert(!known("permit"));
   if (known("threshold")) assert(known("permit"));
   if (!known("complete") && !known("letter")) assert(objective());
@@ -131,19 +144,41 @@ function visit(ids) {
     }[pending()])
       assert(compare().includes(needle), needle);
 
-  if (target) assert(next.includes(target), key + " => " + target);
-  if (known("shipment")) assert(["seal", "stock", "invoice"].every(known));
+  if (target) {
+    assert(next.includes(target), key + " => " + target);
+    assert(!known(target));
+  }
+  if (known("register") && known("calls")) assert(known("meeting"));
+  if (!known("freight") && known("seal"))
+    assert(
+      !/camion|scarico/.test(observation(clues.find((c) => c.id === "seal"))),
+    );
+  if (!known("witness")) assert(!/Ruth/.test(notes));
+  if (known("wire")) assert.notEqual(target, "wire");
+  if (known("identity")) assert(known("dental") && known("burial"));
+  if (!known("risk") && known("wire"))
+    assert(!/procuratore/.test(caseNote().join(" ")));
+  if (known("shipment"))
+    assert(["seal", "freight", "stock", "invoice"].every(known));
   if (pending()) {
     assert(!target);
     const quiz = puzzle();
     const shown = Object.keys(quiz.abstract);
     assert(shown.every(known));
-    assert.equal(shown.length, pending() === "match" ? 4 : 3);
+    assert.equal(
+      shown.length,
+      { shipment: 4, compare: 3, signature: 3, crossing: 4, match: 5 }[
+        pending()
+      ],
+    );
+    assert.equal(quiz.choices.length, 3);
+    quiz.feedback.forEach((v, i) => assert.equal(!!v, i !== quiz.answer));
     const html = compare().split("<details>")[0];
     for (const key of shown)
       assert(html.includes(clues.find((c) => c.id === key).title));
     assert(html.includes("<mark>"));
-    assert(!/mandato (38|91)|B61|\b804\b/.test(html));
+    assert(!/mandato (38|91)|B61/.test(html));
+    if (pending() === "crossing") assert.equal(html.match(/804/g)?.length, 2);
   }
   if (known("truth"))
     assert(
@@ -172,6 +207,31 @@ function visit(ids) {
   for (const id of next) visit([...ids, id]);
 }
 visit([]);
+restore(["badge", "reports"]);
+record("seal");
+const back = clues.find((c) => c.id === "seal");
+assert(!observation(back).includes("scarico"));
+record("freight");
+assert.match(observation(back), /scarico/);
+restore(["register", "badge", "calls"]);
+assert(known("meeting") && !known("coffee"));
+record("key");
+record("notes");
+record("draft");
+assert(!known("mismatch"));
+record("reports");
+assert(known("mismatch"));
+assert.equal(
+  seen.size,
+  5880,
+  "Verificare il grafo prima di cambiare la baseline",
+);
+assert.equal(clues.length, 52);
+assert.equal(events.length, 32);
+assert.match(
+  clues.find((c) => c.id === "dispatch").content,
+  /Ritiro personale · firma autografa di M\. Sullivan/,
+);
 console.log(seen.size, "reachable sets checked, no dead ends");
 restore([
   "accounts",
@@ -208,11 +268,13 @@ console.log("Alternate route OK");
 
 const required = clues.filter(
   (c) =>
-    !"motor tin parcel wage ashes photo whisky evening pencil wishes threat recruits payroll blotter"
+    !"ticket ledger table carbon witness motor tin parcel wage ashes photo whisky evening pencil wishes threat recruits payroll blotter"
       .split(" ")
       .includes(c.id),
 );
-assert.equal(required.length, 38);
+assert.equal(required.length, 33);
+assert.equal(shortest, 33);
+assert.deepEqual(necessary, new Set(required.map((c) => c.id)));
 for (const order of [
   ["payroll", "money"],
   ["money", "payroll"],
@@ -264,5 +326,5 @@ for (const opt of [[], ["payroll"], ["payroll", "blotter"]]) {
   );
 }
 console.log(
-  "38 required, 14 optional. T15 both orders, T16/T18 with and without blotter, all five matrices OK",
+  "33 required, 19 optional. T15 both orders, T16/T18 with and without blotter, all five matrices OK",
 );

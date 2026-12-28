@@ -20,12 +20,11 @@
     {
       "id": "meeting",
       "requires": [
-        "coffee",
-        "register",
-        "badge"
+        "calls",
+        "register"
       ],
       "section": "Collegamenti",
-      "text": "J.S. compariva più volte sul registro. Le iniziali coincidevano, ma non dimostravano un incontro."
+      "text": "Il posto di Jim chiamava la 207 nei giorni in cui J.S. saliva al Roosevelt. Una visita non dimostrava un incontro."
     },
     {
       "id": "blackmail",
@@ -34,7 +33,7 @@
         "money"
       ],
       "section": "Ipotesi",
-      "text": "Le visite e i pagamenti coincidevano. Non sapevo se Jim stesse comprando il silenzio di qualcuno o qualcosa di diverso."
+      "text": "Nei tre venerdì dei vaglia, J.S. era salito al Roosevelt. Jim stava comprando il silenzio di qualcuno?"
     },
     {
       "id": "mismatch",
@@ -93,22 +92,22 @@
     }
   ],
   "puzzle": {
-    "question": "Per che cosa Jim anticipava il denaro?",
+    "question": "Per quale spesa Hale chiese un rimborso a nome di Jim?",
     "choices": [
-      "Per i pernottamenti di Hale al Roosevelt.",
-      "Per ottenere prove da tre persone diverse.",
-      "Per comprare il silenzio di Hale."
+      "Le tre notti di Hale al Roosevelt.",
+      "I compensi di chi procurava le prove.",
+      "Un anticipo per far tacere il giornalista."
     ],
     "answer": 1,
     "feedback": [
-      "Il registro provava le visite. Per le camere avrei cercato una ricevuta dell’albergo. Che cosa indicavano invece i tre simboli?",
+      "Per le camere mi sarei aspettato il conto del Roosevelt. A chi corrispondevano invece i tre simboli?",
       "",
-      "Avrei capito un nome solo. Perché Hale aveva tenuto distinti i compensi?"
+      "Perché Hale avrebbe distinto tre mestieri, se i soldi erano tutti per lui?"
     ],
     "abstract": {
-      "money": "Jim spedisce *tre vaglia uguali*, uno ogni venerdì. I nomi di chi incassa sono cancellati.",
-      "accounts": "Le copie riportano *gli stessi tre vaglia*, nello stesso ordine. Anticipi J.S. · *△   ○   ×*. Rimborso rifiutato dal giornale.",
-      "draft": "Legenda dei compensi di Hale\n*△* Magazziniere · verbale\n*○* Centralinista · registro\n*×* Agente di notte · deposizione"
+      "money": "Vaglia di Jim · *26 nov, 3 e 10 dic*. Stessa somma, destinatari omessi.",
+      "accounts": "Herald · *26 nov △, 3 dic ○, 10 dic ×*. Stesse somme. Hale chiede il rimborso per J.S. Respinto.",
+      "draft": "Legenda di Hale\n*△* Magazziniere · verbale\n*○* Centralinista · registro\n*×* Agente di notte · deposizione"
     }
   }
 }

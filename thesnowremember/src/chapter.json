@@ -41,7 +41,12 @@
     "comment": "Nel registro del capo mancavano quattro casse sequestrate. Sulla distinta dei trasporti c’era un nome. Blackwell.",
     "detail": "Sulla copia a matita il magazziniere aveva lasciato un segno, un piccolo triangolo. Sul registro, accanto al suo nome, una macchia di colla.",
     "discovered": false,
-    "updates": []
+    "updates": [
+      {
+        "when": "seal",
+        "text": "Sul retro restano i numeri delle quattro casse mancanti e la consegna del timbro all’ufficio del capo."
+      }
+    ]
   },
   {
     "id": "recruits",
@@ -137,8 +142,7 @@
     "x": 3,
     "z": -2.5,
     "requires": [
-      "notes",
-      "reports"
+      "notes"
     ],
     "content": "BITTER CREEK HERALD\nEDIZIONE SOSPESA  /  R. HALE\n\n«Al Ponte Sud furono sequestrate sei casse. Ne restano due. Due agenti hanno sostituito i verbali dopo il turno. Un sergente incassava una quota per ogni prova scomparsa.»",
     "comment": "Hale aveva scritto delle casse sparite. L’articolo era rimasto in tipografia. Volevo capire che cosa significavano quei segni.",
