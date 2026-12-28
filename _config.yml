@@ -1,0 +1,16 @@
+# File che restano nel repository ma non vengono pubblicati sul sito
+exclude:
+  - thesnowremember/src
+  - thesnowremember/index.html
+  - thesnowremember/package.json
+  - thesnowremember/package-lock.json
+  - thesnowremember/tsconfig.json
+  - thesnowremember/vite.config.mjs
+  - thesnowremember/offline.mjs
+  - thesnowremember/music-index.mjs
+  - thesnowremember/story-test.mjs
+  - thesnowremember/README.md
+  - thesnowremember/CANONE.md
+  - thesnowremember/NARRATIVE_DESIGN_BIBLE.md
+  - thesnowremember/Aggiorna musica.cmd
+  - thesnowremember/introspective-music/LEGGIMI.txt

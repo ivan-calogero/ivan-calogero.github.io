@@ -2,3 +2,21 @@ node_modules/
 dist/
 *.log
 test-results/
+
+# Materiale di lavorazione, non destinato alla pubblicazione
+screenshots/
+Revisione-autore/
+*.mp4
+/*.csv
+/*.svg
+/*.md
+!/README.md
+!/CANONE.md
+!/NARRATIVE_DESIGN_BIBLE.md
+/*.mjs
+!/vite.config.mjs
+!/offline.mjs
+!/music-index.mjs
+!/story-test.mjs
+/The Snow Remembers - ASCII CLASSICO.html
+/introspective-music/deprecata.mp3
