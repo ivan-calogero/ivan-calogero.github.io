@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Tredici minuti · TV</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="tv">
+    <header>
+      <h1>TREDICI MINUTI AL BUIO</h1>
+      <p id="status">Apro il treno…</p>
+    </header>
+
+    <section id="lobby">
+      <div id="qr"></div>
+      <div>
+        <p>Inquadra il QR con il telefono.</p>
+        <p class="code" id="code">····</p>
+        <p><a id="join" target="_blank" rel="noopener"></a></p>
+        <ul id="players"></ul>
+      </div>
+    </section>
+
+    <canvas id="train" width="1600" height="520" hidden></canvas>
+
+    <section id="board" hidden>
+      <h2>Bacheca <small id="pincount"></small></h2>
+      <ol id="pins"></ol>
+    </section>
+
+    <section id="verdict" hidden></section>
+
+    <footer>
+      <button id="start" disabled>Inizia</button>
+      <button id="vote" hidden>Passa all'accusa</button>
+      <button id="again" hidden>Nuova partita</button>
+    </footer>
+
+    <script src="lib/peerjs.min.js"></script>
+    <script src="lib/qrcode.js"></script>
+    <script type="module" src="tv.js"></script>
+  </body>
+</html>

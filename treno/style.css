@@ -1,0 +1,140 @@
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  padding: 16px;
+  background: #0b0f17;
+  color: #e8e4d8;
+  font-family: ui-monospace, Consolas, monospace;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+  background: #1b2333;
+  border: 2px solid #56607a;
+  border-radius: 10px;
+  padding: 14px 18px;
+}
+button:disabled {
+  opacity: 0.35;
+}
+
+.tv {
+  text-align: center;
+  font-size: 1.2rem;
+}
+.tv h1 {
+  margin: 0;
+  letter-spacing: 0.2em;
+}
+.tv canvas {
+  width: 100%;
+  max-height: 48vh;
+  object-fit: contain;
+}
+#lobby {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 48px;
+}
+#qr svg {
+  background: #fff;
+  border-radius: 12px;
+}
+.code {
+  font-size: 4rem;
+  letter-spacing: 0.3em;
+  margin: 0;
+}
+#lobby a {
+  color: #8ab4f8;
+  font-size: 0.8rem;
+  word-break: break-all;
+}
+#players {
+  list-style: none;
+  padding: 0;
+}
+#board,
+#verdict {
+  max-width: 1100px;
+  margin: auto;
+}
+#pins {
+  text-align: left;
+  font-size: 1rem;
+}
+.solution {
+  color: #e9d8a6;
+}
+
+.phone {
+  max-width: 440px;
+  margin: auto;
+  text-align: center;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.phone #status {
+  border-bottom: 4px solid var(--me, #56607a);
+  padding-bottom: 8px;
+}
+.phone form,
+.phone section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.phone input {
+  text-align: center;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.arrows {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.arrows button {
+  font-size: 2.5rem;
+  padding: 30px 0;
+  touch-action: none;
+}
+#near {
+  min-height: 2.6em;
+  margin: 0;
+}
+.phone ul {
+  list-style: none;
+  padding: 0;
+}
+.phone li button {
+  width: 100%;
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+}
+.chosen {
+  border-color: var(--me);
+  background: #33405e;
+}
+dialog {
+  max-width: 90vw;
+  background: #f1e9d2;
+  color: #1d1a14;
+  border: 0;
+  border-radius: 12px;
+  font-size: 1.15rem;
+}
+#timer {
+  font-size: 0.85rem;
+  opacity: 0.6;
+}
