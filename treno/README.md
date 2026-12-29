@@ -11,7 +11,9 @@ In scena ci sono solo i giocatori: le testimonianze sono sparse tra treno e staz
 
 Le chiavi trovate valgono per tutto il gruppo. Alcune cose richiedono più persone insieme (da soli si riesce comunque a finire, per provare).
 
-Per provarlo in locale: `python3 -m http.server` nella cartella `treno/`, poi apri l'indirizzo di rete del PC (non `localhost`, altrimenti il QR non funziona dai telefoni).
+Per provarlo in locale: `python3 -m http.server` nella radice del repository, poi apri `/treno/` sull'indirizzo di rete del PC (non `localhost`, altrimenti il QR non funziona dai telefoni).
+
+La TV suona in ordine casuale i brani di `../thesnowremember/music/` (non sono duplicati): l'elenco è quello di `The Snow Remembers.html`, quindi dopo averne aggiunti basta **Aggiorna musica**. Se il browser blocca l'avvio automatico, la musica parte al primo clic o tasto; in basso si può spegnere.
 
 I telefoni si collegano alla TV con PeerJS (WebRTC) tramite il suo server pubblico: serve internet. Alcune reti (ospiti, aziendali) possono bloccare il collegamento. Se ricarichi la pagina della TV la partita riparte da zero.
 

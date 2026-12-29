@@ -2,8 +2,10 @@
 import * as D from "./data.js";
 import * as G from "./game.js";
 import { draw } from "./scene.js";
+import { startMusic } from "./music.js";
 
 const $ = (id) => document.getElementById(id);
+startMusic($("music"));
 const el = (tag, text, cls) => {
   const node = document.createElement(tag);
   node.textContent = text;
