@@ -19,7 +19,11 @@ export const AREAS = [
   { box: [4.4, 6.6, -7.4, -5.8], door: "bagagliaio" },
   { box: [-11.9, -10.1, -4.6, -3.2] }, // discesa dal vagone letti
   { box: [-0.9, 0.9, -4.6, -3.2] }, // discesa dal ristorante
-  { box: [-17, 17, -3.4, 1.4] }, // banchina
+  { box: [-17, 27, -3.4, 1.4] }, // banchina
+  { box: [17.4, 26.6, -8.6, -4.4] }, // vagone postale
+  { box: [21.1, 22.9, -4.6, -3.2] },
+  { box: [17.4, 26.6, 2.6, 7.6] }, // deposito merci
+  { box: [21.1, 22.9, 1.2, 2.8] },
   { box: [-15.6, -6.4, 2.6, 7.6] }, // sala d'attesa
   { box: [-4.6, 4.6, 2.6, 7.6] }, // biglietteria
   { box: [6.4, 15.6, 2.6, 7.6] }, // cabina segnali
@@ -35,6 +39,8 @@ export const PLACES = [
   { name: "SALA D'ATTESA", x: -11, z: 8 },
   { name: "BIGLIETTERIA", x: 0, z: 8 },
   { name: "CABINA SEGNALI", x: 11, z: 8 },
+  { name: "VAGONE POSTALE", x: 22, z: -9 },
+  { name: "DEPOSITO MERCI", x: 22, z: 8 },
 ];
 
 /*
@@ -87,11 +93,11 @@ export const SPOTS = [
     note: "Cena del senatore: brodo, trota, strudel.",
   },
   {
-    id: "aldo",
+    id: "vassoio",
     x: 2.8,
     z: -8,
-    title: "Aldo, il cameriere",
-    text: "«Alle 23:20 gli ho portato il tè: era vivo. Sì, gli dovevo dei soldi... ma io chiavi di servizio non ne ho.»",
+    title: "Il vassoio del tè di Aldo",
+    text: "Sotto la teiera, la deposizione del cameriere: «Alle 23:20 gli ho portato il tè: era vivo. Sì, gli dovevo dei soldi... ma io chiavi di servizio non ne ho. Aldo»",
     note: "Aldo: tè alle 23:20, debiti col senatore, nessuna chiave.",
   },
   {
@@ -135,11 +141,11 @@ export const SPOTS = [
   },
   // Banchina
   {
-    id: "macchinista",
+    id: "diario",
     x: -15.8,
     z: -1.6,
-    title: "Il macchinista",
-    text: "Intirizzito: «Il controllore in locomotiva? Stanotte non si è visto nessuno.»",
+    title: "Il diario del macchinista",
+    text: "Accanto alla lanterna, scritto con le dita intirizzite: «Il controllore in locomotiva? Stanotte non si è visto nessuno.»",
     note: "Macchinista: in locomotiva non è salito nessuno.",
   },
   {
@@ -187,19 +193,19 @@ export const SPOTS = [
     note: "Partenze: 22:50→1713, 23:37→5062, 23:47→8240, 00:15→3306.",
   },
   {
-    id: "bruno",
+    id: "deposizione",
     x: -8,
     z: 3.8,
-    title: "Bruno, il controllore",
-    text: "Nervoso: «Alle undici e mezza? Ero... in locomotiva. Sì, tutto il tempo in locomotiva.»",
+    title: "La deposizione di Bruno",
+    text: "Sotto il berretto da controllore, un foglio pieno di cancellature: «Alle undici e mezza? Ero... in locomotiva. Sì, tutto il tempo in locomotiva.»",
     note: "Bruno dice che era in locomotiva.",
   },
   {
-    id: "ferri",
+    id: "lettera",
     x: -7.6,
     z: 6.8,
-    title: "L'avvocata Ferri",
-    text: "«Ho passato la serata al ristorante. Con chi? Preferisco non metterlo nei guai.»",
+    title: "La lettera dell'avvocata Ferri",
+    text: "Spunta da una borsa, con un'impronta di rossetto: «Ho passato la serata al ristorante. Con chi? Preferisco non metterlo nei guai.»",
     note: "Ferri: al ristorante con qualcuno che vuole proteggere.",
   },
   {
@@ -249,6 +255,98 @@ export const SPOTS = [
     text: "Ultimo messaggio spedito: ore 23:12. Poi il nastro è bianco fino al mattino.",
     note: "Telegrafo: nessun messaggio dopo le 23:12.",
   },
+  // Indizi facoltativi: nessuno serve per aprire serrature, alcuni depistano.
+  {
+    id: "bottone",
+    x: -10.4,
+    z: -5,
+    title: "Un bottone nel corridoio",
+    text: "Un bottone d'ottone con la ruota alata delle Ferrovie, strappato con un pezzo di stoffa scura.",
+    note: "Vagone letti: un bottone di divisa ferroviaria, strappato.",
+  },
+  {
+    id: "sonnifero",
+    x: -13.4,
+    z: -5.2,
+    title: "Un flacone vuoto",
+    text: "Sonnifero. L'etichetta è grattata via: impossibile dire di chi fosse, né quando è stato vuotato.",
+    note: "Vagone letti: un flacone di sonnifero vuoto, senza nome.",
+  },
+  {
+    id: "grembiule",
+    x: -4.2,
+    z: -6.4,
+    title: "Il grembiule di Aldo",
+    text: "Nella tasca un biglietto di sola andata per Borgo, comprato stamattina. Il treno delle 23:47.",
+    note: "Aldo aveva un biglietto di sola andata per Borgo.",
+  },
+  {
+    id: "guanto",
+    x: 9.6,
+    z: -2.4,
+    title: "Un guanto nella neve",
+    text: "Un guanto nero, da uomo, mezzo sepolto. Ne portano di uguali ferrovieri, camerieri e mezzo vagone.",
+    note: "Banchina: un guanto nero da uomo.",
+  },
+  {
+    id: "pendolo",
+    x: 6,
+    z: 0.6,
+    title: "L'orologio della stazione",
+    text: "Una targa: «Regolato ogni sera col segnale orario». Di questo orologio ci si può fidare; degli altri, chissà.",
+    note: "L'orologio di stazione è regolato ogni sera: è preciso.",
+  },
+  // Vagone postale
+  {
+    id: "telegramma",
+    x: 19.2,
+    z: -8.1,
+    title: "Un telegramma mai consegnato",
+    text: "Spedito nel pomeriggio: «VITTORIO SO CHE LEI SARÀ SU QUEL TRENO STOP SCEGLI O LEI O ME STOP CLARA».",
+    note: "Clara, la moglie, sapeva che «lei» sarebbe stata sul treno.",
+  },
+  {
+    id: "fotografia",
+    x: 24.4,
+    z: -8.1,
+    title: "Una vecchia fotografia",
+    text: "Da un pacco sfondato, indirizzato al senatore: lui giovane, abbracciato all'avvocata Ferri. Sul retro: «Alla mia L., per sempre. V.»",
+    note: "Il senatore e l'avvocata Ferri si sono amati.",
+  },
+  // Deposito merci
+  {
+    id: "orme",
+    x: 19,
+    z: 3.6,
+    title: "Orme nella polvere",
+    text: "Due paia di scarpe, uno grande e uno piccolo col tacco. Sono entrate e uscite, ma chissà in quale giorno.",
+    note: "Deposito: orme di un uomo e di una donna.",
+  },
+  {
+    id: "mozzicone",
+    x: 24.6,
+    z: 3.6,
+    title: "Un mozzicone di sigaro",
+    text: "Un sigaro da pochi soldi, freddo e rinsecchito. È lì da settimane.",
+    note: "Deposito: un vecchio mozzicone di sigaro.",
+  },
+  {
+    id: "braciere",
+    x: 25,
+    z: 6.4,
+    title: "Lettere nel braciere",
+    text: "Carta bruciata a metà: «...domani parlerò, e dopo non potremo più vederci. Non dirlo a nessuno, L. ...»",
+    note: "Lettera bruciata: «domani parlerò, non potremo più vederci».",
+  },
+  {
+    id: "carrello",
+    x: 20.4,
+    z: 6,
+    title: "Il carrello sul binario morto",
+    together: 2,
+    text: "Spinto il carrello, sotto c'è una busta mai spedita: «Vittorio, tra noi è finita da vent'anni. Stasera ho altro per la testa: c'è chi mi aspetta. L.»",
+    note: "Ferri al senatore: «è finita da vent'anni».",
+  },
 ];
 
 // Il pensiero del detective cambia man mano che il gruppo avanza.
@@ -292,7 +390,7 @@ export const PROOFS = [
 ];
 export const PROOF = 2;
 export const SOLUTION =
-  "Il senatore muore alle 23:37. Solo Bruno e Neri potevano chiuderlo dentro. Bruno mentiva perché giocava a carte con Ferri. Neri diceva di telegrafare, ma il nastro tace dalle 23:12: stava uccidendo l'uomo che voleva denunciare i suoi biglietti falsi.";
+  "Il senatore muore alle 23:37. Solo Bruno e Neri potevano chiuderlo dentro. Bruno mentiva perché giocava a carte con Ferri. Neri diceva di telegrafare, ma il nastro tace dalle 23:12: stava uccidendo l'uomo che voleva denunciare i suoi biglietti falsi. L'amore tra il senatore e Ferri era finito da vent'anni: non c'entrava.";
 
 export const COLORS = [
   "#ff6b6b",

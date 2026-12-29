@@ -1,5 +1,6 @@
 // Filtro ASCII di The Snow Remembers (thesnowremember/src/render.ts), con gli stessi valori.
-// Unica differenza: neve e foschia cadono solo sullo sfondo, fuori dal treno in sezione.
+// Differenze: neve e foschia cadono solo sullo sfondo, fuori dal treno in sezione,
+// e i caratteri sono più piccoli, per gli schermi molto grandi.
 import * as T from "./lib/three.min.js";
 
 const SET = " .:;-~=+!*trox%#MW@";
@@ -87,7 +88,7 @@ export function asciiFilter(renderer) {
     resize(width, height) {
       renderer.setSize(width, height, false);
       u.res.value.set(width, height);
-      u.cell.value = Math.max(5, Math.round(width / 300));
+      u.cell.value = Math.max(5, Math.round(width / 420));
       target.setSize(Math.ceil(width * 0.8), Math.ceil(height * 0.8));
     },
     render(scene, camera, time) {
