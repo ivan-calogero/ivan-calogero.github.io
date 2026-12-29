@@ -112,7 +112,35 @@ button:disabled {
   padding: 1.5em 2em;
   text-align: center;
 }
+/* Lobby e introduzione: nero pieno, la scena non si vede ancora. */
+.tv.dark {
+  background: #000;
+}
+.tv.dark canvas {
+  visibility: hidden;
+}
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-content: center;
+  background: #000;
+}
+#story {
+  width: min(40em, 90vw);
+  height: 90vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  line-height: 1.45;
+  font-size: 2.2vh;
+}
+#story::after {
+  content: "_";
+  color: #e9d8a6;
+}
 #lobby {
+  background: #000;
   display: flex;
   align-items: center;
   gap: 2em;
