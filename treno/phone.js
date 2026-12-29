@@ -72,6 +72,7 @@ function receive(msg) {
   say(
     {
       lobby: `Sei il passeggero ${msg.n}. Guarda la TV.`,
+      intro: "Guarda la TV.",
       play: `Passeggero ${msg.n} · ${msg.name}`,
       vote: "Rispondi a entrambe le domande.",
       end: "Guarda la TV.",

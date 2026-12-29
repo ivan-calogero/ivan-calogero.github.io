@@ -9,6 +9,23 @@ export const SPEED = 4.5;
 // Rotazione della camera: serve sia alla grafica sia al joystick.
 export const AZIMUTH = 0.3;
 
+// Scritta a macchina sulla TV prima di giocare. Niente orari: sono enigmi.
+export const INTRO = `La neve cadeva come una cattiva notizia: piano, e senza nessuna intenzione di andarsene.
+
+Il notturno si è arreso in una stazione dimenticata da Dio e dall'orario ferroviario. Binari sepolti, un lampione con la tosse, un caffè che sapeva di rimpianto.
+
+A bordo viaggiava il senatore Vittorio. Uno di quegli uomini che sorridono sui manifesti e dormono con la porta chiusa. Stanotte qualcuno gliel'ha chiusa da fuori.
+
+Poi la luce è saltata. Tredici minuti di buio. Abbastanza per un bacio, per una mano di carte, per un omicidio.
+
+Aldo, il cameriere: più debiti che mance. L'avvocata Ferri: rossetto rosso e segreti dello stesso colore. Bruno, il controllore: suda anche sotto zero. Neri, il capostazione: preciso come un orologio. E stanotte gli orologi mentono.
+
+Le slitte hanno portato tutti giù in paese. Di loro restano le parole, le cose e le bugie.
+
+E restate voi. Abbastanza insonni, o abbastanza stupidi, da ficcare il naso.
+
+Lo spazzaneve arriva tra quarantacinque minuti. Poi il treno riparte. E l'assassino con lui.`;
+
 // Zone calpestabili [x1, x2, z1, z2]. Devono sovrapporsi per poter passare.
 // Quelle con "door" restano chiuse finché l'enigma corrispondente non è risolto.
 export const AREAS = [

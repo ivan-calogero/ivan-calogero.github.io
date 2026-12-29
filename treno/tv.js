@@ -3,6 +3,7 @@ import * as D from "./data.js";
 import * as G from "./game.js";
 import { draw } from "./scene.js";
 import { startMusic } from "./music.js";
+import { playIntro } from "./intro.js";
 
 const $ = (id) => document.getElementById(id);
 startMusic($("music"));
@@ -183,11 +184,26 @@ function reveal() {
   refresh();
 }
 
-$("start").onclick = () => {
+let skipIntro;
+// Il tempo della partita parte solo a introduzione finita.
+function begin() {
   phase = "play";
   deadline = Date.now() + D.MINUTES * 60000;
   refresh();
+}
+$("start").onclick = () => {
+  phase = "intro";
+  refresh();
+  skipIntro = playIntro($("story"), D.INTRO, begin);
 };
+$("skip").onclick = () => skipIntro();
+addEventListener("keydown", (e) => {
+  if (phase !== "intro" || e.repeat) return;
+  if (["Space", "Enter", "Escape"].includes(e.code)) {
+    e.preventDefault();
+    skipIntro();
+  }
+});
 $("vote").onclick = () => {
   phase = "vote";
   refresh();
@@ -206,8 +222,11 @@ $("again").onclick = () => {
 
 // Aggiorna i pannelli della TV.
 function refresh() {
+  const dark = phase === "lobby" || phase === "intro";
+  document.body.classList.toggle("dark", dark);
   $("lobby").hidden = phase !== "lobby";
-  $("hud").hidden = phase === "lobby";
+  $("intro").hidden = $("skip").hidden = phase !== "intro";
+  $("hud").hidden = dark;
   $("thought").hidden = phase !== "play" && phase !== "vote";
   $("verdict").hidden = phase !== "end";
   $("start").hidden = phase !== "lobby";
@@ -297,7 +316,8 @@ function frame(now) {
       if (count)
         waiting.push({ spot, text: `SERVONO ${count}/${G.needed(spot, online().length)}` });
     }
-  draw(game, [...players.values()], waiting, now);
+  if (phase !== "lobby" && phase !== "intro")
+    draw(game, [...players.values()], waiting, now);
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

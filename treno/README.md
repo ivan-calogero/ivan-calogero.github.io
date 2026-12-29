@@ -4,7 +4,7 @@ Escape room di gruppo: la TV mostra treno e stazione in vista isometrica, ogni t
 
 1. Apri `index.html` sul PC collegato alla TV (dal sito: `/treno/`).
 2. Ognuno inquadra il QR, scrive il nome e sale.
-3. **Inizia**: avete 45 minuti. Muovetevi col joystick, esaminate, inserite i codici dal telefono.
+3. **Inizia**: parte l'introduzione scritta a macchina (si salta con Spazio, Invio o Esc), poi avete 45 minuti. Muovetevi col joystick, esaminate, inserite i codici dal telefono.
 4. Alla fine (o con **Passa all'accusa**) votate colpevole e prova.
 
 In scena ci sono solo i giocatori: le testimonianze sono sparse tra treno e stazione (biglietti, diari, lettere). La vista è pensata per uno schermo molto grande. Vagone postale, deposito merci e altri punti della mappa nascondono indizi facoltativi (alcuni depistano); in fondo a `data.js` sono raggruppati, così è facile toglierne.
