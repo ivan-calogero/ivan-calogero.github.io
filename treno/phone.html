@@ -21,10 +21,7 @@
 
     <section id="pad" hidden>
       <p id="near"></p>
-      <div class="arrows">
-        <button id="left" aria-label="Sinistra">◀</button>
-        <button id="right" aria-label="Destra">▶</button>
-      </div>
+      <div id="stick" aria-label="Joystick"><span id="knob"></span></div>
       <button id="act">🔍 Esamina</button>
       <button id="pin">📌 Appendi l'ultimo indizio</button>
       <ul id="pins"></ul>
@@ -35,7 +32,13 @@
     <dialog id="clue">
       <h2 id="title"></h2>
       <p id="text"></p>
+      <form id="lock" hidden>
+        <input id="digits" inputmode="numeric" autocomplete="off" />
+        <button>Apri</button>
+        <p id="wrong"></p>
+      </form>
       <p id="timer"></p>
+      <button id="close" type="button">Chiudi</button>
     </dialog>
 
     <script src="lib/peerjs.min.js"></script>

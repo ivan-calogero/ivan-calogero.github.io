@@ -8,32 +8,38 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body class="tv">
+    <canvas id="world"></canvas>
+    <canvas id="labels"></canvas>
+
     <header>
       <h1>TREDICI MINUTI AL BUIO</h1>
-      <p id="status">Apro il treno…</p>
+      <p id="thought" hidden></p>
     </header>
 
-    <section id="lobby">
+    <section id="lobby" class="panel">
       <div id="qr"></div>
       <div>
-        <p>Inquadra il QR con il telefono.</p>
+        <p id="hello">Apro il treno…</p>
         <p class="code" id="code">····</p>
         <p><a id="join" target="_blank" rel="noopener"></a></p>
         <ul id="players"></ul>
       </div>
     </section>
 
-    <div id="train" hidden>
-      <canvas id="world"></canvas>
-      <canvas id="labels"></canvas>
+    <div id="hud" hidden>
+      <aside id="side">
+        <p id="clock"></p>
+        <ul id="team"></ul>
+        <ul id="keys"></ul>
+      </aside>
+      <aside id="board">
+        <h2>Bacheca <small id="pincount"></small></h2>
+        <ol id="pins"></ol>
+      </aside>
     </div>
 
-    <section id="board" hidden>
-      <h2>Bacheca <small id="pincount"></small></h2>
-      <ol id="pins"></ol>
-    </section>
-
-    <section id="verdict" hidden></section>
+    <p id="news" hidden></p>
+    <section id="verdict" class="panel" hidden></section>
 
     <footer>
       <button id="start" disabled>Inizia</button>

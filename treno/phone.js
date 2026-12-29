@@ -1,7 +1,7 @@
 import { PEER_PREFIX, peerOptions } from "./data.js";
 
 const $ = (id) => document.getElementById(id);
-let peer, conn, room, name, countdown, retry;
+let peer, conn, room, name, countdown, retry, lockId;
 
 let id = sessionStorage.getItem("treno-id");
 if (!id) {
@@ -44,6 +44,14 @@ $("join").onsubmit = (e) => {
   connect();
 };
 
+function button(text, chosen, onclick) {
+  const b = document.createElement("button");
+  b.textContent = text;
+  b.className = chosen ? "chosen" : "";
+  b.onclick = onclick;
+  return b;
+}
+
 function receive(msg) {
   if (msg.t === "full") {
     say("Il treno è pieno.");
@@ -51,6 +59,11 @@ function receive(msg) {
     return peer.destroy();
   }
   if (msg.t === "clue") return showClue(msg);
+  if (msg.t === "wrong") {
+    $("wrong").textContent = msg.text;
+    $("digits").value = "";
+    return navigator.vibrate?.([80, 60, 80]);
+  }
   if (msg.t !== "state") return;
   $("join").hidden = true;
   $("pad").hidden = msg.phase !== "play";
@@ -60,11 +73,14 @@ function receive(msg) {
     {
       lobby: `Sei il passeggero ${msg.n}. Guarda la TV.`,
       play: `Passeggero ${msg.n} · ${msg.name}`,
-      vote: "Chi ha ucciso il senatore?",
+      vote: "Rispondi a entrambe le domande.",
       end: "Guarda la TV.",
     }[msg.phase],
   );
-  if (msg.phase !== "play" && $("clue").open) closeClue();
+  if (msg.phase !== "play") {
+    stop();
+    if ($("clue").open) closeClue();
+  }
   $("near").textContent = msg.near
     ? msg.near + (msg.together > 1 ? ` · premete in ${msg.together}` : "")
     : "Cammina fino a un oggetto.";
@@ -74,21 +90,23 @@ function receive(msg) {
   $("pins").replaceChildren(
     ...msg.pins.map((p) => {
       const li = document.createElement("li");
-      const button = document.createElement("button");
-      button.textContent = "✕ " + p.title;
-      button.onclick = () => send({ t: "unpin", id: p.id });
-      li.append(button);
+      li.append(button("✕ " + p.title, false, () => send({ t: "unpin", id: p.id })));
       return li;
     }),
   );
+  const question = (title, kind, options) => {
+    const heading = document.createElement("h2");
+    heading.textContent = title;
+    return [
+      heading,
+      ...options.map((text, i) =>
+        button(text, msg.vote[kind] === i, () => send({ t: "vote", kind, i })),
+      ),
+    ];
+  };
   $("ballot").replaceChildren(
-    ...msg.suspects.map((s, i) => {
-      const button = document.createElement("button");
-      button.textContent = s;
-      button.className = msg.vote === i ? "chosen" : "";
-      button.onclick = () => send({ t: "vote", i });
-      return button;
-    }),
+    ...question("Chi ha ucciso?", "who", msg.suspects),
+    ...question("Cosa lo smentisce?", "proof", msg.proofs),
   );
 }
 
@@ -97,38 +115,73 @@ function closeClue() {
   $("clue").close();
 }
 
-function showClue({ title, text, seconds }) {
+function showClue({ id, title, text, digits, seconds }) {
   clearInterval(countdown);
+  stop();
+  lockId = id;
   $("title").textContent = title;
   $("text").textContent = text;
-  $("timer").textContent = `Sparisce tra ${seconds} s`;
+  $("lock").hidden = !digits;
+  $("digits").value = "";
+  $("digits").maxLength = digits;
+  $("digits").placeholder = "•".repeat(digits);
+  $("wrong").textContent = "";
+  const tick = () => ($("timer").textContent = `Sparisce tra ${seconds} s`);
+  $("timer").textContent = "";
+  if (seconds) {
+    tick();
+    countdown = setInterval(() => {
+      if (--seconds <= 0) return closeClue();
+      tick();
+    }, 1000);
+  }
   if (!$("clue").open) $("clue").showModal();
-  countdown = setInterval(() => {
-    if (--seconds <= 0) return closeClue();
-    $("timer").textContent = `Sparisce tra ${seconds} s`;
-  }, 1000);
   navigator.vibrate?.(60);
 }
-$("clue").onclick = closeClue;
+$("close").onclick = closeClue;
+$("lock").onsubmit = (e) => {
+  e.preventDefault();
+  send({ t: "code", id: lockId, code: $("digits").value });
+};
 
-// Frecce: si cammina finché si tiene premuto.
-for (const [key, d] of [
-  ["left", -1],
-  ["right", 1],
-]) {
-  const button = $(key);
-  button.onpointerdown = (e) => {
-    button.setPointerCapture(e.pointerId);
-    send({ t: "dir", d });
-  };
-  button.onpointerup = button.onpointercancel = () => send({ t: "dir", d: 0 });
-  button.oncontextmenu = (e) => e.preventDefault();
+// Joystick: si cammina finché il dito resta sul cerchio.
+let held = null;
+let last = "0,0";
+function steer(x, y) {
+  $("knob").style.transform = `translate(${x * 55}px, ${y * 55}px)`;
+  const msg = { t: "move", x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10 };
+  if (`${msg.x},${msg.y}` !== last) {
+    last = `${msg.x},${msg.y}`;
+    send(msg);
+  }
 }
+function stop() {
+  held = null;
+  steer(0, 0);
+}
+function drag(e) {
+  if (e.pointerId !== held) return;
+  const box = $("stick").getBoundingClientRect();
+  let x = (e.clientX - box.x - box.width / 2) / (box.width / 3);
+  let y = (e.clientY - box.y - box.height / 2) / (box.height / 3);
+  const length = Math.hypot(x, y);
+  if (length < 0.25) return steer(0, 0);
+  steer(x / length, y / length);
+}
+$("stick").onpointerdown = (e) => {
+  held = e.pointerId;
+  $("stick").setPointerCapture(e.pointerId);
+  drag(e);
+};
+$("stick").onpointermove = drag;
+$("stick").onpointerup = $("stick").onpointercancel = stop;
+$("stick").oncontextmenu = (e) => e.preventDefault();
+
 $("act").onclick = () => send({ t: "act" });
 $("pin").onclick = () => send({ t: "pin" });
 
 setInterval(() => send({ t: "ping" }), 2000);
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden) send({ t: "dir", d: 0 });
+  if (document.hidden) stop();
   else if (room && !conn?.open) connect();
 });
