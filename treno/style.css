@@ -26,7 +26,7 @@ button:disabled {
 /* TV: scena a tutto schermo, scritte negli angoli. */
 .tv {
   overflow: hidden;
-  font-size: clamp(12px, 1vw, 22px);
+  font-size: clamp(12px, 1vw, 40px);
 }
 .tv canvas {
   position: fixed;
@@ -120,11 +120,13 @@ button:disabled {
   max-width: 92vw;
 }
 #verdict {
-  width: min(900px, 90vw);
+  width: min(36em, 90vw);
   font-size: 1.3em;
 }
 #qr svg {
   display: block;
+  width: 14em;
+  height: auto;
   background: #fff;
   border-radius: 12px;
 }

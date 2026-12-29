@@ -7,6 +7,8 @@ Escape room di gruppo: la TV mostra treno e stazione in vista isometrica, ogni t
 3. **Inizia**: avete 45 minuti. Muovetevi col joystick, esaminate, inserite i codici dal telefono.
 4. Alla fine (o con **Passa all'accusa**) votate colpevole e prova.
 
+In scena ci sono solo i giocatori: le testimonianze sono sparse tra treno e stazione (biglietti, diari, lettere). La vista è pensata per uno schermo molto grande. Vagone postale, deposito merci e altri punti della mappa nascondono indizi facoltativi (alcuni depistano); in fondo a `data.js` sono raggruppati, così è facile toglierne.
+
 Le chiavi trovate valgono per tutto il gruppo. Alcune cose richiedono più persone insieme (da soli si riesce comunque a finire, per provare).
 
 Per provarlo in locale: `python3 -m http.server` nella cartella `treno/`, poi apri l'indirizzo di rete del PC (non `localhost`, altrimenti il QR non funziona dai telefoni).

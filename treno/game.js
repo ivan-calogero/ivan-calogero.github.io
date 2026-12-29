@@ -76,7 +76,8 @@ export function examine(game, p, players, now) {
   const alone = { to: [p], spot };
   if (spot.lock?.pair) {
     if (!game.keys.has(spot.lock.need)) return { ...alone, locked: true };
-    game.pressing.set(p.id, { spot: spot.id, at: now });
+    // La chiave include la leva: chi gioca da solo non sovrascrive la prima tirata.
+    game.pressing.set(`${p.id}:${spot.id}`, { spot: spot.id, at: now });
     const other = D.SPOTS.find((s) => s !== spot && s.lock?.pair === spot.lock.pair);
     // Da soli si ha il tempo di correre da una leva all'altra.
     const window = players.length > 1 ? COOP_MS : 60000;

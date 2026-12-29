@@ -3,6 +3,11 @@ import * as T from "./lib/three.min.js";
 import { asciiFilter } from "./ascii.js";
 import * as D from "./data.js";
 
+// Pensata per schermi molto grandi: poco margine attorno e oggetti piccoli.
+const MARGIN = 1.03;
+const PROP_SCALE = 1.1;
+const FIGURE_SCALE = 1.15;
+
 const world = document.getElementById("world");
 const labels = document.getElementById("labels");
 const ctx = labels.getContext("2d");
@@ -68,7 +73,7 @@ function car(c, door) {
 
 function room(c, label) {
   box(c, -0.02, 5.1, 10, 0.16, 5.6, label);
-  wall(c - 5, c + 5, 2.3, 1.1, 135, c === 11 ? 11 : c === -11 ? -11 : 0);
+  wall(c - 5, c + 5, 2.3, 1.1, 135, c);
   wall(c - 5, c + 5, 8, 0.4, 135);
   for (const side of [-1, 1]) box(c + side * 5.1, 0.55, 5.1, 0.2, 1.1, 5.8, 120);
 }
@@ -88,12 +93,13 @@ function lamp(x, z) {
 }
 
 function scenery() {
-  box(0, -0.45, 0, 90, 0.5, 60, 28);
-  for (const z of [-5.2, -7.8]) box(0, -0.15, z, 60, 0.12, 0.2, 110);
+  box(0, -0.45, 0, 130, 0.5, 90, 28);
+  for (const z of [-5.2, -7.8]) box(0, -0.15, z, 90, 0.12, 0.2, 110);
   car(-11, -11);
   car(0, 0);
   car(11);
-  for (const x of [-5.5, 5.5]) box(x, 0.02, -6.6, 1.2, 0.12, 1.4, 130);
+  car(22, 22);
+  for (const x of [-5.5, 5.5, 16.5]) box(x, 0.02, -6.6, 1.2, 0.12, 1.4, 130);
   // Locomotiva in testa.
   shape(-18.2, 1, -6.6, 1.9, 3.4, 1.9, 90, tube).rotation.z = Math.PI / 2;
   box(-16.6, 1.4, -6.6, 0.9, 2.8, 2.6, 120);
@@ -101,9 +107,9 @@ function scenery() {
   for (let i = 0; i < 3; i++)
     shape(-18.6 + i * 0.9, 3.6 + i * 0.5, -6.6, 0.7 + i * 0.3, 0.6 + i * 0.2, 0.7, 210 - i * 40, ball);
   // Banchina.
-  box(0, -0.12, -1, 34, 0.2, 5, 62);
-  for (let x = -16; x <= 16; x += 2) box(x, 0, -1, 0.06, 0.02, 4.8, 25);
-  for (const x of [-7.5, 7.5]) lamp(x, -3);
+  box(5, -0.12, -1, 44, 0.2, 5, 62);
+  for (let x = -16; x <= 26; x += 2) box(x, 0, -1, 0.06, 0.02, 4.8, 25);
+  for (const x of [-7.5, 7.5, 18.5]) lamp(x, -3);
   for (const x of [-4, 4]) {
     box(x, 0.45, -2.9, 1.8, 0.14, 0.6, 160);
     box(x, 0.8, -3.15, 1.8, 0.4, 0.1, 140);
@@ -112,8 +118,21 @@ function scenery() {
   room(-11, 42);
   room(0, 48);
   room(11, 36);
+  room(22, 30);
+  // Binario morto del deposito, con scaffale di casse.
+  for (const z of [5.5, 6.5]) box(22, 0.08, z, 9.6, 0.06, 0.12, 120);
+  for (let x = 18; x <= 26; x++) box(x, 0.07, 6, 0.25, 0.04, 1.5, 55);
+  for (const [x, z, s] of [[18, 7.3, 0.8], [23, 7.3, 0.9], [26.1, 4.8, 0.7]]) box(x, s / 2, z, s, s, s, 105);
+  // Vagone postale: casellario e sacchi.
+  for (let x = 20.8; x <= 23; x += 0.55)
+    for (const y of [1.1, 1.65, 2.2]) box(x, y, -8.8, 0.45, 0.4, 0.2, 190);
+  for (const [x, z] of [[18.2, -5.2], [19, -4.9], [25.8, -5.4], [25.4, -4.9]])
+    shape(x, 0.4, z, 0.85, 0.85, 0.85, 145, ball);
   for (const x of [-5.5, 5.5]) tree(x, 5.5, 1.2);
-  for (const [x, z, s] of [[-18, 2, 1.3], [-17.5, 6.5, 1], [18, 3, 1.1], [17.6, 7, 1.4], [18, -8, 1.2], [-5.5, 9, 0.8], [5.5, 2.8, 0.7]])
+  for (const [x, z, s] of [[-18, 2, 1.3], [-17.5, 6.5, 1], [28.5, 3, 1.1], [28.2, 7, 1.4], [28.8, -8, 1.2], [-5.5, 9, 0.8], [5.5, 2.8, 0.7]])
+    tree(x, z, s);
+  // Bosco sui margini, visibile con l'inquadratura più larga.
+  for (const [x, z, s] of [[-21, -2, 1.1], [-20, -12, 1.4], [-13, -12.5, 1], [-4, -13, 1.3], [7, -12, 1.1], [15, -13, 1.5], [24, -12, 1.2], [31, -3, 1.2], [22, 11, 1.3], [13, 12, 1], [3, 12.5, 1.4], [-9, 12, 1.1], [-20, 11, 1.5]])
     tree(x, z, s);
   // Vagone letti: cuccette.
   for (const x of [-14.6, -8.9, -12.1]) {
@@ -159,31 +178,24 @@ function scenery() {
   }
   box(8, 0.35, 4, 1, 0.7, 1, 130);
   // Semaforo.
-  post(16.6, 2, 1, 0.2, 4, 160);
-  box(16.6, 4.1, 1, 0.6, 1, 0.4, 70);
-  shape(16.6, 4.3, 1.25, 0.3, 0.3, 0.1, 255, ball);
+  post(27.6, 2, 1, 0.2, 4, 160);
+  box(27.6, 4.1, 1, 0.6, 1, 0.4, 70);
+  shape(27.6, 4.3, 1.25, 0.3, 0.3, 0.1, 255, ball);
 }
 
-function figure(coat, hat = true) {
+// Le sagome sono solo quelle dei giocatori.
+function figure(coat) {
   const group = new T.Group();
   const part = (x, y, z, w, h, d, v, g) => shape(x, y, z, w, h, d, v, g, group);
   group.userData.legs = [-0.18, 0.18].map((x) => part(x, 0.4, 0, 0.22, 0.8, 0.25, 190));
   part(0, 1.2, 0, 0.72, 0.95, 0.5, coat);
   for (const x of [-0.5, 0.5]) part(x, 1.2, 0, 0.18, 0.85, 0.2, 210);
   part(0, 1.94, 0, 0.58, 0.58, 0.58, 255, ball);
-  if (hat) {
-    part(0, 2.2, 0, 0.95, 0.1, 0.95, 120, tube);
-    part(0, 2.42, 0, 0.52, 0.36, 0.52, 120, tube);
-  }
-  group.scale.setScalar(1.35);
+  part(0, 2.2, 0, 0.95, 0.1, 0.95, 120, tube);
+  part(0, 2.42, 0, 0.52, 0.36, 0.52, 120, tube);
+  group.scale.setScalar(FIGURE_SCALE);
   scene.add(group);
   return group;
-}
-
-function npc(x, z, coat, hat) {
-  const body = figure(coat, hat);
-  body.position.set(x, 0, z);
-  return body;
 }
 
 // Un modello per ogni oggetto esaminabile (le porte hanno il loro pannello).
@@ -214,7 +226,14 @@ const props = {
     box(x, 1.14, z, 2.35, 0.1, 0.8, 170);
     box(x, 1.24, z, 0.8, 0.12, 0.55, 250);
   },
-  aldo: ({ x, z }) => npc(x, z, 235, false),
+  vassoio({ x, z }) {
+    post(x, 0.45, z, 0.2, 0.9, 90);
+    post(x, 0.94, z, 1.4, 0.1, 170);
+    shape(x - 0.3, 1.22, z - 0.1, 0.5, 0.45, 0.5, 235, ball);
+    post(x - 0.3, 1.48, z - 0.1, 0.16, 0.1, 235);
+    post(x + 0.05, 1.1, z + 0.35, 0.2, 0.2, 245);
+    box(x + 0.35, 1.01, z, 0.55, 0.03, 0.75, 255).rotation.y = 0.3;
+  },
   carte({ x, z }) {
     for (let i = 0; i < 5; i++)
       box(x - 0.4 + i * 0.2, 0.9, z + (i % 2) * 0.25 - 0.1, 0.2, 0.03, 0.3, 255).rotation.y = i;
@@ -231,7 +250,13 @@ const props = {
     box(x, 1.55, z, 0.7, 0.12, 0.14, 255);
     for (const dx of [-0.3, 0.3]) box(x + dx, 1.4, z, 0.1, 0.24, 0.1, 255);
   },
-  macchinista: ({ x, z }) => npc(x, z, 130, true),
+  diario({ x, z }) {
+    box(x, 0.4, z, 1.2, 0.8, 0.9, 100);
+    box(x + 0.2, 0.86, z + 0.05, 0.65, 0.12, 0.7, 245);
+    post(x - 0.4, 0.9, z - 0.15, 0.4, 0.16, 70);
+    post(x - 0.4, 1.15, z - 0.15, 0.3, 0.35, 255);
+    post(x - 0.4, 1.38, z - 0.15, 0.4, 0.12, 70);
+  },
   neve({ x, z }) {
     shape(x, 0.05, z, 1.8, 0.55, 1.4, 220, ball);
     shape(x + 0.4, 0.33, z + 0.3, 0.12, 0.12, 0.12, 255, ball);
@@ -243,8 +268,19 @@ const props = {
     box(x, 1.8, z + 0.2, 2.6, 1.3, 0.12, 30);
     for (let i = 0; i < 4; i++) box(x, 2.25 - i * 0.3, z + 0.28, 2.2, 0.1, 0.03, 245);
   },
-  bruno: ({ x, z }) => npc(x, z, 90, true),
-  ferri: ({ x, z }) => npc(x, z, 200, true),
+  deposizione({ x, z }) {
+    post(x, 0.4, z, 0.2, 0.8, 90);
+    box(x, 0.84, z, 1.3, 0.1, 0.95, 130);
+    box(x + 0.25, 0.91, z + 0.05, 0.6, 0.03, 0.75, 250);
+    post(x - 0.3, 1.04, z - 0.1, 0.55, 0.3, 200);
+    box(x - 0.3, 0.93, z + 0.2, 0.55, 0.07, 0.25, 60);
+  },
+  lettera({ x, z }) {
+    box(x, 0.45, z, 1.1, 0.9, 0.55, 140);
+    for (const dx of [-0.25, 0.25]) box(x + dx, 1.02, z, 0.08, 0.25, 0.08, 200);
+    box(x, 1.16, z, 0.58, 0.08, 0.08, 200);
+    box(x + 0.15, 1.05, z + 0.2, 0.6, 0.5, 0.05, 255).rotation.z = -0.25;
+  },
   regolamento({ x, z }) {
     post(x, 0.6, z, 0.12, 1.2, 130);
     box(x, 1.65, z, 0.12, 1.4, 1.1, 240);
@@ -272,6 +308,65 @@ const props = {
     shape(x + 0.4, 1.3, z, 0.6, 0.15, 0.6, 245, tube).rotation.x = Math.PI / 2;
     box(x + 0.9, 0.7, z - 0.3, 0.1, 0.9, 0.3, 255);
   },
+  bottone({ x, z }) {
+    post(x, 0.12, z, 0.45, 0.12, 250);
+    box(x + 0.3, 0.07, z + 0.15, 0.4, 0.05, 0.3, 90);
+  },
+  sonnifero({ x, z }) {
+    post(x, 0.3, z, 0.35, 0.6, 210);
+    post(x, 0.67, z, 0.22, 0.14, 90);
+    post(x + 0.45, 0.1, z + 0.2, 0.22, 0.14, 90);
+  },
+  grembiule({ x, z }) {
+    post(x, 0.9, z, 0.12, 1.8, 130);
+    box(x + 0.1, 1.05, z, 0.12, 1.1, 0.8, 240);
+    box(x + 0.19, 0.95, z, 0.05, 0.25, 0.45, 110);
+  },
+  guanto({ x, z }) {
+    shape(x, 0.05, z, 1.2, 0.3, 1, 220, ball);
+    box(x, 0.25, z, 0.55, 0.14, 0.45, 40);
+    for (let i = 0; i < 4; i++) box(x - 0.2 + i * 0.13, 0.25, z - 0.35, 0.1, 0.12, 0.3, 40);
+  },
+  pendolo({ x, z }) {
+    post(x, 1.1, z, 0.16, 2.2, 150);
+    shape(x, 2.3, z, 0.95, 0.2, 0.95, 240, tube).rotation.x = Math.PI / 2;
+    box(x, 2.45, z + 0.14, 0.07, 0.34, 0.04, 15);
+    box(x + 0.13, 2.3, z + 0.14, 0.28, 0.07, 0.04, 15);
+  },
+  telegramma({ x, z }) {
+    box(x, 0.45, z, 1.5, 0.9, 0.75, 100);
+    box(x, 0.93, z, 0.85, 0.05, 0.55, 250);
+    for (const side of [-1, 1]) box(x + side * 0.2, 0.97, z, 0.5, 0.03, 0.06, 80).rotation.y = side * 0.55;
+  },
+  fotografia({ x, z }) {
+    box(x, 0.35, z, 1.2, 0.7, 0.9, 120);
+    box(x, 1.15, z, 0.9, 0.75, 0.1, 230);
+    for (const dx of [-0.17, 0.17]) shape(x + dx, 1.2, z + 0.08, 0.24, 0.3, 0.1, 40, ball);
+  },
+  orme({ x, z }) {
+    for (let i = 0; i < 4; i++) {
+      box(x - 0.3, 0.08, z - 0.75 + i * 0.5, 0.25, 0.03, 0.38, 200);
+      box(x + 0.3, 0.08, z - 0.55 + i * 0.5, 0.16, 0.03, 0.22, 200);
+    }
+  },
+  mozzicone({ x, z }) {
+    box(x, 0.3, z, 0.8, 0.6, 0.8, 100);
+    post(x, 0.64, z, 0.55, 0.08, 160);
+    box(x, 0.75, z, 0.5, 0.12, 0.14, 230).rotation.y = 0.6;
+  },
+  braciere({ x, z }) {
+    post(x, 0.45, z, 0.9, 0.9, 60);
+    for (const [dx, dz] of [[-0.2, 0], [0.15, -0.15], [0.1, 0.2]])
+      box(x + dx, 0.95, z + dz, 0.3, 0.04, 0.35, 250).rotation.set(0.3, dx * 4, 0.2);
+  },
+  carrello({ x, z }) {
+    box(x, 0.55, z, 1.9, 0.3, 1.3, 165);
+    for (const dx of [-0.65, 0.65])
+      for (const dz of [-0.5, 0.5])
+        shape(x + dx, 0.32, z + dz, 0.55, 0.15, 0.55, 90, tube).rotation.x = Math.PI / 2;
+    post(x, 1.1, z, 0.14, 0.8, 200);
+    box(x, 1.5, z, 1.2, 0.12, 0.14, 220);
+  },
 };
 
 function lever({ x, z }) {
@@ -282,7 +377,7 @@ function lever({ x, z }) {
 
 scenery();
 for (const s of D.SPOTS) {
-  // Oggetti un po' più grandi del vero, per leggerli dal divano.
+  // Oggetti appena più grandi del vero, per leggerli dal divano.
   const before = scene.children.length;
   props[s.id]?.(s);
   const model = new T.Group();
@@ -292,7 +387,7 @@ for (const s of D.SPOTS) {
     child.position.z -= s.z;
     model.add(child);
   }
-  model.scale.multiplyScalar(1.3);
+  model.scale.multiplyScalar(PROP_SCALE);
   scene.add(model);
 }
 
@@ -306,9 +401,9 @@ const doors = {
 // Neve che cade, solo all'aperto.
 const flakes = Array.from({ length: 260 }, () => {
   for (;;) {
-    const x = Math.random() * 44 - 22;
-    const z = Math.random() * 28 - 14;
-    const inside = Math.abs(x) < 16.5 && ((z < -3.5 && z > -9.5) || (z > 2 && z < 8.5));
+    const x = Math.random() * 62 - 27;
+    const z = Math.random() * 34 - 17;
+    const inside = x > -16.5 && x < 27 && ((z < -3.5 && z > -9.5) || (z > 2 && z < 8.5));
     if (!inside) return { x, z, y: Math.random() * 6, speed: 0.5 + Math.random() };
   }
 });
@@ -322,7 +417,7 @@ const moon = new T.DirectionalLight(0xffffff, 1.2);
 moon.position.set(-6, 22, 9);
 moon.castShadow = true;
 moon.shadow.mapSize.set(2048, 2048);
-Object.assign(moon.shadow.camera, { left: -26, right: 26, top: 22, bottom: -22 });
+Object.assign(moon.shadow.camera, { left: -32, right: 32, top: 22, bottom: -22 });
 scene.add(moon);
 for (const { x, z } of D.PLACES) {
   const light = new T.PointLight(0xffffff, 12, 9, 1.8);
@@ -341,28 +436,35 @@ camera.lookAt(0, 0, 0);
 camera.updateMatrixWorld();
 // Angoli di ciò che deve stare sempre sullo schermo.
 const corners = [];
-for (const x of [-20, 17])
-  for (const z of [-9.2, 8.2])
-    for (const y of [0, 2.8])
-      corners.push(new T.Vector3(x, y, z).applyMatrix4(camera.matrixWorldInverse));
+// Treno e stazione separati: un unico rettangolo lascerebbe vuoti i lati.
+for (const [x1, x2, z1, z2] of [[-19.6, 26.7, -9.2, -3.4], [-17, 27.2, -3.4, 8.2]])
+  for (const x of [x1, x2])
+    for (const z of [z1, z2])
+      for (const y of [0, 2.8])
+        corners.push(new T.Vector3(x, y, z).applyMatrix4(camera.matrixWorldInverse));
 
 let size = "";
+let width = 0;
+let height = 0;
 function resize() {
-  const width = world.clientWidth;
-  const height = world.clientHeight;
-  if (!width || !height || size === width + "x" + height) return;
-  size = width + "x" + height;
-  filter.resize(width, height);
-  labels.width = width;
-  labels.height = height;
+  // Fino a 2x: nitido anche sui 4K con l'interfaccia del sistema ingrandita.
+  const ratio = Math.min(2, devicePixelRatio || 1);
+  const key = `${world.clientWidth}x${world.clientHeight}x${ratio}`;
+  if (!world.clientWidth || !world.clientHeight || size === key) return;
+  size = key;
+  width = world.clientWidth;
+  height = world.clientHeight;
+  filter.resize(Math.round(width * ratio), Math.round(height * ratio));
+  labels.width = Math.round(width * ratio);
+  labels.height = Math.round(height * ratio);
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
   const xs = corners.map((c) => c.x);
   const ys = corners.map((c) => c.y);
   const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
   const cy = (Math.min(...ys) + Math.max(...ys)) / 2;
-  const h = Math.max(
-    (Math.max(...ys) - cy) * 1.02,
-    ((Math.max(...xs) - cx) * 1.02 * height) / width,
-  );
+  const h =
+    MARGIN *
+    Math.max(Math.max(...ys) - cy, ((Math.max(...xs) - cx) * height) / width);
   const w = (h * width) / height;
   Object.assign(camera, { left: cx - w, right: cx + w, top: cy + h, bottom: cy - h });
   camera.updateProjectionMatrix();
@@ -371,8 +473,8 @@ function resize() {
 const point = new T.Vector3();
 function write(text, x, y, z, color, px, atY) {
   point.set(x, y, z).project(camera);
-  const sx = ((point.x + 1) / 2) * labels.width;
-  const sy = atY ?? ((1 - point.y) / 2) * labels.height;
+  const sx = ((point.x + 1) / 2) * width;
+  const sy = atY ?? ((1 - point.y) / 2) * height;
   ctx.font = `bold ${px}px Consolas, ui-monospace, monospace`;
   ctx.textAlign = "center";
   ctx.lineWidth = 4;
@@ -411,8 +513,8 @@ export function draw(game, players, waiting, now) {
   snow.instanceMatrix.needsUpdate = true;
   filter.render(scene, camera, now / 1000);
 
-  ctx.clearRect(0, 0, labels.width, labels.height);
-  const px = Math.max(11, Math.round(labels.width / 110));
+  ctx.clearRect(0, 0, width, height);
+  const px = Math.max(11, Math.round(width / 120));
   for (const place of D.PLACES)
     write(place.name, place.x, place.z < 0 ? 3.3 : 0.5, place.z + (place.z < 0 ? 0 : 0.6), "#d8d4c8", px);
   for (const s of D.SPOTS) {
@@ -429,8 +531,8 @@ export function draw(game, players, waiting, now) {
     const { x, z } = figures.get(p.id).position;
     // Se due nomi si coprono, quello successivo sale di una riga.
     point.set(x, 2.95, z).project(camera);
-    const sx = ((point.x + 1) / 2) * labels.width;
-    let sy = ((1 - point.y) / 2) * labels.height;
+    const sx = ((point.x + 1) / 2) * width;
+    let sy = ((1 - point.y) / 2) * height;
     const text = `${p.n} ${p.name}`;
     const half = (text.length * px * 0.6) / 2;
     while (placed.some((o) => Math.abs(o.sx - sx) < o.half + half && Math.abs(o.sy - sy) < px)) sy -= px;
