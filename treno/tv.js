@@ -1,5 +1,6 @@
 // La TV è l'unica "verità" della partita: i telefoni mandano solo comandi.
 import * as D from "./data.js";
+import * as G from "./game.js";
 import { draw } from "./scene.js";
 
 const $ = (id) => document.getElementById(id);
@@ -11,9 +12,10 @@ const el = (tag, text, cls) => {
 };
 
 const players = new Map(); // id del telefono -> giocatore
-const pins = [];
-const pressing = new Map(); // id -> istante in cui ha premuto sulla valigia
+let game = G.createGame();
 let phase = "lobby";
+let deadline = 0;
+let newsTimer;
 
 const code = Array.from(
   { length: 4 },
@@ -21,10 +23,10 @@ const code = Array.from(
 ).join("");
 
 const online = () => [...players.values()].filter((p) => p.online);
-const spotNear = (p) =>
-  D.SPOTS.find((s) => Math.abs(s.x - p.x) <= D.REACH / 2 + 25);
-const needed = (spot) =>
-  Math.max(1, Math.min(spot.together, online().length));
+const spawn = (p) => {
+  p.x = -3.5 + (p.n - 1);
+  p.z = -1;
+};
 
 const peer = new Peer(D.PEER_PREFIX + code, D.peerOptions());
 peer.on("open", () => {
@@ -36,10 +38,10 @@ peer.on("open", () => {
   qr.addData(url);
   qr.make();
   $("qr").innerHTML = qr.createSvgTag({ cellSize: 6, margin: 12 });
-  $("status").textContent = "In carrozza: fino a 8 passeggeri.";
+  $("hello").textContent = "Inquadrate il QR. Fino a 8 passeggeri.";
 });
 peer.on("error", (e) => {
-  $("status").textContent =
+  $("hello").textContent =
     "Connessione non riuscita (" + e.type + "). Ricarica la pagina.";
 });
 peer.on("disconnected", () => peer.reconnect());
@@ -61,11 +63,12 @@ peer.on("connection", (conn) => {
           n,
           name: String(msg.name).slice(0, 12) || "Passeggero " + n,
           color: D.COLORS[n - 1],
-          x: 420 + ((n * 97) % 760),
-          dir: 0,
+          dx: 0,
+          dy: 0,
           seen: null,
-          vote: null,
+          vote: {},
         };
+        spawn(p);
         players.set(id, p);
       }
       p.conn = conn;
@@ -82,67 +85,97 @@ peer.on("connection", (conn) => {
       p.online = true;
       refresh();
     }
-    if (msg.t === "dir") p.dir = Math.sign(msg.d) || 0;
-    if (msg.t === "act" && phase === "play") examine(p);
-    if (msg.t === "pin" && phase === "play") pin(p);
-    if (msg.t === "unpin" && phase === "play") {
-      const i = pins.findIndex((s) => s.id === msg.id);
-      if (i >= 0) pins.splice(i, 1);
-      refresh();
+    if (msg.t === "move") {
+      const x = Number(msg.x) || 0;
+      const y = Number(msg.y) || 0;
+      const length = Math.max(1, Math.hypot(x, y));
+      p.dx = x / length;
+      p.dy = y / length;
     }
-    if (msg.t === "vote" && phase === "vote" && D.SUSPECTS[msg.i]) {
-      p.vote = msg.i;
+    if (phase === "play") {
+      if (msg.t === "act") show(G.examine(game, p, online(), Date.now()));
+      if (msg.t === "code") {
+        const result = G.tryCode(game, p, msg.id, String(msg.code), Date.now());
+        if (!result) conn.send({ t: "wrong", text: "Sei troppo lontano dalla serratura." });
+        else if (result.wrong) conn.send({ t: "wrong", text: result.wrong });
+        else show(result);
+      }
+      if (msg.t === "pin" && G.pin(game, p.seen)) refresh();
+      if (msg.t === "unpin") {
+        const i = game.pins.findIndex((s) => s.id === msg.id);
+        if (i >= 0) game.pins.splice(i, 1);
+        refresh();
+      }
+    }
+    if (msg.t === "vote" && phase === "vote") {
+      if (msg.kind === "who" && D.SUSPECTS[msg.i]) p.vote.who = msg.i;
+      if (msg.kind === "proof" && D.PROOFS[msg.i]) p.vote.proof = msg.i;
       refresh();
-      if (online().every((q) => q.vote !== null)) reveal();
+      checkVotes();
     }
   });
 });
 
-function reveal_clue(p, spot) {
-  p.seen = spot.id;
-  p.conn.send({
-    t: "clue",
-    title: spot.title,
-    text: spot.text,
-    seconds: D.CLUE_SECONDS,
-  });
-}
-
-function examine(p) {
-  const spot = spotNear(p);
-  if (!spot) return;
-  if (!spot.together) return reveal_clue(p, spot);
-  const now = Date.now();
-  pressing.set(p.id, now);
-  const together = online().filter(
-    (q) => now - (pressing.get(q.id) ?? 0) < 4000 && spotNear(q) === spot,
-  );
-  if (together.length >= needed(spot)) {
-    together.forEach((q) => reveal_clue(q, spot));
-    pressing.clear();
+// Manda ai telefoni il risultato di un esame e aggiorna la TV.
+function show(result) {
+  if (!result) return;
+  const { to, spot, locked, digits, note, news } = result;
+  const text = note ?? (locked ? spot.hint : spot.text);
+  for (const p of to) {
+    p.seen = !locked && !note && spot.note ? spot.id : p.seen;
+    p.conn.send({
+      t: "clue",
+      id: spot.id,
+      title: spot.title,
+      text,
+      digits: digits ?? 0,
+      seconds: digits ? 0 : D.CLUE_SECONDS,
+    });
   }
+  if (news) announce(news);
+  refresh();
 }
 
-function pin(p) {
-  const spot = D.SPOTS.find((s) => s.id === p.seen);
-  if (!spot || pins.includes(spot) || pins.length >= D.MAX_PINS) return;
-  pins.push(spot);
-  refresh();
+function announce(text) {
+  clearTimeout(newsTimer);
+  $("news").textContent = text;
+  $("news").hidden = false;
+  newsTimer = setTimeout(() => ($("news").hidden = true), 6000);
+}
+
+const voted = () =>
+  online().filter((p) => p.vote.who !== undefined && p.vote.proof !== undefined);
+
+function checkVotes() {
+  if (online().length && voted().length === online().length) reveal();
+}
+
+// Vince l'opzione con più voti; il pareggio non vale.
+function winner(options, kind) {
+  const counts = options.map(
+    (_, i) => [...players.values()].filter((p) => p.vote[kind] === i).length,
+  );
+  const top = Math.max(...counts);
+  const first = counts.indexOf(top);
+  return {
+    counts,
+    index: top > 0 && counts.lastIndexOf(top) === first ? first : -1,
+  };
 }
 
 function reveal() {
   phase = "end";
-  const votes = D.SUSPECTS.map(
-    (_, i) => [...players.values()].filter((p) => p.vote === i).length,
-  );
-  const top = Math.max(...votes);
-  const solved =
-    top > 0 &&
-    votes[D.CULPRIT] === top &&
-    votes.filter((v) => v === top).length === 1;
+  const who = winner(D.SUSPECTS, "who");
+  const proof = winner(D.PROOFS, "proof");
+  const title =
+    who.index !== D.CULPRIT
+      ? "IL COLPEVOLE È SCESO DAL TRENO"
+      : proof.index !== D.PROOF
+        ? "NERI SE LA CAVA: MANCA LA PROVA"
+        : "CASO RISOLTO";
   $("verdict").replaceChildren(
-    el("h2", solved ? "CASO RISOLTO" : "IL COLPEVOLE È SCESO DAL TRENO"),
-    ...D.SUSPECTS.map((s, i) => el("p", `${s}: ${votes[i]}`)),
+    el("h2", title),
+    ...D.SUSPECTS.map((s, i) => el("p", `${s}: ${who.counts[i]}`)),
     el("p", D.SOLUTION, "solution"),
   );
   refresh();
@@ -150,6 +183,7 @@ function reveal() {
 
 $("start").onclick = () => {
   phase = "play";
+  deadline = Date.now() + D.MINUTES * 60000;
   refresh();
 };
 $("vote").onclick = () => {
@@ -158,52 +192,48 @@ $("vote").onclick = () => {
 };
 $("again").onclick = () => {
   phase = "lobby";
-  pins.length = 0;
-  pressing.clear();
-  for (const p of players.values()) p.seen = p.vote = null;
+  game = G.createGame();
+  for (const p of players.values()) {
+    p.seen = null;
+    p.vote = {};
+    spawn(p);
+  }
+  $("news").hidden = true;
   refresh();
 };
 
-// Aggiorna lo schermo della TV.
+// Aggiorna i pannelli della TV.
 function refresh() {
   $("lobby").hidden = phase !== "lobby";
-  $("train").hidden = phase !== "play" && phase !== "vote";
-  $("board").hidden = phase === "lobby";
+  $("hud").hidden = phase === "lobby";
+  $("thought").hidden = phase !== "play" && phase !== "vote";
   $("verdict").hidden = phase !== "end";
   $("start").hidden = phase !== "lobby";
   $("start").disabled = online().length === 0;
   $("vote").hidden = phase !== "play";
   $("again").hidden = phase !== "end";
-  $("players").replaceChildren(
-    ...[...players.values()].map((p) => {
+  const names = () =>
+    [...players.values()].map((p) => {
       const li = el("li", `${p.n}. ${p.name}${p.online ? "" : " (assente)"}`);
       li.style.color = p.color;
       return li;
-    }),
-  );
-  $("pincount").textContent = `${pins.length}/${D.MAX_PINS} puntine`;
-  $("pins").replaceChildren(
-    ...pins.map((s) => el("li", `${s.title} — ${s.text}`)),
-  );
-  if (phase === "vote") {
-    const voted = online().filter((p) => p.vote !== null).length;
-    $("status").textContent =
-      `Chi è stato? Votate dal telefono (${voted}/${online().length}).`;
-  } else if (phase === "play") {
-    $("status").textContent =
-      "Un senatore morto, la linea tagliata. Raccontatevi quello che vedete.";
-  } else if (phase === "end") {
-    $("status").textContent = "Il treno arriva a Helena.";
-  } else if (players.size) {
-    $("status").textContent = "In carrozza: fino a 8 passeggeri.";
-  }
+    });
+  $("players").replaceChildren(...names());
+  $("team").replaceChildren(...names());
+  $("keys").replaceChildren(...[...game.keys].map((k) => el("li", "⚿ " + k)));
+  $("pincount").textContent = `${game.pins.length}/${D.MAX_PINS}`;
+  $("pins").replaceChildren(...game.pins.map((s) => el("li", s.note)));
+  $("thought").textContent =
+    phase === "vote"
+      ? `Chi è stato, e con quale prova lo inchiodate? (${voted().length}/${online().length})`
+      : G.thought(game);
 }
 
 // Invia a ogni telefono solo ciò che è cambiato per lui.
 function sync() {
   for (const p of players.values()) {
     if (!p.online) continue;
-    const spot = spotNear(p);
+    const spot = G.spotNear(game, p);
     const state = {
       t: "state",
       phase,
@@ -211,11 +241,12 @@ function sync() {
       name: p.name,
       color: p.color,
       near: spot?.title ?? null,
-      together: spot?.together ? needed(spot) : 0,
+      together: spot?.together && !game.solved.has(spot.id) ? G.needed(spot, online().length) : 0,
       seen: p.seen,
-      pins: pins.map((s) => ({ id: s.id, title: s.title })),
-      full: pins.length >= D.MAX_PINS,
+      pins: game.pins.map((s) => ({ id: s.id, title: s.title })),
+      full: game.pins.length >= D.MAX_PINS,
       suspects: D.SUSPECTS,
+      proofs: D.PROOFS,
       vote: p.vote,
     };
     const json = JSON.stringify(state);
@@ -231,13 +262,22 @@ setInterval(() => {
   for (const p of players.values())
     if (p.online && Date.now() - p.last > 7000) {
       p.online = false;
-      p.dir = 0;
+      p.dx = p.dy = 0;
       changed = true;
     }
   if (changed) {
     refresh();
-    if (phase === "vote" && online().length && online().every((q) => q.vote !== null))
-      reveal();
+    if (phase === "vote") checkVotes();
+  }
+  if (phase === "play" || phase === "vote") {
+    const left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+    $("clock").textContent =
+      `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
+    if (!left && phase === "play") {
+      phase = "vote";
+      announce("Lo spazzaneve è arrivato: ora dovete accusare!");
+      refresh();
+    }
   }
   sync();
 }, 200);
@@ -247,19 +287,15 @@ function frame(now) {
   const dt = Math.min(0.05, (now - before) / 1000);
   before = now;
   if (phase === "play")
-    for (const p of players.values())
-      p.x = Math.max(45, Math.min(1555, p.x + p.dir * 210 * dt));
-
-  const waiting = D.SPOTS.filter((s) => s.together && phase === "play").map(
-    (s) => {
-      const t = Date.now();
-      const count = online().filter(
-        (q) => t - (pressing.get(q.id) ?? 0) < 4000 && spotNear(q) === s,
-      ).length;
-      return { spot: s, text: `SERVONO ${count}/${needed(s)}` };
-    },
-  );
-  draw([...players.values()], waiting, now);
+    for (const p of players.values()) if (p.online) G.move(game, p, dt);
+  const waiting = [];
+  for (const spot of D.SPOTS)
+    if (spot.together && phase === "play" && !game.solved.has(spot.id)) {
+      const count = G.gathered(game, spot, online(), Date.now()).length;
+      if (count)
+        waiting.push({ spot, text: `SERVONO ${count}/${G.needed(spot, online().length)}` });
+    }
+  draw(game, [...players.values()], waiting, now);
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

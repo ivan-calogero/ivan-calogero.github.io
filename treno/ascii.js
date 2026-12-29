@@ -87,7 +87,7 @@ export function asciiFilter(renderer) {
     resize(width, height) {
       renderer.setSize(width, height, false);
       u.res.value.set(width, height);
-      u.cell.value = Math.max(6, Math.round(width / 200));
+      u.cell.value = Math.max(5, Math.round(width / 300));
       target.setSize(Math.ceil(width * 0.8), Math.ceil(height * 0.8));
     },
     render(scene, camera, time) {

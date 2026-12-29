@@ -6,7 +6,6 @@
 }
 body {
   margin: 0;
-  padding: 16px;
   background: #0b0f17;
   color: #e8e4d8;
   font-family: ui-monospace, Consolas, monospace;
@@ -24,67 +23,141 @@ button:disabled {
   opacity: 0.35;
 }
 
+/* TV: scena a tutto schermo, scritte negli angoli. */
 .tv {
-  text-align: center;
-  font-size: 1.2rem;
+  overflow: hidden;
+  font-size: clamp(12px, 1vw, 22px);
+}
+.tv canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+}
+.tv header,
+.tv aside,
+.tv footer,
+.panel,
+#news {
+  position: fixed;
+  z-index: 1;
+}
+.tv p,
+.tv ul,
+.tv ol,
+.tv h1,
+.tv h2 {
+  margin: 0;
+}
+.tv ul {
+  list-style: none;
+  padding: 0;
+}
+.tv header {
+  top: 0.6em;
+  left: 0.8em;
+  max-width: 27vw;
+  text-shadow: 0 0 4px #000, 0 0 8px #000;
 }
 .tv h1 {
-  margin: 0;
-  letter-spacing: 0.2em;
+  font-size: 1.3em;
+  letter-spacing: 0.15em;
 }
-#train {
-  position: relative;
-  height: 46vh;
+#thought {
+  margin-top: 0.5em;
+  color: #e9d8a6;
 }
-#train canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+#side {
+  top: 0.6em;
+  right: 0.8em;
+  text-align: right;
+  text-shadow: 0 0 4px #000, 0 0 8px #000;
+}
+#clock {
+  font-size: 2em;
+}
+#keys {
+  margin-top: 0.5em;
+  color: #ffd166;
+}
+#board {
+  left: 0.8em;
+  bottom: 0.6em;
+  max-width: 24vw;
+  font-size: 0.85em;
+  background: #0b0f17cc;
+  border-radius: 8px;
+  padding: 0.4em 0.8em;
+}
+.tv h2 {
+  font-size: 1.15em;
+}
+#pins {
+  padding-left: 1.4em;
+}
+.tv footer {
+  right: 0.8em;
+  bottom: 0.6em;
+}
+.tv footer button {
+  padding: 0.5em 0.9em;
+}
+.panel {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #0b0f17ee;
+  border: 2px solid #56607a;
+  border-radius: 14px;
+  padding: 1.5em 2em;
+  text-align: center;
 }
 #lobby {
   display: flex;
-  justify-content: center;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 48px;
+  gap: 2em;
+  width: max-content;
+  max-width: 92vw;
+}
+#verdict {
+  width: min(900px, 90vw);
+  font-size: 1.3em;
 }
 #qr svg {
+  display: block;
   background: #fff;
   border-radius: 12px;
 }
 .code {
-  font-size: 4rem;
+  font-size: 3.5em;
   letter-spacing: 0.3em;
-  margin: 0;
 }
 #lobby a {
   color: #8ab4f8;
-  font-size: 0.8rem;
+  font-size: 0.8em;
   word-break: break-all;
 }
-#players {
-  list-style: none;
-  padding: 0;
-}
-#board,
-#verdict {
-  max-width: 1100px;
-  margin: auto;
-}
-#pins {
-  text-align: left;
-  font-size: 1rem;
+#news {
+  top: 0.6em;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #e9d8a6;
+  color: #1d1a14;
+  border-radius: 8px;
+  padding: 0.4em 1em;
+  white-space: nowrap;
 }
 .solution {
   color: #e9d8a6;
 }
 
+/* Telefono */
 .phone {
   max-width: 440px;
   margin: auto;
+  padding: 16px;
   text-align: center;
-  touch-action: none;
+  touch-action: manipulation;
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
@@ -93,7 +166,7 @@ button:disabled {
   border-bottom: 4px solid var(--me, #56607a);
   padding-bottom: 8px;
 }
-.phone form,
+.phone #join,
 .phone section {
   display: flex;
   flex-direction: column;
@@ -104,19 +177,31 @@ button:disabled {
   user-select: text;
   -webkit-user-select: text;
 }
-.arrows {
+#stick {
+  width: 190px;
+  height: 190px;
+  margin: auto;
+  border: 3px solid #56607a;
+  border-radius: 50%;
+  background: #131a27;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-.arrows button {
-  font-size: 2.5rem;
-  padding: 30px 0;
+  place-items: center;
   touch-action: none;
+}
+#knob {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: var(--me, #56607a);
+  pointer-events: none;
 }
 #near {
   min-height: 2.6em;
   margin: 0;
+}
+.phone h2 {
+  margin: 8px 0 0;
+  font-size: 1.1rem;
 }
 .phone ul {
   list-style: none;
@@ -127,17 +212,31 @@ button:disabled {
   margin-bottom: 6px;
   font-size: 0.85rem;
 }
-.chosen {
+#ballot .chosen {
   border-color: var(--me);
   background: #33405e;
 }
 dialog {
-  max-width: 90vw;
+  width: min(92vw, 420px);
   background: #f1e9d2;
   color: #1d1a14;
   border: 0;
   border-radius: 12px;
   font-size: 1.15rem;
+  text-align: center;
+}
+dialog input,
+dialog button {
+  color: #e8e4d8;
+}
+#digits {
+  width: 100%;
+  font-size: 2rem;
+  letter-spacing: 0.4em;
+  margin-bottom: 8px;
+}
+#wrong {
+  color: #a11;
 }
 #timer {
   font-size: 0.85rem;
