@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Tredici minuti · TV</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="tv dark">
+    <canvas id="world"></canvas>
+    <canvas id="labels"></canvas>
+
+    <header>
+      <h1>TREDICI MINUTI AL BUIO</h1>
+      <p id="thought" hidden></p>
+    </header>
+
+    <section id="lobby" class="panel">
+      <div id="qr"></div>
+      <div>
+        <p>PASSO CORVO · Un notturno, quattro sospettati, 45 minuti.<br>Gli indizi sono privati. Raccontatevi cosa trovate.</p>
+        <p id="hello">Raduno la squadra…</p>
+        <p class="code" id="code">····</p>
+        <p><a id="join" target="_blank" rel="noopener"></a></p>
+        <ul id="players"></ul>
+      </div>
+    </section>
+
+    <section id="intro" hidden>
+      <article id="story"></article>
+    </section>
+
+    <div id="hud" hidden>
+      <aside id="side">
+        <p id="clock"></p>
+        <ul id="keys"></ul>
+      </aside>
+    </div>
+
+    <p id="news" hidden></p>
+    <section id="verdict" class="panel" hidden></section>
+
+    <footer>
+      <button id="start" disabled>Inizia</button>
+      <button id="skip" hidden>Salta [spazio]</button>
+      <button id="vote" hidden>Passa all'accusa</button>
+      <button id="again" hidden>Nuova partita</button>
+      <button id="music" hidden></button>
+    </footer>
+
+    <script src="lib/peerjs.min.js"></script>
+    <script src="lib/qrcode.js"></script>
+    <script type="module" src="tv.js"></script>
+  </body>
+</html>

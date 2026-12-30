@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"
+    />
+    <link rel="icon" href="data:," />
+    <title>Tredici minuti · Telecomando</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="phone">
+    <p id="status">Scrivi il tuo nome per entrare nella squadra.</p>
+
+    <form id="join">
+      <input id="room" placeholder="Codice" maxlength="4" autocomplete="off" />
+      <input id="name" placeholder="Nome" maxlength="12" autocomplete="off" />
+      <button>Entra in squadra</button>
+    </form>
+
+    <section id="pad" hidden>
+      <p id="near"></p>
+      <div id="stick" aria-label="Joystick"><span id="knob"></span></div>
+      <button id="act">🔍 Esamina</button>
+      <p id="feedback" aria-live="polite"></p>
+      <details><summary>Appunti privati (<span id="count">0</span>)</summary>
+        <ol id="notes"></ol>
+      </details>
+    </section>
+
+    <section id="ballot" hidden></section>
+
+    <dialog id="clue">
+      <h2 id="title"></h2>
+      <p id="text"></p>
+      <form id="lock" hidden>
+        <input id="digits" inputmode="numeric" autocomplete="off" />
+        <button>Apri</button>
+        <p id="wrong"></p>
+      </form>
+      <p id="timer"></p>
+      <button id="close" type="button">Chiudi</button>
+    </dialog>
+
+    <script src="lib/peerjs.min.js"></script>
+    <script type="module" src="phone.js"></script>
+  </body>
+</html>
