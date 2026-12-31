@@ -91,7 +91,7 @@ button:disabled {
 #notes li { margin-bottom: .8em; }
 #feedback { color: #ffd166; margin: 0; }
 .phone summary { padding: .8em; border: 1px solid var(--me); }
-.tv:not(.dark) canvas { top: 10vh; height: 81vh; }
+.tv:not(.dark) canvas { top: 10vh; height: 83vh; }
 .tv:not(.dark) header { max-width: 76vw; }
 
 
@@ -274,3 +274,5 @@ dialog button {
   font-size: 0.85rem;
   opacity: 0.6;
 }
+
+.phone #act:enabled { border-color: var(--me); color: var(--me); }

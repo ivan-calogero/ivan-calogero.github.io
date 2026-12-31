@@ -2,11 +2,12 @@
 import * as T from "./lib/three.min.js";
 import { asciiFilter } from "./ascii.js";
 import * as D from "./data.js";
+import { spotNear } from "./game.js";
 
 // Pensata per schermi molto grandi: poco margine attorno e oggetti piccoli.
-const MARGIN = 1.06;
+const MARGIN = 1.013;
 const PROP_SCALE = 1.1;
-const FIGURE_SCALE = 1.15;
+const FIGURE_SCALE = 1.28;
 
 const world = document.getElementById("world");
 const labels = document.getElementById("labels");
@@ -114,9 +115,19 @@ function lamp(x, z) {
 }
 
 function scenery() {
-  box(0, -0.45, 0, 130, 0.5, 90, 28);
-  for (const z of [-5.2, -7.8, -11.2, -13.1]) box(0, -0.15, z, 90, 0.12, 0.2, 110);
-  for (let x = -26; x <= 32; x += 1.1) box(x, -0.17, -12.15, 0.3, 0.05, 3, 75);
+  box(0, -0.45, 0, 130, 0.5, 90, 202);
+  for (const z of [-5.2, -7.8, -11.2, -13.1]) box(0, -0.15, z, 90, 0.12, 0.2, 68);
+  for (const z of [-6.5, -12.15]) {
+    const ties = new T.InstancedMesh(cube, material(91), 64);
+    const tie = new T.Object3D();
+    tie.scale.set(0.34, 0.055, z === -6.5 ? 3.7 : 3);
+    for (let i = 0; i < ties.count; i++) {
+      tie.position.set(-32 + i * 1.08, -0.165, z);
+      tie.updateMatrix();
+      ties.setMatrixAt(i, tie.matrix);
+    }
+    scene.add(ties);
+  }
   car(-11, -11);
   car(0, 0);
   car(11);
@@ -127,8 +138,8 @@ function scenery() {
   for (let z = -7.5; z < -5.5; z += 0.36) box(16.5, 1, z, 0.14, 2, 0.13, 200);
   box(16.5, 2, -6.5, 0.2, 0.15, 2.3, 210);
   // Banchina.
-  box(5, -0.12, -1, 44, 0.2, 5, 62);
-  for (let x = -16; x <= 26; x += 2) box(x, 0, -1, 0.06, 0.02, 4.8, 25);
+  box(5, -0.12, -1, 44, 0.2, 5, 235);
+  for (const z of [-3.45, 1.45]) box(5, 0, z, 44, 0.04, 0.12, 105);
   for (const x of [-7.5, 7.5, 18.5]) lamp(x, -3);
   for (const x of [-4, 4]) {
     box(x, 0.45, -2.9, 1.8, 0.14, 0.6, 160);
@@ -140,14 +151,14 @@ function scenery() {
   // Corpo unico della stazione, pensilina e pilastri in muratura.
   box(-5.5, 0.8, 5.1, 1, 1.6, 5.8, 105);
   for (const x of [-16, -12.5, -9.5, -5.5, -1.5, 1.5, 5]) {
-    box(x, 1.45, 2.3, 0.36, 2.9, 0.4, 180);
+    box(x, 0.94, 2.3, 0.36, 1.88, 0.4, 180);
     box(x, 0.4, 2.3, 0.64, 0.8, 0.65, 110);
   }
-  box(-5.5, 3, 2.1, 21.6, 0.24, 1.4, 95);
-  box(-5.5, 3.14, 2.74, 21.6, 0.12, 0.16, 225);
-  box(-5.5, 3.55, 2.6, 7, 1.1, 0.25, 30);
+  box(-5.5, 1.96, 2.34, 21.6, 0.24, 0.86, 95);
+  box(-5.5, 2.1, 2.74, 21.6, 0.12, 0.16, 225);
+  box(-5.5, 2.53, 2.6, 7, 1.1, 0.25, 30);
   room(11, 36, 7.1, 8);
-  box(11, 0, 2.9, 2, 0.1, 3, 100);
+  box(11, 0, 2.9, 2, 0.1, 3, 214);
   for (const x of [9.95, 12.05]) box(x, 0.4, 2.9, 0.1, 0.8, 3, 150);
   room(22, 30);
   // Binario morto del deposito, con scaffale di casse.
@@ -214,19 +225,160 @@ function scenery() {
   shape(27.6, 4.3, 1.25, 0.3, 0.3, 0.1, 255, ball);
 }
 
-// Le sagome sono solo quelle dei giocatori.
-function figure(coat) {
-  const group = new T.Group();
-  const part = (x, y, z, w, h, d, v, g) => shape(x, y, z, w, h, d, v, g, group);
-  group.userData.legs = [-0.18, 0.18].map((x) => part(x, 0.4, 0, 0.22, 0.8, 0.25, 190));
-  part(0, 1.2, 0, 0.72, 0.95, 0.5, coat);
-  for (const x of [-0.5, 0.5]) part(x, 1.2, 0, 0.18, 0.85, 0.2, 210);
-  part(0, 1.94, 0, 0.58, 0.58, 0.58, 255, ball);
-  part(0, 2.2, 0, 0.95, 0.1, 0.95, 120, tube);
-  part(0, 2.42, 0, 0.52, 0.36, 0.52, 120, tube);
-  group.scale.setScalar(FIGURE_SCALE);
-  scene.add(group);
-  return group;
+// Jack, adattato da src/world.ts di The Snow Remembers. Ogni agente ha
+// la propria fase di camminata, indipendente dal tempo degli altri.
+const cloth = new Map();
+function fabric(value) {
+  if (!cloth.has(value)) {
+    const m = material(value).clone();
+    m.emissive.setScalar(value * 0.0007);
+    // Luce di taglio di TSR per separare il cappotto dai vani scuri.
+    m.onBeforeCompile = shader => {
+      // Anticipa solo la profondità, mantenendo la proiezione e le ombre.
+      // Evita che arredi e pensilina nascondano il giocatore.
+      shader.vertexShader = shader.vertexShader.replace(
+        "#include <project_vertex>",
+        `#include <project_vertex>
+         gl_Position.z -= 0.105 * gl_Position.w;`,
+      );
+      shader.fragmentShader = shader.fragmentShader.replace(
+        "#include <opaque_fragment>",
+        `outgoingLight += vec3(.16)*pow(1.-abs(dot(normal,normalize(vViewPosition))),2.)
+          *max(0.,dot(normal,normalize(vec3(-1.,1.,.04))));
+         #include <opaque_fragment>`,
+      );
+    };
+    cloth.set(value, m);
+  }
+  return cloth.get(value);
+}
+
+function figure(shade) {
+  const jack = new T.Group();
+  const shape = (x, y, z, w, h, d, v, geometry = cube) => {
+    const m = new T.Mesh(geometry, fabric(v));
+    m.position.set(x, y, z);
+    m.scale.set(w, h, d);
+    m.castShadow = true;
+    jack.add(m);
+    return m;
+  };
+  const box = shape;
+  const post = (x, y, z, w, h, v) => shape(x, y, z, w, h, w, v, tube);
+  const legs = [-0.135, 0.135].map((x) => box(x, 0.36, 0, 0.19, 0.71, 0.24, 16));
+  const arms = [-0.31, 0.31].map((x) => box(x, 1.13, 0, 0.19, 0.74, 0.29, 25));
+  const coat = shape(
+    0,
+    0.92,
+    0,
+    0.76,
+    1.19,
+    0.55,
+    shade,
+    new T.CylinderGeometry(0.37, 0.61, 1, 10),
+  );
+  shape(0, 1.45, 0, 0.88, 0.34, 0.52, 58, ball);
+  post(0, 1.57, 0, 0.53, 0.2, 17);
+  post(0, 1.76, 0, 0.38, 0.39, 105);
+  post(0, 1.96, 0.034, 0.93, 0.067, 141).rotation.x = 0.095;
+  shape(
+    0,
+    2.11,
+    0,
+    0.54,
+    0.31,
+    0.59,
+    114,
+    new T.CylinderGeometry(0.39, 0.5, 1, 16),
+  );
+  post(0, 2, 0, 0.5, 0.086, 9);
+  post(0, 1.08, 0, 0.719, 0.072, 52).scale.z = 0.54;
+  for (const s of [-1, 1])
+    box(s * 0.23, 1.54, 0.01, 0.12, 0.37, 0.56, 103).rotation.z = s * 0.45;
+  box(0, 1.34, 0.244, 0.09, 0.41, 0.038, 159);
+  const boots = [-0.135, 0.135].map((x) =>
+    shape(x, 0.095, 0.07, 0.224, 0.19, 0.405, 34, ball),
+  );
+  jack.scale.setScalar(FIGURE_SCALE);
+  jack.userData = { legs, arms, boots, coat, phase: 0 };
+  scene.add(jack);
+  return jack;
+}
+
+// Una sola geometria per tutte le tracce. Il colore torna a quello
+// della neve mentre la traccia si restringe, poi l'istanza viene rimossa.
+const tracks = [];
+const soles = new T.InstancedMesh(cube, material(255), D.MAX_PLAYERS * 32);
+soles.count = 0;
+soles.frustumCulled = false;
+scene.add(soles);
+const sole = new T.Object3D();
+const tint = new T.Color();
+
+function leavePrint(jack, phase, t) {
+  const side = Math.floor(phase / Math.PI) % 2 ? 0.135 : -0.135;
+  const forward = 0.56 - 0.96 * ((phase / Math.PI) % 1);
+  const a = jack.rotation.y;
+  const x = jack.position.x + FIGURE_SCALE * (side * Math.cos(a) + forward * Math.sin(a));
+  const z = jack.position.z + FIGURE_SCALE * (forward * Math.cos(a) - side * Math.sin(a));
+  if (x < -16.8 || x > 26.8 || z < -3.25 || z > 1.25) return;
+  tracks.push({ x, z, a, born: t });
+  if (tracks.length > soles.instanceMatrix.count) tracks.shift();
+}
+
+function updateTracks(t) {
+  while (tracks.length && t - tracks[0].born >= 6) tracks.shift();
+  soles.count = tracks.length;
+  tracks.forEach(({ x, z, a, born }, i) => {
+    const fade = T.MathUtils.smoothstep(t - born, 2, 6);
+    sole.position.set(x, 0, z);
+    sole.rotation.y = a;
+    sole.scale.set(0.27 * (1 - 0.6 * fade), 0.014, 0.55 * (1 - 0.4 * fade));
+    sole.updateMatrix();
+    soles.setMatrixAt(i, sole.matrix);
+    soles.setColorAt(i, tint.setScalar(0.006 + 0.82 * fade));
+  });
+  soles.instanceMatrix.needsUpdate = true;
+  if (soles.instanceColor) soles.instanceColor.needsUpdate = true;
+}
+
+function animate(jack, p, t) {
+  const state = jack.userData;
+  const { coat, arms, legs, boots } = state;
+  const dx = p.x - state.x, dz = p.z - state.z;
+  state.x = p.x;
+  state.z = p.z;
+  const distance = Math.hypot(dx, dz);
+  const dt = t - state.time;
+  const walk = distance > 0.0001 && distance < 0.8 && dt > 0;
+  state.time = t;
+  const last = state.phase;
+  if (walk) {
+    const delta = Math.atan2(dx, dz) - jack.rotation.y;
+    jack.rotation.y += Math.atan2(Math.sin(delta), Math.cos(delta)) * (1 - Math.pow(0.62, dt * 60));
+    state.phase += Math.PI * distance / (FIGURE_SCALE * 0.96);
+  }
+  const phase = state.phase;
+  jack.position.set(p.x, walk ? 0.037 * Math.sin(phase) ** 2 : 0.012 * Math.sin(2 * t), p.z);
+  if (Math.floor(last / Math.PI) !== Math.floor(phase / Math.PI)) leavePrint(jack, phase, t);
+  coat.rotation.x = walk ? 0.069 * Math.sin(phase) : 0.018 * Math.sin(t * 2);
+  coat.rotation.z = walk ? 0.04 * Math.cos(phase) : 0;
+
+  legs.forEach((m, i) => {
+    const f = (phase / Math.PI) % 1;
+    const planted = Math.floor(phase / Math.PI) % 2 === i;
+    const s = walk ? (planted ? 2 * f - 1 : 1 - 2 * f * f * (3 - 2 * f)) : 0;
+    const lift = walk && !planted ? 0.15 * Math.sin(Math.PI * f) ** 2 : 0;
+    m.rotation.x = Math.atan2(0.48 * s, 0.62 - lift);
+    m.scale.y = 0.71 * Math.hypot(0.48 * s, 0.62 - lift) / 0.62;
+    m.position.z = -0.24 * s;
+    m.position.y = 0.36 + lift / 2;
+    boots[i].position.z = 0.08 - 0.48 * s;
+    boots[i].position.y = 0.095 + lift;
+    arms[i].rotation.x = -0.48 * s;
+    arms[i].position.z = 0.15 * s;
+    arms[i].position.y = 1.13 + 0.044 * s * s;
+  });
 }
 
 // Un modello per ogni oggetto esaminabile (le porte hanno il loro pannello).
@@ -407,6 +559,7 @@ function lever({ x, z }) {
 }
 
 scenery();
+const models = new Map();
 for (const s of D.SPOTS) {
   // Oggetti appena più grandi del vero, per leggerli dal divano.
   const before = scene.children.length;
@@ -420,6 +573,7 @@ for (const s of D.SPOTS) {
   }
   model.scale.multiplyScalar(PROP_SCALE);
   scene.add(model);
+  models.set(s.id, model);
 }
 
 // Porte chiuse: spariscono quando l'enigma è risolto.
@@ -457,7 +611,7 @@ for (const { x, z } of D.PLACES) {
 }
 
 const azimuth = D.AZIMUTH;
-const elevation = 0.84;
+const elevation = 0.79;
 camera.position.set(
   36 * Math.cos(elevation) * Math.sin(azimuth),
   36 * Math.sin(elevation),
@@ -468,10 +622,10 @@ camera.updateMatrixWorld();
 // Angoli di ciò che deve stare sempre sullo schermo.
 const corners = [];
 // Treno e stazione separati: un unico rettangolo lascerebbe vuoti i lati.
-for (const [x1, x2, z1, z2] of [[-23.5, 27, -10, -3.4], [-17, 27.2, -3.4, 10.8]])
+for (const [x1, x2, z1, z2] of [[-25.1, 27, -9.5, -3.4], [-17, 28.5, -3.4, 8.9], [7, 15, 4, 11.1]])
   for (const x of [x1, x2])
     for (const z of [z1, z2])
-      for (const y of [0, 2.8])
+      for (const y of [0, 3.55])
         corners.push(new T.Vector3(x, y, z).applyMatrix4(camera.matrixWorldInverse));
 
 let size = "";
@@ -499,6 +653,7 @@ function resize() {
   const w = (h * width) / height;
   Object.assign(camera, { left: cx - w, right: cx + w, top: cy + h, bottom: cy - h });
   camera.updateProjectionMatrix();
+  outlines.clear();
 }
 
 const point = new T.Vector3();
@@ -516,22 +671,110 @@ function write(text, x, y, z, color, px, atY) {
   ctx.fillText(text, sx, sy);
 }
 
+// La camera e gli indizi sono fissi. Proiettiamo i triangoli una volta
+// per ottenere la sagoma esatta anche per chiavi, ruote e oggetti composti.
+const outlines = new Map();
+function silhouette(spot, px) {
+  const mesh = spot.opens ? doors[spot.opens] : models.get(spot.id);
+  const bounds = new T.Box3().setFromObject(mesh);
+  const center = bounds.getCenter(new T.Vector3()).project(camera);
+  const x = (1 + center.x) * width / 2, y = (1 - center.y) * height / 2;
+  const radius = Math.ceil(bounds.getSize(new T.Vector3()).length() * width / (camera.right - camera.left) / 2 + px);
+  const canvas = document.createElement("canvas");
+  const ratio = labels.width / width;
+  canvas.width = canvas.height = Math.ceil(2 * radius * ratio);
+  const mask = canvas.getContext("2d");
+  mask.scale(ratio, ratio);
+  mask.translate(radius - x, radius - y);
+  const path = new Path2D();
+  mesh.traverse(child => {
+    if (!child.isMesh) return;
+    const { index, attributes } = child.geometry;
+    const points = Array.from({ length: attributes.position.count }, (_, i) => {
+      const v = new T.Vector3().fromBufferAttribute(attributes.position, i).applyMatrix4(child.matrixWorld).project(camera);
+      return [(1 + v.x) * width / 2, (1 - v.y) * height / 2];
+    });
+    const at = i => points[index ? index.getX(i) : i];
+    for (let i = 0; i < (index?.count ?? points.length); i += 3) {
+      const a = at(i), b = at(i + 1), c = at(i + 2);
+      if ((b[0]-a[0])*(c[1]-a[1]) >= (c[0]-a[0])*(b[1]-a[1])) continue;
+      path.moveTo(...a);
+      path.lineTo(...b);
+      path.lineTo(...c);
+      path.closePath();
+    }
+  });
+  mask.lineJoin = "round";
+  mask.lineWidth = Math.max(5, px * 0.39);
+  mask.stroke(path);
+  mask.globalCompositeOperation = "destination-out";
+  mask.fill(path);
+  mask.globalCompositeOperation = "source-in";
+  const entry = { canvas, mask, radius, x, y };
+  outlines.set(spot.id, entry);
+  return entry;
+}
+
+function highlight(game, players, px) {
+  const nearby = new Map();
+  for (const p of players) {
+    if (!p.online) continue;
+    const spot = spotNear(game, p);
+    if (!spot) continue;
+    if (!nearby.has(spot)) nearby.set(spot, []);
+    nearby.get(spot).push(p.color);
+  }
+  ctx.save();
+  ctx.shadowColor = "#000";
+  ctx.shadowBlur = 3;
+  for (const [spot, colors] of nearby) {
+    const entry = outlines.get(spot.id) ?? silhouette(spot, px);
+    const { canvas, mask, x, y, radius } = entry;
+    const key = colors.join();
+    if (key !== entry.key) {
+      entry.key = key;
+      const paint = mask.createConicGradient(-Math.PI / 2, x, y);
+      colors.forEach((color, i) => {
+        paint.addColorStop(i / colors.length, color);
+        paint.addColorStop((i + 1) / colors.length, color);
+      });
+      mask.fillStyle = paint;
+      mask.fillRect(x - radius, y - radius, 2 * radius, 2 * radius);
+    }
+    ctx.drawImage(canvas, x - radius, y - radius, 2 * radius, 2 * radius);
+  }
+  ctx.restore();
+}
+
+let currentGame;
 const figures = new Map(); // id del telefono -> sagoma
 
 export function draw(game, players, waiting, now) {
   resize();
-  players.forEach((p, i) => {
+  if (game !== currentGame) {
+    currentGame = game;
+    tracks.length = 0;
+    for (const body of figures.values()) {
+      body.userData.phase = 0;
+      body.userData.time = undefined;
+      body.rotation.y = 0;
+    }
+  }
+  for (const p of players) {
     let body = figures.get(p.id);
-    if (!body) figures.set(p.id, (body = figure(165 + (p.n % 3) * 20)));
+    if (!body) figures.set(p.id, (body = figure(89 + (p.n % 3) * 20)));
     body.visible = p.online;
-    // Piccolo scarto, così chi si ferma nello stesso punto resta visibile.
-    const angle = (i / Math.max(1, players.length)) * Math.PI * 2;
-    body.position.set(p.x + Math.cos(angle) * 0.35, 0, p.z + Math.sin(angle) * 0.35);
-    const walking = p.dx || p.dy;
-    const swing = walking ? Math.sin(now / 90 + i) * 0.5 : 0;
-    body.userData.legs[0].rotation.x = swing;
-    body.userData.legs[1].rotation.x = -swing;
-  });
+    if (!p.online) continue;
+    animate(body, p, now / 1000);
+    // Se più agenti coincidono, distanzia solo le sagome, non i passi.
+    const group = players.filter(q => q.online && Math.hypot(p.x - q.x, p.z - q.z) < 0.65);
+    if (group.length > 1) {
+      const angle = group.indexOf(p) * Math.PI * 2 / group.length;
+      body.position.x += 0.44 * Math.cos(angle);
+      body.position.z += 0.44 * Math.sin(angle);
+    }
+  }
+  updateTracks(now / 1000);
   for (const [id, mesh] of Object.entries(doors)) mesh.visible = !game.doors.has(id);
   flakes.forEach((f, i) => {
     dummy.position.set(
@@ -547,7 +790,8 @@ export function draw(game, players, waiting, now) {
 
   ctx.clearRect(0, 0, width, height);
   const px = Math.max(12, Math.round(width / 94));
-  write("PASSO CORVO", -5.5, 3.6, 2.6, "#ffda88", px * 1.15);
+  highlight(game, players, px);
+  write("PASSO CORVO", -5.5, 2.58, 2.6, "#ffda88", px * 1.15);
   write("BANCHINA", 21.8, 0.1, -0.4, "#dec393", px);
   write("NOTTURNO", -19.5, 0, -3.3, "#ffda88", px);
   for (const place of D.PLACES)
@@ -565,7 +809,7 @@ export function draw(game, players, waiting, now) {
     if (!p.online) return;
     const { x, z } = figures.get(p.id).position;
     // Se due nomi si coprono, quello successivo sale di una riga.
-    point.set(x, 2.95, z).project(camera);
+    point.set(x, 3.26, z).project(camera);
     const sx = ((point.x + 1) / 2) * width;
     let sy = ((1 - point.y) / 2) * height;
     const text = `${p.n} ${p.name}`;

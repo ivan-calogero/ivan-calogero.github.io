@@ -6,7 +6,7 @@ export const CLUE_SECONDS = 30;
 export const REACH = 1.6;
 export const SPEED = 4.5;
 // Rotazione della camera: serve sia alla grafica sia al joystick.
-export const AZIMUTH = 0.15;
+export const AZIMUTH = 0.105;
 
 // Scritta a macchina sulla TV prima di giocare. Niente orari: sono enigmi.
 export const INTRO = `La neve cadeva come una cattiva notizia. Piano, e senza nessuna intenzione di andarsene.

@@ -3,6 +3,8 @@ import { PEER_PREFIX, peerOptions } from "./network.js";
 const $ = (id) => document.getElementById(id);
 let peer, conn, room, name, countdown, retry, lockId;
 
+let previousSpot = null;
+let lastPulse = -Infinity;
 let id = sessionStorage.getItem("treno2-id");
 if (!id) {
   id = Math.random().toString(36).slice(2, 10);
@@ -96,6 +98,13 @@ function receive(msg) {
     stop();
     if ($("clue").open) closeClue();
   }
+  const nearby = msg.phase === "play" ? msg.near : null;
+  const now = performance.now();
+  if (nearby && nearby !== previousSpot && now - lastPulse >= 900 && !document.hidden && !$("clue").open) {
+    navigator.vibrate?.(45);
+    lastPulse = now;
+  }
+  previousSpot = nearby;
   $("near").textContent = msg.near
     ? msg.near + (msg.together > 1 ? ` · premete in ${msg.together}` : "")
     : "Cammina fino a un oggetto.";
