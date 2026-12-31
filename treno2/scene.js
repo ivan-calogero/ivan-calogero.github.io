@@ -72,12 +72,12 @@ function car(c, door) {
     shape(c + dx, -0.05, -3.8, 0.9, 0.3, 0.9, 40, tube).rotation.x = Math.PI / 2;
 }
 
-function room(c, shade, z = 5.1, width = 10) {
+function room(c, shade, z = 5.1, width = 10, depth = 5.6, door = c) {
   const half = width / 2;
-  box(c, -0.02, z, width, 0.16, 5.6, shade);
-  wall(c - half, c + half, z - 2.8, 1.55, 135, c);
-  wall(c - half, c + half, z + 2.8, 0.4, 135);
-  for (const side of [-1, 1]) box(c + side * half, 0.75, z, 0.24, 1.5, 5.8, 115);
+  box(c, -0.02, z, width, 0.16, depth, shade);
+  wall(c - half, c + half, z - depth / 2, 1.55, 135, door);
+  wall(c - half, c + half, z + depth / 2, 0.4, 135);
+  for (const side of [-1, 1]) box(c + side * half, 0.75, z, 0.24, 1.5, depth + 0.2, 115);
 }
 
 // La caldaia e la biella devono leggersi anche a distanza.
@@ -146,16 +146,16 @@ function scenery() {
     box(x, 0.8, -3.15, 1.8, 0.4, 0.1, 140);
   }
   // Stazione.
-  room(-11, 42);
+  room(-14, 42, 6.3, 16, 8, -11);
   room(0, 48);
   // Corpo unico della stazione, pensilina e pilastri in muratura.
   box(-5.5, 0.8, 5.1, 1, 1.6, 5.8, 105);
-  for (const x of [-16, -12.5, -9.5, -5.5, -1.5, 1.5, 5]) {
+  for (const x of [-22, -18.5, -15.5, -12.5, -9.5, -5.5, -1.5, 1.5, 5]) {
     box(x, 0.94, 2.3, 0.36, 1.88, 0.4, 180);
     box(x, 0.4, 2.3, 0.64, 0.8, 0.65, 110);
   }
-  box(-5.5, 1.96, 2.34, 21.6, 0.24, 0.86, 95);
-  box(-5.5, 2.1, 2.74, 21.6, 0.12, 0.16, 225);
+  box(-8.5, 1.96, 2.34, 27.6, 0.24, 0.86, 95);
+  box(-8.5, 2.1, 2.74, 27.6, 0.12, 0.16, 225);
   box(-5.5, 2.53, 2.6, 7, 1.1, 0.25, 30);
   room(11, 36, 7.1, 8);
   box(11, 0, 2.9, 2, 0.1, 3, 214);
@@ -171,10 +171,10 @@ function scenery() {
   for (const [x, z] of [[18.2, -5.2], [19, -4.9], [25.8, -5.4], [25.4, -4.9]])
     shape(x, 0.4, z, 0.85, 0.85, 0.85, 145, ball);
   for (const x of [5.5, 16.1]) tree(x, 5.5, 1.2);
-  for (const [x, z, s] of [[-18, 2, 1.3], [-17.5, 6.5, 1], [28.5, 3, 1.1], [28.2, 7, 1.4], [28.8, -8, 1.2], [-5.5, 9, 0.8], [5.5, 2.8, 0.7]])
+  for (const [x, z, s] of [[-23, 2, 1.3], [-23.4, 6.5, 1], [28.5, 3, 1.1], [28.2, 7, 1.4], [28.8, -8, 1.2], [-5.5, 9, 0.8], [5.5, 2.8, 0.7]])
     tree(x, z, s);
   // Bosco sui margini, visibile con l'inquadratura più larga.
-  for (const [x, z, s] of [[-21, -2, 1.1], [-20, -12, 1.4], [-13, -12.5, 1], [-4, -13, 1.3], [7, -12, 1.1], [15, -13, 1.5], [24, -12, 1.2], [31, -3, 1.2], [22, 11, 1.3], [13, 12, 1], [3, 12.5, 1.4], [-9, 12, 1.1], [-20, 11, 1.5]])
+  for (const [x, z, s] of [[-21, -2, 1.1], [-20, -12, 1.4], [-13, -12.5, 1], [-4, -13, 1.3], [7, -12, 1.1], [15, -13, 1.5], [24, -12, 1.2], [31, -3, 1.2], [22, 11, 1.3], [13, 12, 1], [3, 12.5, 1.4], [-9, 13, 1.1], [-21, 13, 1.5]])
     tree(x, z, s);
   // Vagone letti: cuccette.
   for (const x of [-14.6, -8.9, -12.1]) {
@@ -199,10 +199,21 @@ function scenery() {
     box(x, s / 2, z + s / 2, s, 0.1, 0.05, 165);
   }
   for (const x of [10.6, 11.4, 12]) shape(x, 0.35, -5, 0.8, 0.7, 0.7, 145, ball);
-  // Sala d'attesa: panche, stufa, orologio a pendolo.
-  for (const x of [-12.6, -10.2]) {
-    box(x, 0.45, 5.4, 1.9, 0.14, 0.7, 150);
-    box(x, 0.8, 5.75, 1.9, 0.55, 0.12, 130);
+  // Atrio: due file di panche, con corsia libera in asse con la porta.
+  for (const z of [4.6, 6.9]) {
+    for (const x of [-18.1, -14.1]) {
+      box(x, 0.48, z, 3.1, 0.15, 0.76, 158);
+      for (const y of [0.78, 1.06]) box(x, y, z + 0.36, 3.1, 0.19, 0.12, 138);
+      for (const dx of [-1.22, 1.22]) {
+        box(x + dx, 0.56, z + 0.32, 0.12, 1.12, 0.13, 85);
+        box(x + dx, 0.24, z - 0.28, 0.12, 0.48, 0.13, 85);
+      }
+    }
+  }
+  // Finestre alte sulla parete verso i binari.
+  for (const x of [-20.3, -17, -14]) {
+    box(x, 1.46, 2.36, 2.2, 1.52, 0.2, 95);
+    for (const dx of [-0.5, 0.5]) box(x + dx, 1.49, 2.48, 0.87, 1.23, 0.08, 190);
   }
   post(-6.9, 0.6, 5.4, 0.9, 1.2, 60);
   post(-6.9, 1.8, 5.4, 0.25, 1.4, 50);
@@ -588,7 +599,8 @@ const flakes = Array.from({ length: 260 }, () => {
   for (;;) {
     const x = Math.random() * 62 - 27;
     const z = Math.random() * 34 - 17;
-    const inside = x > -16.5 && x < 27 && ((z < -3.5 && z > -9.5) || (z > 2 && z < 10));
+    const inside = (x > -16.5 && x < 27 && z < -3.5 && z > -9.5) ||
+      (x > -22 && x < 27 && z > 2 && z < 10.4);
     if (!inside) return { x, z, y: Math.random() * 6, speed: 0.5 + Math.random() };
   }
 });
@@ -622,7 +634,7 @@ camera.updateMatrixWorld();
 // Angoli di ciò che deve stare sempre sullo schermo.
 const corners = [];
 // Treno e stazione separati: un unico rettangolo lascerebbe vuoti i lati.
-for (const [x1, x2, z1, z2] of [[-25.1, 27, -9.5, -3.4], [-17, 28.5, -3.4, 8.9], [7, 15, 4, 11.1]])
+for (const [x1, x2, z1, z2] of [[-25.1, 27, -9.5, -3.4], [-17, 28.5, -3.4, 8.9], [-22, -6, 2.3, 11.1], [7, 15, 4, 11.1]])
   for (const x of [x1, x2])
     for (const z of [z1, z2])
       for (const y of [0, 3.55])
@@ -749,7 +761,7 @@ function highlight(game, players, px) {
 let currentGame;
 const figures = new Map(); // id del telefono -> sagoma
 
-export function draw(game, players, waiting, now) {
+export function draw(game, players, waiting, now, { markers = true, texts = true, rings = true } = {}) {
   resize();
   if (game !== currentGame) {
     currentGame = game;
@@ -791,16 +803,20 @@ export function draw(game, players, waiting, now) {
   ctx.clearRect(0, 0, width, height);
   const px = Math.max(12, Math.round(width / 94));
   highlight(game, players, px);
-  write("PASSO CORVO", -5.5, 2.58, 2.6, "#ffda88", px * 1.15);
-  write("BANCHINA", 21.8, 0.1, -0.4, "#dec393", px);
-  write("NOTTURNO", -19.5, 0, -3.3, "#ffda88", px);
-  for (const place of D.PLACES)
-    write(place.name, place.x, place.z < 0 ? 3.3 : 0.5, place.z + (place.z < 0 ? 0 : 0.6), place.z < 0 ? "#fff2ce" : "#b9e2ef", px);
-  for (const s of D.SPOTS) {
-    if (s.hidden || (s.opens && game.doors.has(s.opens))) continue;
-    if (s.lock?.pair && game.doors.has(s.lock.pair)) continue;
-    const locked = s.lock && !game.solved.has(s.id);
-    write(locked ? "◆" : "▼", s.x, 2.7, s.z, locked ? "#ff9f6b" : "#e9d8a6", px);
+  if (texts) {
+    write("PASSO CORVO", -5.5, 2.58, 2.6, "#ffda88", px * 1.15);
+    write("BANCHINA", 21.8, 0.1, -0.4, "#dec393", px);
+    write("NOTTURNO", -19.5, 0, -3.3, "#ffda88", px);
+    for (const place of D.PLACES)
+      write(place.name, place.x, place.z < 0 ? 3.3 : 0.5, place.z + (place.z < 0 ? 0 : 0.6), place.z < 0 ? "#fff2ce" : "#b9e2ef", px);
+  }
+  if (markers) {
+    for (const s of D.SPOTS) {
+      if (s.hidden || (s.opens && game.doors.has(s.opens))) continue;
+      if (s.lock?.pair && game.doors.has(s.lock.pair)) continue;
+      const locked = s.lock && !game.solved.has(s.id);
+      write(locked ? "◆" : "▼", s.x, 2.7, s.z, locked ? "#ff9f6b" : "#e9d8a6", px);
+    }
   }
   for (const { spot, text } of waiting)
     write(text, spot.x, 3.3, spot.z, "#ffd166", px + 2);
@@ -811,18 +827,21 @@ export function draw(game, players, waiting, now) {
     // Se due nomi si coprono, quello successivo sale di una riga.
     point.set(x, 3.26, z).project(camera);
     const sx = ((point.x + 1) / 2) * width;
-    let sy = ((1 - point.y) / 2) * height;
-    const text = `${p.n} ${p.name}`;
-    const half = (text.length * px * 0.6) / 2;
-    const anchor = sy;
-    let step = 0;
-    while (placed.some((o) => Math.abs(o.sx - sx) < o.half + half && Math.abs(o.sy - sy) < px)) {
-      step++;
-      sy = anchor - step * px * 1.2;
-      if (sy < px) sy = anchor + step * px * 1.2;
+    if (texts) {
+      let sy = ((1 - point.y) / 2) * height;
+      const text = `${p.n} ${p.name}`;
+      const half = (text.length * px * 0.6) / 2;
+      const anchor = sy;
+      let step = 0;
+      while (placed.some((o) => Math.abs(o.sx - sx) < o.half + half && Math.abs(o.sy - sy) < px)) {
+        step++;
+        sy = anchor - step * px * 1.2;
+        if (sy < px) sy = anchor + step * px * 1.2;
+      }
+      placed.push({ sx, sy, half });
+      write(text, x, 2.95, z, p.color, px, sy);
     }
-    placed.push({ sx, sy, half });
-    write(text, x, 2.95, z, p.color, px, sy);
+    if (!rings) return;
     point.set(x, 0.05, z + 0.35).project(camera);
     const foot = ((1 - point.y) / 2) * height;
     ctx.beginPath();

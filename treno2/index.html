@@ -41,6 +41,16 @@
     <p id="news" hidden></p>
     <section id="verdict" class="panel" hidden></section>
 
+    <dialog id="display" aria-labelledby="display-title">
+      <form method="dialog">
+        <h2 id="display-title">Visualizzazione TV</h2>
+        <label><input type="checkbox" name="markers" checked> Frecce e rombi degli indizi</label>
+        <label><input type="checkbox" name="texts" checked> Testi della mappa e nomi</label>
+        <label><input type="checkbox" name="rings" checked> Cerchi sotto i giocatori</label>
+        <button>Chiudi · F2 / Esc</button>
+      </form>
+    </dialog>
+
     <footer>
       <button id="start" disabled>Inizia</button>
       <button id="skip" hidden>Salta [spazio]</button>

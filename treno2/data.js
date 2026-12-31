@@ -38,7 +38,7 @@ export const AREAS = [
   { box: [21.1, 22.9, -4.6, -3.2] },
   { box: [17.4, 26.6, 2.6, 7.6] }, // deposito merci
   { box: [21.1, 22.9, 1.2, 2.8] },
-  { box: [-15.6, -6.4, 2.6, 7.6] }, // sala d'attesa
+  { box: [-21.6, -6.4, 2.6, 10] }, // sala d'attesa
   { box: [-4.6, 4.6, 2.6, 7.6] }, // biglietteria
   { box: [7.4, 14.6, 4.6, 9.6] }, // cabina segnali
   { box: [-11.9, -10.1, 1.2, 2.8] },
@@ -50,7 +50,7 @@ export const PLACES = [
   { name: "VAGONE LETTI", x: -11, z: -9 },
   { name: "RISTORANTE", x: 0, z: -9 },
   { name: "BAGAGLIAIO", x: 11, z: -9 },
-  { name: "SALA D'ATTESA", x: -11, z: 8 },
+  { name: "SALA D'ATTESA", x: -14, z: 10.3 },
   { name: "BIGLIETTERIA", x: 0, z: 8 },
   { name: "CABINA SEGNALI", x: 11, z: 10 },
   { name: "VAGONE POSTALE", x: 22, z: -9 },
@@ -201,8 +201,8 @@ export const SPOTS = [
   // Sala d'attesa
   {
     id: "tabellone",
-    x: -13.4,
-    z: 7.2,
+    x: -18.7,
+    z: 9.3,
     title: "Il tabellone delle partenze",
     text: "CORSE SOSPESE PER NEVE. Orario previsto: 22:50 Valdoro, treno 1713 · 23:37 Lago Scuro, treno 5062 · 23:47 Borgo, treno 8240 · 00:15 Pianura, treno 3306",
     note: "Partenze: 22:50→1713, 23:37→5062, 23:47→8240, 00:15→3306.",
@@ -217,24 +217,24 @@ export const SPOTS = [
   },
   {
     id: "lettera",
-    x: -7.6,
-    z: 6.8,
+    x: -8,
+    z: 8.9,
     title: "La lettera dell'avvocata Ferri",
     text: "Spunta da una borsa, con un'impronta di rossetto: «Ho passato la serata al ristorante. Con chi? Preferisco non metterlo nei guai.»",
     note: "Ferri: al ristorante con qualcuno che vuole proteggere.",
   },
   {
     id: "regolamento",
-    x: -15,
-    z: 4.4,
+    x: -21,
+    z: 5.3,
     title: "Il regolamento appeso",
     text: "«Il personale sorpreso a giocare a carte in servizio sarà licenziato in tronco.»",
     note: "Il personale che gioca a carte in servizio viene licenziato.",
   },
   {
     id: "armadietto",
-    x: -10.6,
-    z: 7.2,
+    x: -13.6,
+    z: 9.5,
     title: "L'armadietto di servizio",
     hint: "Chiuso a chiave. La chiave è caduta sulla banchina, vicino al postale.",
     lock: { need: "Chiavetta dell'armadietto" },

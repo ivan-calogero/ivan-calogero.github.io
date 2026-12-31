@@ -276,3 +276,30 @@ dialog button {
 }
 
 .phone #act:enabled { border-color: var(--me); color: var(--me); }
+
+/* Pannello laterale, per vedere subito le modifiche sulla mappa. */
+#display {
+  position: fixed;
+  inset: 12vh 1.2em auto auto;
+  margin: 0;
+  padding: 1.2em;
+  width: min(25em, 94vw);
+  background: #0b0f17f7;
+  border: 1px solid #867451;
+  color: #f1e9d2;
+  font-size: clamp(14px, 1.15vw, 36px);
+  text-align: left;
+  box-shadow: 0 1em 4em #0009;
+}
+#display::backdrop { background: transparent; }
+#display h2 { color: #ffda88; margin-bottom: .6em; }
+#display label {
+  display: flex;
+  align-items: center;
+  gap: .75em;
+  padding: .8em 0;
+  border-top: 1px solid #343c48;
+  cursor: pointer;
+}
+#display input { width: 1.1em; height: 1.1em; margin: 0; accent-color: #ffda88; }
+#display button { width: 100%; margin-top: .6em; padding: .55em; cursor: pointer; }

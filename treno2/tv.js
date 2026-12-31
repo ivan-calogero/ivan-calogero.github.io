@@ -7,6 +7,28 @@ import { startMusic } from "./music.js";
 import { playIntro } from "./intro.js";
 
 const $ = (id) => document.getElementById(id);
+const display = $("display");
+const view = {};
+for (const input of display.querySelectorAll("input")) {
+  const key = "treno2-view-" + input.name;
+  try {
+    input.checked = localStorage.getItem(key) !== "off";
+  } catch { /* Il browser può bloccare la memoria locale. */ }
+  view[input.name] = input.checked;
+  input.onchange = () => {
+    view[input.name] = input.checked;
+    try {
+      localStorage.setItem(key, input.checked ? "on" : "off");
+    } catch { /* L'impostazione resta valida per questa sessione. */ }
+  };
+}
+addEventListener("keydown", e => {
+  if (e.key !== "F2") return;
+  e.preventDefault();
+  if (e.repeat) return;
+  if (display.open) display.close();
+  else display.showModal();
+});
 startMusic($("music"));
 const el = (tag, text, cls) => {
   const node = document.createElement(tag);
@@ -207,7 +229,7 @@ $("start").onclick = () => {
 };
 $("skip").onclick = () => skipIntro();
 addEventListener("keydown", (e) => {
-  if (phase !== "intro" || e.repeat) return;
+  if (display.open || phase !== "intro" || e.repeat) return;
   if (["Space", "Enter", "Escape"].includes(e.code)) {
     e.preventDefault();
     skipIntro();
@@ -325,7 +347,7 @@ function frame(now) {
         waiting.push({ spot, text: `SERVONO ${count}/${G.needed(spot, online().length)}` });
     }
   if (phase !== "lobby" && phase !== "intro")
-    draw(game, [...players.values()], waiting, now);
+    draw(game, [...players.values()], waiting, now, view);
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
